@@ -1,14 +1,67 @@
 <?xml version="1.0" encoding="UTF-8"?>
 
-<?import java.lang.*?>
-<?import java.util.*?>
-<?import javafx.scene.*?>
-<?import javafx.scene.control.*?>
-<?import javafx.scene.layout.*?>
+<?import javafx.scene.control.Button?>
+<?import javafx.scene.control.Label?>
+<?import javafx.scene.control.TextField?>
+<?import javafx.scene.image.Image?>
+<?import javafx.scene.image.ImageView?>
+<?import javafx.scene.layout.AnchorPane?>
+<?import javafx.scene.layout.HBox?>
+<?import javafx.scene.layout.VBox?>
+<?import javafx.scene.text.Font?>
 
-<AnchorPane xmlns="http://javafx.com/javafx"
-            xmlns:fx="http://javafx.com/fxml"
-            fx:controller="$CONTROLLER_NAME$"
-            prefHeight="400.0" prefWidth="600.0" >
 
+<AnchorPane prefHeight="514.0" prefWidth="764.0" xmlns="http://javafx.com/javafx/26" xmlns:fx="http://javafx.com/fxml/1" fx:controller="controller.loginController.Login_page_controller">
+   <children>
+      <HBox prefHeight="514.0" prefWidth="764.0" stylesheets="@../css/login-page.css">
+         <children>
+            <VBox alignment="CENTER" prefHeight="600.0" prefWidth="400.0" style="-fx-background-color: #17233D;" styleClass="branding-panel">
+               <children>
+                  <ImageView fitHeight="368.0" fitWidth="257.0" pickOnBounds="true" preserveRatio="true" styleClass="brand-logo">
+                     <image>
+                        <Image url="@../image/retech-logo-2.png" />
+                     </image>
+                  </ImageView>
+                  <Label contentDisplay="CENTER" prefHeight="47.0" prefWidth="112.0" styleClass="brand-title" text="ReTech" textFill="WHITE">
+                     <font>
+                        <Font size="16.0" />
+                     </font>
+                  </Label>
+                  <Label alignment="CENTER" prefHeight="18.0" prefWidth="203.0" styleClass="brand-subtitle" text="Electric Shop" textFill="WHITE" />
+                  <Label alignment="CENTER" contentDisplay="CENTER" styleClass="brand-slogan" text="Repair • Supply • Power Your Life" textFill="WHITE">
+                     <font>
+                        <Font size="13.0" />
+                     </font>
+                  </Label>
+               </children>
+            </VBox>
+            <VBox alignment="CENTER" prefHeight="514.0" prefWidth="449.0" spacing="8.0" style="-fx-background-color: #FFFFFF;" styleClass="login-form">
+               <children>
+                  <Label prefHeight="40.0" prefWidth="214.0" styleClass="welcome-title" text="Welcome Back!" />
+                  <Label layoutX="10.0" layoutY="10.0" prefHeight="20.0" prefWidth="186.0" styleClass="welcome-subtitle" text="Please login to your account." />
+                  <VBox maxWidth="320.0" prefHeight="62.0" prefWidth="320.0" spacing="4.0">
+                     <children>
+                        <Label lineSpacing="4.0" prefHeight="18.0" prefWidth="318.0" styleClass="form-label" text="Username" />
+                        <TextField fx:id="txtUsername" maxWidth="320.0" prefHeight="26.0" prefWidth="320.0" promptText="Enter your username" styleClass="form-input" />
+                     </children>
+                  </VBox>
+                  <VBox maxWidth="320.0" prefHeight="54.0" prefWidth="320.0" spacing="4.0">
+                     <children>
+                        <Label prefHeight="18.0" prefWidth="317.0" styleClass="form-label" text="Password" />
+                        <TextField fx:id="txtPassword" maxWidth="320.0" prefWidth="320.0" promptText="Enter your Password" styleClass="form-input" />
+                     </children>
+                  </VBox>
+                  <Label fx:id="lblError" prefHeight="26.0" prefWidth="318.0" styleClass="error-message" />
+                  <HBox alignment="CENTER" prefHeight="57.0" prefWidth="407.0" spacing="15.0">
+                     <children>
+                        <Button fx:id="btnLogin" alignment="CENTER" mnemonicParsing="false" onAction="#btnLoginOnAction" prefHeight="42.0" prefWidth="170.0" styleClass="login-button" text="Login" />
+                        <Button fx:id="btnClear" mnemonicParsing="false" onAction="#btnClearOnAction" prefHeight="44.0" prefWidth="129.0" styleClass="clear-button" text="Clear" />
+                     </children>
+                  </HBox>
+                  <Label alignment="CENTER" prefHeight="18.0" prefWidth="305.0" styleClass="footer-label" text="Authorized users only" />
+               </children>
+            </VBox>
+         </children>
+      </HBox>
+   </children>
 </AnchorPane>

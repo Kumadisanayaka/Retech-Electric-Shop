@@ -1,0 +1,129 @@
+.branding-pane{
+    -fx-background-color: #17233D;
+    -fx-alignment: center;
+    -fx-spacing: 20px;
+}
+
+/* Brand Logo */
+.brand-logo {
+    -fx-fit-width: 220px;
+    -fx-fit-height: 220px;
+}
+
+/* Brand Title */
+.brand-title {
+    -fx-font-size: 32px;
+    -fx-font-weight: bold;
+    -fx-text-fill: #FFFFFF;
+}
+
+/* Brand Subtitle */
+.brand-subtitle {
+    -fx-font-size: 16px;
+    -fx-font-weight: bold;
+    -fx-text-fill: #F59E0B;
+}
+
+/* Brand Slogan */
+.brand-slogan {
+    -fx-font-size: 13px;
+    -fx-text-fill: #FFFFFF;
+}
+
+
+/* Login Form */
+.login-form {
+    -fx-background-color: #FFFFFF;
+    -fx-alignment: center;
+}
+
+/* Welcome Title */
+.welcome-title {
+    -fx-font-size: 28px;
+    -fx-font-weight: bold;
+    -fx-text-fill: #17233D;
+}
+
+/* Welcome Subtitle */
+.welcome-subtitle {
+    -fx-font-size: 14px;
+    -fx-text-fill: #64748B;
+}
+
+/* Form Labels */
+.form-label {
+    -fx-font-size: 14px;
+    -fx-font-weight: bold;
+    -fx-text-fill: #334155;
+}
+
+/* Input Field */
+
+.form-input {
+    -fx-background-color: #FFFFFF;
+    -fx-border-color: #E2E8F0;
+    -fx-border-width: 1px;
+    -fx-border-radius: 5px;
+    -fx-background-radius: 5px;
+    -fx-padding: 10px;
+    -fx-font-size: 14px;
+}
+
+.form-input:focused {
+    -fx-border-color: #2563EB;
+    -fx-border-width: 1.5px;
+}
+
+.form-input .prompt-text {
+    -fx-fill: #94A3B8;
+}
+
+.login-error {
+    -fx-text-fill: #DC2626;
+    -fx-font-size: 13px;
+    -fx-font-weight: bold;
+}
+
+.login-button {
+    -fx-background-color: #17233D;
+    -fx-text-fill: #FFFFFF;
+    -fx-font-size: 15px;
+    -fx-font-weight: bold;
+    -fx-background-radius: 5px;
+    -fx-padding: 10px 35px;
+    -fx-cursor: hand;
+}
+
+.login-button:hover {
+    -fx-background-color: #2563EB;
+}
+
+.login-button:pressed {
+    -fx-background-color: #0F172A;
+}
+
+.clear-button {
+    -fx-background-color: #FFFFFF;
+    -fx-text-fill: #17233D;
+    -fx-font-size: 15px;
+    -fx-font-weight: bold;
+    -fx-border-color: #17233D;
+    -fx-border-width: 1px;
+    -fx-border-radius: 5px;
+    -fx-background-radius: 5px;
+    -fx-padding: 10px 25px;
+    -fx-cursor: hand;
+}
+
+.clear-button:hover {
+    -fx-background-color: #F1F5F9;
+}
+
+.clear-button:pressed {
+    -fx-background-color: #E2E8F0;
+}
+
+.footer-label {
+    -fx-font-size: 12px;
+    -fx-text-fill: #94A3B8;
+}
