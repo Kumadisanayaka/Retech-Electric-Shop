@@ -1,14 +1,93 @@
 <?xml version="1.0" encoding="UTF-8"?>
 
-<?import java.lang.*?>
-<?import java.util.*?>
-<?import javafx.scene.*?>
-<?import javafx.scene.control.*?>
-<?import javafx.scene.layout.*?>
+<?import java.net.URL?>
+<?import javafx.scene.control.Button?>
+<?import javafx.scene.control.Label?>
+<?import javafx.scene.control.TextArea?>
+<?import javafx.scene.control.TextField?>
+<?import javafx.scene.layout.AnchorPane?>
+<?import javafx.scene.layout.HBox?>
+<?import javafx.scene.layout.VBox?>
 
-<AnchorPane xmlns="http://javafx.com/javafx"
-            xmlns:fx="http://javafx.com/fxml"
-            fx:controller="$CONTROLLER_NAME$"
-            prefHeight="400.0" prefWidth="600.0" >
 
+<AnchorPane prefHeight="696.0" prefWidth="714.0" xmlns="http://javafx.com/javafx/26" xmlns:fx="http://javafx.com/fxml/1" fx:controller="controller.customerManagementController.Update_customer_page_controller">
+   <stylesheets>
+      <URL value="@../css/common.css" />
+      <URL value="@../css/dashboard.css" />
+      <URL value="@../css/customer-management-page.css" />
+      <URL value="@../css/add-customer-page.css" />
+      <URL value="@../css/login-page.css" />
+   </stylesheets>
+   <children>
+      <VBox prefHeight="696.0" prefWidth="714.0" styleClass="add-customer-root">
+         <children>
+            <HBox prefHeight="55.0" prefWidth="654.0" styleClass="form-header">
+               <children>
+                  <VBox prefHeight="48.0" prefWidth="432.0" styleClass="form-title-group">
+                     <children>
+                        <Label styleClass="page-title" text="Update Customer" />
+                        <Label styleClass="welcome-label" text="Update customer information" />
+                     </children>
+                  </VBox>
+                  <Button fx:id="backButton" mnemonicParsing="false" onAction="#backButtonOnAction" styleClass="secondary-button" text="← Back to Customers" />
+               </children>
+            </HBox>
+            <VBox prefHeight="485.0" prefWidth="654.0" styleClass="customer-form-section">
+               <children>
+                  <Label styleClass="section-title" text="Customer Information" />
+                  <VBox prefHeight="43.0" prefWidth="601.0" styleClass="customer-form-group">
+                     <children>
+                        <Label styleClass="form-label" text="Customer Code" />
+                        <TextField fx:id="customerCodeField" editable="false" styleClass="text-field" />
+                     </children>
+                  </VBox>
+                  <HBox prefHeight="66.0" prefWidth="601.0" spacing="10.0">
+                     <children>
+                        <VBox prefHeight="100.0" prefWidth="281.0" styleClass="customer-form-group">
+                           <children>
+                              <Label styleClass="form-label" text="First Name" />
+                              <TextField fx:id="firstNameField" promptText="Enter first name" />
+                           </children>
+                        </VBox>
+                        <VBox layoutX="10.0" layoutY="10.0" prefHeight="100.0" prefWidth="281.0" styleClass="customer-form-group">
+                           <children>
+                              <Label styleClass="form-label" text="Last Name" />
+                              <TextField fx:id="lastNameField" promptText="Enter last name" />
+                           </children>
+                        </VBox>
+                     </children>
+                  </HBox>
+                  <HBox layoutX="36.0" layoutY="157.0" prefHeight="72.0" prefWidth="601.0" spacing="10.0">
+                     <children>
+                        <VBox prefHeight="100.0" prefWidth="281.0" styleClass="customer-form-group">
+                           <children>
+                              <Label styleClass="form-label" text="Email Address" />
+                              <TextField fx:id="emailField" promptText="Enter email address" />
+                           </children>
+                        </VBox>
+                        <VBox layoutX="10.0" layoutY="10.0" prefHeight="100.0" prefWidth="281.0" styleClass="customer-form-group">
+                           <children>
+                              <Label styleClass="form-label" text="Phone Number" />
+                              <TextField fx:id="phoneField" promptText="Enter phone number" />
+                           </children>
+                        </VBox>
+                     </children>
+                  </HBox>
+                  <VBox prefHeight="102.0" prefWidth="601.0" styleClass="customer-form-group">
+                     <children>
+                        <Label styleClass="form-label" text="Address" />
+                        <TextArea fx:id="addressAreaId" prefHeight="200.0" prefRowCount="4" prefWidth="200.0" promptText="Enter customer address" styleClass="text-field" />
+                     </children>
+                  </VBox>
+               </children>
+            </VBox>
+            <HBox alignment="CENTER_RIGHT" prefHeight="100.0" prefWidth="200.0" spacing="12.0" styleClass="customer-form-buttons">
+               <children>
+                  <Button fx:id="cancelButton" mnemonicParsing="false" onAction="#cancelButtonOnAction" styleClass="secondary-button" text="Cancel" />
+                  <Button fx:id="updateCustomerButton" mnemonicParsing="false" onAction="#updateCustomerButtonOnAction" styleClass="primary-button" text="Update Customer" />
+               </children>
+            </HBox>
+         </children>
+      </VBox>
+   </children>
 </AnchorPane>
