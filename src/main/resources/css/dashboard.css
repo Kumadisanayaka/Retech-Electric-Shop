@@ -1,0 +1,177 @@
+
+.dashboard-root {
+    -fx-background-color: #F5F7FB;
+}
+
+.dashboard-header {
+    -fx-background-color: #FFFFFF;
+    -fx-padding: 15px 25px;
+    -fx-alignment: CENTER_LEFT;
+    -fx-spacing: 15px;
+    -fx-border-color: transparent transparent #E2E8F0 transparent;
+    -fx-border-width: 0 0 1px 0;
+}
+
+.header-title-group {
+    -fx-spacing: 5px;
+    -fx-alignment: CENTER_LEFT;
+}
+
+.page-title {
+    -fx-font-size: 22px;
+    -fx-font-weight: bold;
+    -fx-text-fill: #17233D;
+}
+
+.welcome-label {
+    -fx-font-size: 12px;
+    -fx-text-fill: #64748B;
+}
+
+
+.header-user-group {
+    -fx-alignment: CENTER;
+    -fx-spacing: 10px;
+    -fx-padding: 5px 10px;
+}
+
+.user-avatar {
+    -fx-fill: #324E90;
+    -fx-stroke: transparent;
+}
+
+.user-avatar-container {
+    -fx-pref-width: 44px;
+    -fx-pref-height: 44px;
+    -fx-min-width: 44px;
+    -fx-min-height: 44px;
+    -fx-max-width: 44px;
+    -fx-max-height: 44px;
+    -fx-background-radius: 50%;
+    -fx-clip: null;
+}
+
+.user-avatar-image {
+    -fx-background-radius: 50%;
+}
+
+.user-info-group {
+    -fx-alignment: CENTER_LEFT;
+    -fx-spacing: 4px;
+}
+
+.user-name {
+    -fx-font-size: 14px;
+    -fx-font-weight: bold;
+    -fx-text-fill: #17233D;
+}
+
+.user-role {
+    -fx-font-size: 12px;
+    -fx-text-fill: #64748B;
+}
+
+.dashboard-scroll {
+    -fx-background-color: transparent;
+    -fx-background: #F5F7FB;
+    -fx-border-color: transparent;
+}
+
+.dashboard-scroll > .viewport {
+    -fx-background-color: #F5F7FB;
+}
+
+.dashboard-content {
+    -fx-background-color: #F5F7FB;
+    -fx-padding: 25px;
+    -fx-spacing: 25px;
+}
+
+
+.overview-section {
+    -fx-spacing: 5px;
+}
+
+.overview-title {
+    -fx-font-size: 20px;
+    -fx-font-weight: bold;
+    -fx-text-fill: #17233D;
+}
+
+.overview-subtitle {
+    -fx-font-size: 13px;
+    -fx-text-fill: #64748B;
+}
+
+
+.summary-cards {
+     -fx-spacing: 20px;
+}
+
+.summary-card {
+    -fx-background-color: #FFFFFF;
+    -fx-padding: 20px;
+    -fx-spacing: 12px;
+    -fx-background-radius: 6px;
+    -fx-border-color: #E2E8F0;
+    -fx-border-radius: 6px;
+
+    -fx-pref-width: 210px;
+    -fx-pref-height: 150px;
+    -fx-min-height: 150px;
+}
+
+.card-title {
+    -fx-font-size: 13px;
+    -fx-text-fill: #64748B;
+}
+
+.card-value {
+    -fx-font-size: 26px;
+    -fx-font-weight: bold;
+    -fx-text-fill: #17233D;
+}
+
+.card-description {
+    -fx-font-size: 11px;
+    -fx-text-fill: #64748B;
+}
+
+.dashboard-details {
+    -fx-hgap: 20px;
+    -fx-vgap: 20px;
+}
+
+.recent-repairs-section,
+.repair-summary-section {
+    -fx-background-color: #FFFFFF;
+    -fx-padding: 20px;
+    -fx-spacing: 15px;
+    -fx-background-radius: 6px;
+    -fx-border-color: #E2E8F0;
+    -fx-border-radius: 6px;
+}
+
+.section-title {
+    -fx-font-size: 16px;
+    -fx-font-weight: bold;
+    -fx-text-fill: #17233D;
+}
+
+.quick-actions-section {
+    -fx-spacing: 15px;
+}
+
+.quick-action-button {
+    -fx-background-color: #324E90;
+    -fx-text-fill: #FFFFFF;
+    -fx-font-size: 13px;
+    -fx-font-weight: bold;
+    -fx-padding: 12px 18px;
+    -fx-background-radius: 5px;
+    -fx-cursor: hand;
+}
+
+.quick-action-button:hover {
+    -fx-background-color: #17233D;
+}
