@@ -1,0 +1,53 @@
+
+/* Main Page */
+.add-customer-root {
+    -fx-background-color: #F5F7FB;
+    -fx-padding: 30px;
+    -fx-spacing: 25px;
+}
+
+/* Form Header */
+.form-header {
+    -fx-alignment: CENTER_LEFT;
+    -fx-spacing: 15px;
+    -fx-padding: 0px 0px 15px 0px;
+}
+
+/* Form Title Group */
+.form-title-group {
+    -fx-spacing: 6px;
+}
+
+/* Customer Form Section */
+.customer-form-section {
+    -fx-background-color: #FFFFFF;
+    -fx-padding: 25px;
+    -fx-spacing: 20px;
+    -fx-background-radius: 6px;
+    -fx-border-color: #E2E8F0;
+    -fx-border-radius: 6px;
+}
+
+/* Form Groups */
+.customer-form-group {
+    -fx-spacing: 8px;
+}
+
+/* Customer Code Field */
+.customer-form-section .text-field:disabled {
+    -fx-opacity: 1;
+    -fx-background-color: #F1F5F9;
+    -fx-text-fill: #64748B;
+}
+
+/* Form Buttons */
+.customer-form-buttons {
+    -fx-spacing: 12px;
+    -fx-alignment: CENTER_RIGHT;
+    -fx-padding: 10px 0px 0px 0px;
+}
+
+/* Back Button */
+.form-header .secondary-button {
+    -fx-cursor: hand;
+}
