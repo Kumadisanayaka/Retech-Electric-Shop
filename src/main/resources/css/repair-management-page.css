@@ -1,0 +1,132 @@
+
+/* Repair Content */
+
+.repair-content {
+    -fx-spacing: 24px;
+    -fx-padding: 24px 30px 30px 30px;
+}
+
+/* Summary Cards */
+
+.repair-summary-cards {
+    -fx-spacing: 18px;
+    -fx-alignment: CENTER_LEFT;
+}
+
+.repair-summary-cards .summary-card {
+    -fx-pref-width: 220px;
+    -fx-padding: 20px;
+    -fx-spacing: 12px;
+    -fx-background-color: #FFFFFF;
+    -fx-border-color: #E2E8F0;
+    -fx-border-width: 1px;
+}
+
+.repair-summary-cards .summary-value {
+    -fx-font-size: 26px;
+    -fx-font-weight: bold;
+    -fx-text-fill: #17233D;
+}
+
+/* Tabs */
+
+.repair-tab-pane {
+    -fx-background-color: transparent;
+}
+
+.repair-tab-pane .tab-header-area {
+    -fx-padding: 0 0 10px 0;
+}
+
+.repair-tab-pane .tab {
+    -fx-background-color: #E2E8F0;
+    -fx-padding: 10px 20px;
+}
+
+.repair-tab-pane .tab:selected {
+    -fx-background-color: #17233D;
+}
+
+.repair-tab-pane .tab .tab-label {
+    -fx-text-fill: #334155;
+    -fx-font-size: 13px;
+    -fx-font-weight: bold;
+}
+
+.repair-tab-pane .tab:selected .tab-label {
+    -fx-text-fill: #FFFFFF;
+}
+
+.repair-tab-pane .tab-content-area {
+    -fx-background-color: transparent;
+}
+
+/* Tab Content */
+
+.repair-tab-content {
+    -fx-spacing: 18px;
+}
+
+.estimateActionBar,
+.jobActionBar {
+    -fx-spacing: 12px;
+    -fx-alignment: CENTER_LEFT;
+}
+
+/* Repair Tables */
+
+.repair-table {
+    -fx-background-color: #FFFFFF;
+    -fx-border-color: #E2E8F0;
+    -fx-border-width: 1px;
+}
+
+.repair-table .column-header-background {
+    -fx-background-color: #F5F7FB;
+}
+
+.repair-table .column-header .label {
+    -fx-text-fill: #17233D;
+    -fx-font-size: 12px;
+    -fx-font-weight: bold;
+}
+
+.repair-table .table-row-cell {
+    -fx-background-color: #FFFFFF;
+    -fx-border-color: transparent transparent #E2E8F0 transparent;
+}
+
+.repair-table .table-row-cell:selected {
+    -fx-background-color: #E8EEF8;
+}
+
+/* Estimate Status Filter */
+.status-filter {
+    -fx-pref-width: 160px;
+    -fx-min-height: 38px;
+    -fx-background-color: #FFFFFF;
+    -fx-border-color: #E2E8F0;
+    -fx-border-width: 1px;
+    -fx-border-radius: 0;
+    -fx-background-radius: 0;
+    -fx-font-size: 13px;
+    -fx-text-fill: #334155;
+}
+
+.status-filter .list-cell {
+    -fx-text-fill: #334155;
+    -fx-font-size: 13px;
+}
+
+.status-filter:focused {
+    -fx-border-color: #2563EB;
+    -fx-background-color: #FFFFFF;
+}
+
+.status-filter .arrow-button {
+    -fx-background-color: transparent;
+}
+
+.status-filter .arrow {
+    -fx-background-color: #64748B;
+}
