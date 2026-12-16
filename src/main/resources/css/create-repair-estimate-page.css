@@ -1,0 +1,84 @@
+
+/* Add Estimate Page */
+
+.add-estimate-page {
+    -fx-background-color: #F5F7FB;
+}
+
+/* Header */
+
+.form-header {
+    -fx-padding: 0 0 10 0;
+}
+
+.add-estimate-content {
+    -fx-padding: 10 0 20 0;
+    -fx-alignment: TOP_CENTER;
+}
+
+/* Form Section */
+
+.customer-form-section {
+    -fx-background-color: #FFFFFF;
+    -fx-padding: 25;
+    -fx-spacing: 20;
+    -fx-max-width: 750;
+}
+
+.estimate-items-section {
+    -fx-spacing: 15;
+}
+
+.estimate-item-action-bar {
+    -fx-spacing: 10;
+}
+
+/* Table */
+
+.estimate-items-table {
+    -fx-background-color: #FFFFFF;
+    -fx-border-color: #E2E8F0;
+    -fx-border-width: 1;
+}
+
+.estimate-items-table .column-header-background {
+    -fx-background-color: #F1F5F9;
+}
+
+.estimate-items-table .column-header {
+    -fx-size: 40px;
+}
+
+.estimate-items-table .table-cell {
+    -fx-padding: 10;
+    -fx-border-color: transparent transparent #E2E8F0 transparent;
+}
+
+/* Estimate Total */
+
+.estimate-total-group {
+    -fx-background-color: #F5F7FB;
+    -fx-padding: 18;
+    -fx-border-color: #E2E8F0;
+    -fx-border-width: 1;
+}
+
+.total-amount-title {
+    -fx-font-size: 15px;
+    -fx-font-weight: bold;
+    -fx-text-fill: #334155;
+}
+
+.total-amount-label {
+    -fx-font-size: 20px;
+    -fx-font-weight: bold;
+    -fx-text-fill: #17233D;
+}
+
+/* Form Buttons */
+
+.estimate-form-buttons {
+    -fx-alignment: CENTER_RIGHT;
+    -fx-spacing: 12;
+    -fx-padding: 10 0 0 0;
+}
