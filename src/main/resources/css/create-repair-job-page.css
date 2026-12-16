@@ -1,0 +1,139 @@
+
+.create-repair-job-page {
+    -fx-background-color: #F5F7FB;
+    -fx-spacing: 20;
+    -fx-padding: 25;
+}
+
+/* Header */
+
+.form-header {
+    -fx-padding: 0 0 10 0;
+}
+
+/* Form Section */
+
+.create-job-form-section {
+    -fx-background-color: #FFFFFF;
+    -fx-border-color: #E2E8F0;
+    -fx-border-width: 1;
+    -fx-padding: 25;
+    -fx-spacing: 20;
+    -fx-max-width: 800;
+}
+
+/* Form Groups */
+
+.customer-form-group {
+    -fx-spacing: 7;
+}
+
+/* Section Titles */
+
+.create-job-form-section .section-title {
+    -fx-font-size: 16px;
+    -fx-font-weight: bold;
+    -fx-text-fill: #17233D;
+}
+
+/* Form Inputs */
+
+.create-job-form-section .form-input:disabled {
+    -fx-opacity: 1;
+    -fx-background-color: #F1F5F9;
+}
+
+/* Buttons */
+
+.create-job-form-buttons {
+    -fx-alignment: CENTER_RIGHT;
+    -fx-spacing: 12;
+    -fx-padding: 10 0 0 0;
+}
+
+
+/* Form Header Title Group */
+
+.header-title-group {
+    -fx-spacing: 5;
+}
+
+.page-title {
+    -fx-font-size: 24px;
+    -fx-font-weight: bold;
+    -fx-text-fill: #17233D;
+}
+
+.welcome-label {
+    -fx-font-size: 13px;
+    -fx-text-fill: #64748B;
+}
+
+.view-estimate-page {
+    -fx-background-color: #F5F7FB;
+}
+
+.view-estimate-header {
+    -fx-padding: 0 0 5 0;
+}
+
+.view-estimate-content {
+    -fx-spacing: 10;
+    -fx-padding: 5 5 20 5;
+}
+
+.view-details-section {
+    -fx-background-color: #FFFFFF;
+    -fx-padding: 22;
+    -fx-spacing: 15;
+    -fx-border-color: #E2E8F0;
+    -fx-border-width: 1;
+}
+
+.detail-info-row {
+    -fx-spacing: 20;
+}
+
+.detail-info-group {
+    -fx-spacing: 8;
+}
+
+.detail-label {
+    -fx-font-size: 13px;
+    -fx-text-fill: #64748B;
+    -fx-font-weight: bold;
+}
+
+.detail-value {
+    -fx-font-size: 14px;
+    -fx-text-fill: #17233D;
+    -fx-font-weight: bold;
+    -fx-padding: 8 0 8 0;
+}
+
+.amount-value {
+    -fx-font-size: 20px;
+    -fx-font-weight: bold;
+    -fx-text-fill: #17233D;
+    -fx-padding: 8 0 8 0;
+}
+
+.status-value {
+    -fx-font-size: 13px;
+    -fx-font-weight: bold;
+    -fx-text-fill: #D97706;
+    -fx-padding: 8 0 8 0;
+}
+
+.notes-value {
+    -fx-font-size: 14px;
+    -fx-text-fill: #334155;
+    -fx-wrap-text: true;
+    -fx-padding: 8 0 8 0;
+}
+
+.view-estimate-action-bar {
+    -fx-spacing: 12;
+    -fx-alignment: CENTER_RIGHT;
+    -fx-padding: 5 0 0 0;
+}
