@@ -1,14 +1,49 @@
 <?xml version="1.0" encoding="UTF-8"?>
 
-<?import java.lang.*?>
-<?import java.util.*?>
-<?import javafx.scene.*?>
-<?import javafx.scene.control.*?>
-<?import javafx.scene.layout.*?>
+<?import java.net.URL?>
+<?import javafx.scene.control.Button?>
+<?import javafx.scene.control.Label?>
+<?import javafx.scene.control.TextField?>
+<?import javafx.scene.layout.AnchorPane?>
+<?import javafx.scene.layout.HBox?>
+<?import javafx.scene.layout.VBox?>
 
-<AnchorPane xmlns="http://javafx.com/javafx"
-            xmlns:fx="http://javafx.com/fxml"
-            fx:controller="$CONTROLLER_NAME$"
-            prefHeight="400.0" prefWidth="600.0" >
 
+<AnchorPane prefHeight="401.0" prefWidth="449.0" xmlns="http://javafx.com/javafx/26" xmlns:fx="http://javafx.com/fxml/1" fx:controller="controller.repairManagemntController.Add_labour_dialog_controller">
+   <children>
+      <VBox layoutX="-1.0" layoutY="1.0" prefHeight="400.0" prefWidth="606.0" styleClass="labour-dialog-root">
+         <stylesheets>
+            <URL value="@../../css/common.css" />
+            <URL value="@../../css/dashboard.css" />
+            <URL value="@../../css/customer-management-page.css" />
+            <URL value="@../../css/add-labour-dialog.css" />
+            <URL value="@../../css/create-repair-estimate-page.css" />
+         </stylesheets>
+         <children>
+            <Label styleClass="dialog-title" text="Add Labour Charge" />
+            <VBox prefHeight="162.0" prefWidth="401.0" styleClass="dialog-form-group">
+               <children>
+                  <VBox prefHeight="64.0" prefWidth="351.0" styleClass="dialog-form-group">
+                     <children>
+                        <Label styleClass="dialog-form-label" text="Description" />
+                        <TextField fx:id="labourDescriptionField" promptText="Enter a description" styleClass="text-field" />
+                     </children>
+                  </VBox>
+                  <VBox layoutX="10.0" layoutY="10.0" prefHeight="64.0" prefWidth="351.0" styleClass="dialog-form-group">
+                     <children>
+                        <Label styleClass="dialog-form-label" text="Labour Cost" />
+                        <TextField fx:id="labourCostField" promptText="Enter a Labour Cost" styleClass="text-field" />
+                     </children>
+                  </VBox>
+               </children>
+            </VBox>
+            <HBox prefHeight="37.0" prefWidth="401.0" styleClass="dialog-button-group">
+               <children>
+                  <Button fx:id="cancelButton" mnemonicParsing="false" onAction="#cancelButtonOnAction" styleClass="secondary-button" text="Cancel" />
+                  <Button fx:id="addLabourButton" mnemonicParsing="false" onAction="#addLabourButtonOnAction" styleClass="primary-button" text="Add Labour" />
+               </children>
+            </HBox>
+         </children>
+      </VBox>
+   </children>
 </AnchorPane>

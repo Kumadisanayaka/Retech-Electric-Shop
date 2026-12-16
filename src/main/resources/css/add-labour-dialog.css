@@ -1,0 +1,42 @@
+
+/* Labour Dialog */
+
+.labour-dialog-root {
+    -fx-background-color: #FFFFFF;
+    -fx-padding: 25;
+    -fx-spacing: 18;
+    -fx-pref-width: 450px;
+}
+
+/* Dialog Header */
+
+.dialog-title {
+    -fx-font-size: 20px;
+    -fx-font-weight: bold;
+    -fx-text-fill: #17233D;
+}
+
+.dialog-subtitle {
+    -fx-font-size: 12px;
+    -fx-text-fill: #64748B;
+}
+
+/* Form Groups */
+
+.dialog-form-group {
+    -fx-spacing: 7;
+}
+
+.dialog-form-label {
+    -fx-font-size: 13px;
+    -fx-font-weight: bold;
+    -fx-text-fill: #334155;
+}
+
+/* Buttons */
+
+.dialog-button-group {
+    -fx-spacing: 10;
+    -fx-alignment: CENTER_RIGHT;
+    -fx-padding: 10 0 0 0;
+}

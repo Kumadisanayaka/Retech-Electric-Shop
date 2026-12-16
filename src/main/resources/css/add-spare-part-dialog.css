@@ -1,0 +1,74 @@
+
+/* Spare Part Dialog */
+
+.spare-part-dialog-root {
+    -fx-background-color: #FFFFFF;
+    -fx-padding: 25;
+    -fx-spacing: 13;
+    -fx-pref-width: 450px;
+}
+
+/* Dialog Header */
+
+.dialog-title {
+    -fx-font-size: 20px;
+    -fx-font-weight: bold;
+    -fx-text-fill: #17233D;
+}
+
+.dialog-subtitle {
+    -fx-font-size: 12px;
+    -fx-text-fill: #64748B;
+}
+
+/* Form Groups */
+
+.dialog-form-group {
+    -fx-spacing: 7;
+}
+
+.dialog-form-label {
+    -fx-font-size: 13px;
+    -fx-font-weight: bold;
+    -fx-text-fill: #334155;
+}
+
+/* Read Only Information */
+
+.dialog-info-field {
+    -fx-background-color: #F5F7FB;
+    -fx-border-color: #E2E8F0;
+    -fx-border-width: 1;
+    -fx-padding: 10;
+    -fx-font-size: 13px;
+    -fx-text-fill: #334155;
+}
+
+/* Calculated Subtotal */
+
+.dialog-subtotal-group {
+    -fx-background-color: #F5F7FB;
+    -fx-padding: 15;
+    -fx-border-color: #E2E8F0;
+    -fx-border-width: 1;
+}
+
+.dialog-subtotal-label {
+    -fx-font-size: 13px;
+    -fx-font-weight: bold;
+    -fx-text-fill: #334155;
+}
+
+.dialog-subtotal-value {
+    -fx-font-size: 18px;
+    -fx-font-weight: bold;
+    -fx-text-fill: #17233D;
+}
+
+/* Buttons */
+
+.dialog-button-group {
+    -fx-spacing: 10;
+    -fx-alignment: CENTER_RIGHT;
+    -fx-padding: 10 0 0 0;
+}
