@@ -12,7 +12,6 @@
 <?import javafx.scene.layout.HBox?>
 <?import javafx.scene.layout.VBox?>
 
-
 <AnchorPane prefHeight="749.0" prefWidth="850.0" xmlns="http://javafx.com/javafx/26" xmlns:fx="http://javafx.com/fxml/1" fx:controller="controller.repairManagemntController.Create_repair_job_page_controller">
    <stylesheets>
       <URL value="@../css/common.css" />
@@ -76,7 +75,7 @@
                   <VBox prefHeight="63.0" prefWidth="747.0" spacing="5.0" styleClass="customer-form-group">
                      <children>
                         <Label styleClass="form-label" text="Assigned Technician" />
-                        <ComboBox fx:id="technicianComboBox" prefHeight="46.0" prefWidth="602.0" promptText="Select Technician" />
+                        <ComboBox fx:id="technicianComboBox" editable="true" prefHeight="46.0" prefWidth="602.0" promptText="Select Technician" />
                      </children>
                   </VBox>
                   <HBox layoutX="36.0" layoutY="164.0" prefHeight="68.0" prefWidth="747.0" spacing="15.0">
@@ -84,13 +83,13 @@
                         <VBox prefHeight="68.0" prefWidth="292.0" styleClass="customer-form-group">
                            <children>
                               <Label styleClass="form-label" text="Start Date" />
-                              <DatePicker fx:id="startDatePicker" prefHeight="58.0" prefWidth="278.0" promptText="Select Start Date" />
+                              <DatePicker fx:id="startDatePicker" editable="true" prefHeight="58.0" prefWidth="278.0" promptText="Select Start Date" />
                            </children>
                         </VBox>
                         <VBox layoutX="10.0" layoutY="10.0" prefHeight="68.0" prefWidth="292.0" styleClass="customer-form-group">
                            <children>
-                              <Label styleClass="form-label" text="Select Start Date" />
-                              <DatePicker fx:id="expectedDatePicker" prefHeight="58.0" prefWidth="278.0" promptText="Select Expected Date" />
+                              <Label styleClass="form-label" text="Expected Date" />
+                              <DatePicker fx:id="expectedDatePicker" editable="true" prefHeight="58.0" prefWidth="278.0" promptText="Select Expected Date" />
                            </children>
                         </VBox>
                      </children>

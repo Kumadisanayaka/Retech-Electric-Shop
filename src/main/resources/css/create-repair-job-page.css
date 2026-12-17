@@ -78,8 +78,8 @@
 }
 
 .view-estimate-content {
-    -fx-spacing: 10;
-    -fx-padding: 5 5 20 5;
+    -fx-spacing: 8;
+    -fx-padding: 5 5 17 5;
 }
 
 .view-details-section {
@@ -136,4 +136,21 @@
     -fx-spacing: 12;
     -fx-alignment: CENTER_RIGHT;
     -fx-padding: 5 0 0 0;
+}
+
+/* View Repair Job Page */
+
+.view-job-page {
+    -fx-background-color: #F5F7FB;
+}
+
+.view-job-scroll {
+    -fx-background-color: transparent;
+    -fx-background: transparent;
+    -fx-border-color: transparent;
+}
+
+.view-job-content {
+    -fx-spacing: 16;
+    -fx-padding: 5 5 15 5;
 }
