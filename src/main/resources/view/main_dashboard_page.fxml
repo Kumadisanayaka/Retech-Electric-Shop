@@ -40,6 +40,7 @@
                               <String fx:value="nav-button-active" />
                            </styleClass></Button>
                         <Button fx:id="customersNavButton" layoutX="10.0" layoutY="10.0" mnemonicParsing="false" onAction="#customersNavButtonOnAction" prefHeight="40.0" prefWidth="209.0" styleClass="nav-button" text="Customers" />
+                        <Button fx:id="devicesNavButton" layoutX="10.0" layoutY="54.0" mnemonicParsing="false" onAction="#devicesNavButtonOnAction" prefHeight="40.0" prefWidth="209.0" styleClass="nav-button" text="Devices" />
                         <Button fx:id="repairsNavButton" layoutX="10.0" layoutY="58.0" mnemonicParsing="false" onAction="#repairsNavButtonOnAction" prefHeight="40.0" prefWidth="209.0" styleClass="nav-button" text="Repair Management" />
                         <Button fx:id="sparePartsNavButton" layoutX="10.0" layoutY="106.0" mnemonicParsing="false" onAction="#sparePartsNavButtonOnAction" prefHeight="40.0" prefWidth="209.0" styleClass="nav-button" text="Spare Parts" />
                         <Button fx:id="suppliersNavButton" layoutX="10.0" layoutY="154.0" mnemonicParsing="false" onAction="#suppliersNavButtonOnAction" prefHeight="40.0" prefWidth="209.0" styleClass="nav-button" text="Suppliers" />

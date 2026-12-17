@@ -15,8 +15,7 @@
 <?import javafx.scene.layout.StackPane?>
 <?import javafx.scene.layout.VBox?>
 
-
-<AnchorPane prefHeight="728.0" prefWidth="1118.0" xmlns="http://javafx.com/javafx/26" xmlns:fx="http://javafx.com/fxml/1" fx:controller="controller.customerManagementController.Customer_management_page_controller">
+<AnchorPane prefHeight="750.0" prefWidth="1118.0" xmlns="http://javafx.com/javafx/26" xmlns:fx="http://javafx.com/fxml/1" fx:controller="controller.customerManagementController.Customer_management_page_controller">
    <children>
       <BorderPane prefHeight="702.0" prefWidth="1118.0" styleClass="dashboard-root">
          <stylesheets>
@@ -25,9 +24,9 @@
             <URL value="@../css/customer-management-page.css" />
          </stylesheets>
          <left>
-            <VBox prefHeight="726.0" prefWidth="199.0" styleClass="sidebar" BorderPane.alignment="CENTER">
+            <VBox prefHeight="728.0" prefWidth="199.0" styleClass="sidebar" BorderPane.alignment="CENTER">
                <children>
-                  <VBox prefHeight="138.0" prefWidth="150.0" styleClass="sidebar-brand">
+                  <VBox prefHeight="125.0" prefWidth="210.0" styleClass="sidebar-brand">
                      <children>
                         <ImageView fitHeight="150.0" fitWidth="200.0" pickOnBounds="true" preserveRatio="true" styleClass="sidebar-logo">
                            <image>
@@ -38,7 +37,7 @@
                         <Label styleClass="sidebar-subtitle" text="ELECTRIC SHOP" />
                      </children>
                   </VBox>
-                  <VBox prefHeight="534.0" prefWidth="210.0" styleClass="navigation-menu">
+                  <VBox prefHeight="491.0" prefWidth="190.0" styleClass="navigation-menu">
                      <children>
                         <Button fx:id="dashboardNavButton" mnemonicParsing="false" onAction="#dashboardNavButtonOnAction" prefHeight="26.0" prefWidth="212.0" styleClass="nav-button" text="Dashboard" />
                         <Button fx:id="customersNavButton" layoutX="10.0" layoutY="10.0" mnemonicParsing="false" onAction="#customersNavButtonOnAction" prefHeight="26.0" prefWidth="212.0" text="Customers">
@@ -47,6 +46,7 @@
                               <String fx:value="nav-button-active" />
                            </styleClass>
                         </Button>
+                        <Button fx:id="devicesNavButton" layoutX="10.0" layoutY="106.0" mnemonicParsing="false" onAction="#devicesNavButtonOnAction" prefHeight="26.0" prefWidth="212.0" styleClass="nav-button" text="Devices" />
                         <Button fx:id="repairsNavButton" layoutX="10.0" layoutY="44.0" mnemonicParsing="false" onAction="#repairsNavButtonOnAction" prefHeight="26.0" prefWidth="212.0" styleClass="nav-button" text="Repair Management" />
                         <Button fx:id="sparePartsNavButton" layoutX="10.0" layoutY="79.0" mnemonicParsing="false" onAction="#sparePartsNavButtonOnAction" prefHeight="26.0" prefWidth="212.0" styleClass="nav-button" text="Spare Parts" />
                         <Button fx:id="suppliersNavButton" layoutX="10.0" layoutY="113.0" mnemonicParsing="false" onAction="#suppliersNavButtonOnAction" prefHeight="26.0" prefWidth="212.0" styleClass="nav-button" text="Suppliers" />
@@ -99,7 +99,7 @@
                   </HBox>
                </top>
                <center>
-                  <VBox prefHeight="200.0" prefWidth="100.0" styleClass="customer-content" BorderPane.alignment="CENTER">
+                  <VBox prefHeight="639.0" prefWidth="838.0" styleClass="customer-content" BorderPane.alignment="CENTER">
                      <children>
                         <HBox prefHeight="100.0" prefWidth="200.0" styleClass="customer-action-bar">
                            <children>

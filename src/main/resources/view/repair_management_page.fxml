@@ -19,7 +19,6 @@
 <?import javafx.scene.layout.StackPane?>
 <?import javafx.scene.layout.VBox?>
 
-
 <AnchorPane prefHeight="720.0" prefWidth="1472.0" xmlns="http://javafx.com/javafx/26" xmlns:fx="http://javafx.com/fxml/1" fx:controller="controller.repairManagemntController.Repair_management_page_controller">
    <stylesheets>
       <URL value="@../css/common.css" />
@@ -48,6 +47,7 @@
                      <children>
                         <Button fx:id="dashboardNavButton" mnemonicParsing="false" onAction="#dashboardNavButtonOnAction" prefHeight="23.0" prefWidth="217.0" styleClass="nav-button" text="Dashboard" />
                         <Button fx:id="customersNavButton" layoutX="10.0" layoutY="10.0" mnemonicParsing="false" onAction="#customersNavButtonOnAction" prefHeight="23.0" prefWidth="217.0" styleClass="nav-button" text="Customers" />
+                        <Button fx:id="devicesNavButton" layoutX="10.0" layoutY="54.0" mnemonicParsing="false" onAction="#devicesNavButtonOnAction" prefHeight="23.0" prefWidth="217.0" styleClass="nav-button" text="Devices" />
                         <Button fx:id="repairsNavButton" layoutX="10.0" layoutY="37.0" mnemonicParsing="false" onAction="#repairsNavButtonOnAction" prefHeight="23.0" prefWidth="217.0" text="Repair Management">
                            <styleClass>
                               <String fx:value="nav-button" />

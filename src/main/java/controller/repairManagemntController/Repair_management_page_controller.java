@@ -74,6 +74,9 @@ public class Repair_management_page_controller {
     private Button dashboardNavButton;
 
     @FXML
+    private Button devicesNavButton;
+
+    @FXML
     private Button employeesNavButton;
 
     @FXML
@@ -131,6 +134,11 @@ public class Repair_management_page_controller {
 
     @FXML
     void dashboardNavButtonOnAction(ActionEvent event) {
+
+    }
+
+    @FXML
+    void devicesNavButtonOnAction(ActionEvent event) {
 
     }
 
