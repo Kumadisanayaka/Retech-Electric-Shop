@@ -8,7 +8,7 @@
 /* Header */
 
 .form-header {
-    -fx-padding: 0 0 10 0;
+    -fx-padding: 5 5 10 5;
 }
 
 .add-estimate-content {
