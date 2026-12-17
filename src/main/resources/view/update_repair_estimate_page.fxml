@@ -15,7 +15,7 @@
 <?import javafx.scene.layout.HBox?>
 <?import javafx.scene.layout.VBox?>
 
-<AnchorPane prefHeight="782.0" prefWidth="836.0" xmlns="http://javafx.com/javafx/26" xmlns:fx="http://javafx.com/fxml/1" fx:controller="controller.repairManagemntController.Create_repair_estimate_page_controller">
+<AnchorPane prefHeight="782.0" prefWidth="836.0" xmlns="http://javafx.com/javafx/26" xmlns:fx="http://javafx.com/fxml/1" fx:controller="controller.repairManagemntController.Update_repair_estimate_page_controller">
    <stylesheets>
       <URL value="@../css/common.css" />
       <URL value="@../css/dashboard.css" />
@@ -24,7 +24,7 @@
       <URL value="@../css/create-repair-estimate-page.css" />
    </stylesheets>
    <children>
-      <VBox prefHeight="806.0" prefWidth="882.0" spacing="10.0" styleClass="add-estimate-page">
+      <VBox prefHeight="806.0" prefWidth="867.0" spacing="10.0" styleClass="add-estimate-page">
          <padding>
             <Insets bottom="10.0" left="10.0" right="10.0" top="10.0" />
          </padding>
@@ -33,8 +33,8 @@
                <children>
                   <VBox prefHeight="90.0" prefWidth="385.0" spacing="5.0" styleClass="header-title-group">
                      <children>
-                        <Label styleClass="page-title" text="Create Repair Estimate" />
-                        <Label styleClass="welcome-label" text="Create a new repair estimate for a customer device." />
+                        <Label styleClass="page-title" text="Update Repair Estimate" />
+                        <Label styleClass="welcome-label" text="Update existing repair estimate information." />
                      </children>
                   </VBox>
                </children>
@@ -42,11 +42,11 @@
                   <Insets bottom="10.0" left="10.0" right="10.0" top="10.0" />
                </padding>
             </HBox>
-            <ScrollPane fitToWidth="true" prefHeight="200.0" prefWidth="200.0" styleClass="dashboard-scroll" VBox.vgrow="ALWAYS">
+            <ScrollPane fitToWidth="true" prefHeight="681.0" prefWidth="862.0" styleClass="dashboard-scroll" VBox.vgrow="ALWAYS">
               <content>
                 <AnchorPane minHeight="0.0" minWidth="0.0" prefHeight="778.0" prefWidth="907.0">
                      <children>
-                        <VBox alignment="TOP_CENTER" layoutX="-1.0" prefHeight="789.0" prefWidth="883.0" spacing="20.0" styleClass="add-estimate-content">
+                        <VBox alignment="TOP_CENTER" layoutX="-1.0" minHeight="0.0" prefWidth="883.0" spacing="10.0" styleClass="add-estimate-content">
                            <children>
                               <VBox maxWidth="802.0" prefHeight="766.0" prefWidth="750.0" spacing="20.0" styleClass="customer-form-section">
                                  <padding>
@@ -64,8 +64,8 @@
                                           </VBox>
                                           <VBox layoutX="10.0" layoutY="10.0" prefHeight="77.0" prefWidth="329.0" styleClass="customer-form-group">
                                              <children>
-                                                <Label styleClass="form-label" text="Customer" />
-                                                <ComboBox fx:id="cmbCustomers" prefHeight="18.0" prefWidth="318.0" promptText="Select Customer" styleClass="text-field" />
+                                                <Label styleClass="form-label" text="Customer Code" />
+                                                <TextField fx:id="txtCustomerCode" editable="false" promptText="Customer Code" styleClass="text-field" />
                                              </children>
                                           </VBox>
                                        </children>
@@ -74,8 +74,8 @@
                                        <children>
                                           <VBox prefHeight="77.0" prefWidth="329.0" styleClass="customer-form-group">
                                              <children>
-                                                <Label styleClass="form-label" text="Device" />
-                                                <ComboBox fx:id="cmbCustomerDevice" prefHeight="45.0" prefWidth="332.0" promptText="Select Customer Device" styleClass="text-field" />
+                                                <Label styleClass="form-label" text="Device Code" />
+                                                <ComboBox fx:id="cmbDeviceCode" prefHeight="18.0" prefWidth="318.0" promptText="Select Device Code" styleClass="text-field" />
                                              </children>
                                           </VBox>
                                           <VBox layoutX="10.0" layoutY="10.0" prefHeight="77.0" prefWidth="329.0" styleClass="customer-form-group">
@@ -140,7 +140,7 @@
                                     <HBox alignment="CENTER_RIGHT" prefHeight="100.0" prefWidth="200.0" spacing="12.0" styleClass="estimate-form-buttons">
                                        <children>
                                           <Button fx:id="cancelButton" mnemonicParsing="false" onAction="#cancelButtonOnAction" styleClass="secondary-button" text="Cancel" />
-                                          <Button fx:id="saveEstimateButton" mnemonicParsing="false" onAction="#saveEstimateButtonOnAction" styleClass="primary-button" text="Save Estimate" />
+                                          <Button fx:id="updateEstimateButton" mnemonicParsing="false" onAction="#updateEstimateButtonOnAction" styleClass="primary-button" text="Update Estimate" />
                                        </children>
                                     </HBox>
                                  </children>

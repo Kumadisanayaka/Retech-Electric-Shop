@@ -1,4 +1,90 @@
 package controller.repairManagemntController;
 
+import javafx.event.ActionEvent;
+import javafx.fxml.FXML;
+import javafx.scene.control.Button;
+import javafx.scene.control.ComboBox;
+import javafx.scene.control.DatePicker;
+import javafx.scene.control.Label;
+import javafx.scene.control.TableColumn;
+import javafx.scene.control.TableView;
+import javafx.scene.control.TextArea;
+import javafx.scene.control.TextField;
+
 public class Update_repair_estimate_page_controller {
+
+    @FXML
+    private Button AddSparePartButton;
+
+    @FXML
+    private Button addLabourChargeButton;
+
+    @FXML
+    private Button cancelButton;
+
+    @FXML
+    private TableColumn<?, ?> clmActions;
+
+    @FXML
+    private TableColumn<?, ?> clmDescription;
+
+    @FXML
+    private TableColumn<?, ?> clmQuantity;
+
+    @FXML
+    private TableColumn<?, ?> clmSubtotal;
+
+    @FXML
+    private TableColumn<?, ?> clmUnitPrice;
+
+    @FXML
+    private ComboBox<?> cmbDeviceCode;
+
+    @FXML
+    private ComboBox<?> cmbEmployees;
+
+    @FXML
+    private DatePicker datePickerExpectedCompDate;
+
+    @FXML
+    private Label lblTotalEstimatedAmount;
+
+    @FXML
+    private TableView<?> tblEstimateItems;
+
+    @FXML
+    private TextArea textAreaAdditionalNotes;
+
+    @FXML
+    private TextField txtCustomerCode;
+
+    @FXML
+    private TextField txtEstimateCode;
+
+    @FXML
+    private TextField txtEstimatedDays;
+
+    @FXML
+    private Button updateEstimateButton;
+
+    @FXML
+    void AddSparePartButtonOnAction(ActionEvent event) {
+
+    }
+
+    @FXML
+    void addLabourChargeButtonOnAction(ActionEvent event) {
+
+    }
+
+    @FXML
+    void cancelButtonOnAction(ActionEvent event) {
+
+    }
+
+    @FXML
+    void updateEstimateButtonOnAction(ActionEvent event) {
+
+    }
+
 }
