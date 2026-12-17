@@ -11,8 +11,7 @@
 <?import javafx.scene.layout.HBox?>
 <?import javafx.scene.layout.VBox?>
 
-
-<AnchorPane prefHeight="884.0" prefWidth="1240.0" styleClass="view-estimate-content" xmlns="http://javafx.com/javafx/26" xmlns:fx="http://javafx.com/fxml/1" fx:controller="controller.repairManagemntController.View_repair_estimate_page_controller">
+<AnchorPane prefHeight="725.0" prefWidth="1212.0" styleClass="view-estimate-content" xmlns="http://javafx.com/javafx/26" xmlns:fx="http://javafx.com/fxml/1" fx:controller="controller.repairManagemntController.View_repair_estimate_page_controller">
    <stylesheets>
       <URL value="@../css/common.css" />
       <URL value="@../css/repair-management-page.css" />
@@ -21,9 +20,9 @@
       <URL value="@../css/dashboard.css" />
    </stylesheets>
    <children>
-      <VBox prefHeight="900.0" prefWidth="1230.0" spacing="20.0" styleClass="view-estimate-page">
+      <VBox prefHeight="745.0" prefWidth="1202.0" spacing="20.0" styleClass="view-estimate-page">
          <children>
-            <HBox prefHeight="100.0" prefWidth="200.0" styleClass="dashboard-header">
+            <HBox prefHeight="58.0" prefWidth="1181.0" styleClass="dashboard-header">
                <children>
                   <VBox prefHeight="95.0" prefWidth="446.0" styleClass="header-title-group">
                      <children>
@@ -31,12 +30,6 @@
                         <Label styleClass="welcome-label" text="View complete information about this repair estimate." />
                      </children>
                   </VBox>
-                  <HBox minWidth="40.0" prefHeight="47.0" prefWidth="588.0" spacing="15.0" styleClass="estimate-form-buttons">
-                     <children>
-                        <Button fx:id="cancelButton" mnemonicParsing="false" onAction="#cancelButtonOnAction" styleClass="secondary-button" text="Cancel" />
-                        <Button fx:id="editEstimateButton" mnemonicParsing="false" onAction="#editEstimateButtonOnAction" styleClass="primary-button" text="Edit Estimate" />
-                     </children>
-                  </HBox>
                </children>
                <padding>
                   <Insets bottom="10.0" left="10.0" right="10.0" top="10.0" />
@@ -45,9 +38,9 @@
                   <Insets />
                </VBox.margin>
             </HBox>
-            <ScrollPane fitToHeight="true" fitToWidth="true" hbarPolicy="NEVER" minHeight="0.0" prefHeight="922.0" prefWidth="977.0" VBox.vgrow="ALWAYS">
+            <ScrollPane fitToHeight="true" fitToWidth="true" hbarPolicy="NEVER" minHeight="0.0" prefHeight="542.0" prefWidth="1153.0" VBox.vgrow="ALWAYS">
                <content>
-                  <VBox prefHeight="754.0" prefWidth="944.0" styleClass="view-estimate-content">
+                  <VBox prefHeight="543.0" prefWidth="1148.0" styleClass="view-estimate-content">
                      <children>
                         <VBox prefHeight="194.0" prefWidth="945.0" styleClass="view-details-section">
                            <children>
@@ -60,56 +53,47 @@
                                           <Label fx:id="lblEstimateCode" styleClass="detail-value" text="EST-0001" />
                                        </children>
                                     </VBox>
-                                    <VBox layoutX="10.0" layoutY="10.0" prefHeight="100.0" prefWidth="383.0" styleClass="detail-info-group">
+                                    <VBox layoutX="10.0" layoutY="10.0" prefHeight="100.0" prefWidth="222.0" styleClass="detail-info-group">
                                        <children>
                                           <Label styleClass="detail-label" text="Estimate Date" />
                                           <Label fx:id="lblEstimateDate" styleClass="detail-value" text="2026-12-16" />
                                        </children>
                                     </VBox>
-                                    <VBox prefHeight="100.0" prefWidth="383.0" styleClass="detail-info-group">
+                                    <VBox prefHeight="100.0" prefWidth="222.0" styleClass="detail-info-group">
                                        <children>
                                           <Label styleClass="detail-label" text="Prepared By" />
                                           <Label fx:id="lblPreparedByEmployee" styleClass="detail-value" text="Employee Name" />
+                                       </children>
+                                    </VBox>
+                                    <VBox prefHeight="56.0" prefWidth="222.0" styleClass="detail-info-group">
+                                       <children>
+                                          <Label styleClass="detail-label" text="Estimated Days" />
+                                          <Label fx:id="lblEstimatedDays" styleClass="detail-value" text="5 Days" />
                                        </children>
                                     </VBox>
                                  </children>
                               </HBox>
                               <HBox layoutX="33.0" layoutY="72.0" prefHeight="66.0" prefWidth="898.0" spacing="15.0" styleClass="detail-info-row">
                                  <children>
-                                    <VBox layoutX="10.0" layoutY="10.0" prefHeight="56.0" prefWidth="220.0" styleClass="detail-info-group">
-                                       <children>
-                                          <Label styleClass="detail-label" text="Estimated Days" />
-                                          <Label fx:id="lblEstimatedDays" styleClass="detail-value" text="5 Days" />
-                                       </children>
-                                    </VBox>
-                                    <VBox prefHeight="66.0" prefWidth="358.0" styleClass="detail-info-group">
+                                    <VBox prefHeight="66.0" prefWidth="222.0" styleClass="detail-info-group">
                                        <children>
                                           <Label styleClass="detail-label" text="Expected Completion Date" />
                                           <Label fx:id="lblExpectedCompletionDate" styleClass="detail-value" text="2026-12-21" />
                                        </children>
                                     </VBox>
-                                 </children>
-                              </HBox>
-                           </children>
-                        </VBox>
-                        <VBox layoutX="15.0" layoutY="15.0" prefHeight="217.0" prefWidth="861.0" styleClass="view-details-section">
-                           <children>
-                              <Label styleClass="section-heading" text="Customer &amp; Device Information" />
-                              <HBox prefHeight="66.0" prefWidth="898.0" spacing="15.0" styleClass="detail-info-row">
-                                 <children>
-                                    <VBox prefHeight="56.0" prefWidth="290.0" styleClass="detail-info-group">
+                                    <VBox prefHeight="56.0" prefWidth="222.0" styleClass="detail-info-group">
                                        <children>
                                           <Label styleClass="detail-label" text="Customer Name" />
                                           <Label fx:id="lblCustomerName" styleClass="detail-value" text="Customer Name" />
                                        </children>
                                     </VBox>
-                                    <VBox layoutX="10.0" layoutY="10.0" prefHeight="56.0" prefWidth="316.0" styleClass="detail-info-group">
+                                    <VBox prefHeight="56.0" prefWidth="222.0" styleClass="detail-info-group">
                                        <children>
                                           <Label styleClass="detail-label" text="Phone Number" />
                                           <Label fx:id="lblPhoneNumber" styleClass="detail-value" text="07XXXXXXXX" />
                                        </children>
                                     </VBox>
-                                    <VBox prefHeight="100.0" prefWidth="383.0" styleClass="detail-info-group">
+                                    <VBox prefHeight="100.0" prefWidth="222.0" styleClass="detail-info-group">
                                        <children>
                                           <Label styleClass="detail-label" text="Device Name" />
                                           <Label fx:id="lblDeviceName" styleClass="detail-value" text="Refrigerator" />
@@ -117,15 +101,15 @@
                                     </VBox>
                                  </children>
                               </HBox>
-                              <HBox layoutX="33.0" layoutY="72.0" prefHeight="66.0" prefWidth="898.0" spacing="15.0" styleClass="detail-info-row">
+                              <HBox layoutX="33.0" layoutY="140.0" prefHeight="66.0" prefWidth="898.0" spacing="15.0" styleClass="detail-info-row">
                                  <children>
-                                    <VBox layoutX="10.0" layoutY="10.0" prefHeight="56.0" prefWidth="290.0" styleClass="detail-info-group">
+                                    <VBox prefHeight="56.0" prefWidth="222.0" styleClass="detail-info-group">
                                        <children>
                                           <Label styleClass="detail-label" text="Brand" />
                                           <Label fx:id="lblBrand" styleClass="detail-value" text="Samsung" />
                                        </children>
                                     </VBox>
-                                    <VBox prefHeight="100.0" prefWidth="383.0" styleClass="detail-info-group">
+                                    <VBox prefHeight="100.0" prefWidth="222.0" styleClass="detail-info-group">
                                        <children>
                                           <Label styleClass="detail-label" text="Model" />
                                           <Label fx:id="lblModelName" styleClass="detail-value" text="Model Name" />
@@ -149,7 +133,7 @@
                               </TableView>
                            </children>
                         </VBox>
-                        <VBox layoutX="15.0" layoutY="250.0" prefHeight="119.0" prefWidth="945.0" styleClass="view-details-section">
+                        <VBox layoutX="15.0" layoutY="250.0" prefHeight="107.0" prefWidth="1166.0" styleClass="view-details-section">
                            <children>
                               <Label styleClass="section-heading" text="Estimate Summary" />
                               <HBox prefHeight="66.0" prefWidth="898.0" spacing="15.0" styleClass="detail-info-row">
@@ -166,10 +150,10 @@
                                           <Label fx:id="lblEstimateStatus" styleClass="detail-value" text="PENDING" />
                                        </children>
                                     </VBox>
-                                    <VBox layoutX="426.0" layoutY="10.0" prefHeight="100.0" prefWidth="383.0" styleClass="detail-info-group">
+                                    <VBox layoutX="426.0" layoutY="10.0" prefHeight="56.0" prefWidth="639.0" styleClass="detail-info-group">
                                        <children>
                                           <Label styleClass="detail-label" text="Additional Notes" />
-                                          <Label fx:id="lblAdditionalNotes" prefHeight="32.0" prefWidth="386.0" styleClass="notes-value" text="Additional repair details or notes." />
+                                          <Label fx:id="lblAdditionalNotes" prefHeight="32.0" prefWidth="638.0" styleClass="notes-value" text="Additional repair details or notes." />
                                        </children>
                                     </VBox>
                                  </children>
@@ -183,6 +167,12 @@
                   </VBox>
                </content>
             </ScrollPane>
+            <HBox minWidth="40.0" prefHeight="29.0" prefWidth="1153.0" spacing="15.0" styleClass="estimate-form-buttons">
+               <children>
+                  <Button fx:id="cancelButton" mnemonicParsing="false" onAction="#cancelButtonOnAction" styleClass="secondary-button" text="Cancel" />
+                  <Button fx:id="editEstimateButton" mnemonicParsing="false" onAction="#editEstimateButtonOnAction" styleClass="primary-button" text="Edit Estimate" />
+               </children>
+            </HBox>
          </children>
          <padding>
             <Insets bottom="25.0" left="25.0" right="25.0" top="25.0" />
