@@ -5,8 +5,7 @@
 <?import javafx.scene.control.Button?>
 <?import javafx.scene.control.ComboBox?>
 <?import javafx.scene.control.Label?>
-<?import javafx.scene.control.Tab?>
-<?import javafx.scene.control.TabPane?>
+<?import javafx.scene.control.ScrollPane?>
 <?import javafx.scene.control.TableColumn?>
 <?import javafx.scene.control.TableView?>
 <?import javafx.scene.control.TextField?>
@@ -19,13 +18,16 @@
 <?import javafx.scene.layout.StackPane?>
 <?import javafx.scene.layout.VBox?>
 
-<AnchorPane prefHeight="720.0" prefWidth="1472.0" xmlns="http://javafx.com/javafx/26" xmlns:fx="http://javafx.com/fxml/1" fx:controller="controller.repairManagemntController.Repair_management_page_controller">
+<AnchorPane prefHeight="720.0" prefWidth="1472.0" xmlns="http://javafx.com/javafx/26" xmlns:fx="http://javafx.com/fxml/1" fx:controller="controller.sparePartsManagementController.Spare_parts_management_page_controller">
    <stylesheets>
       <URL value="@../css/common.css" />
-      <URL value="@../css/dashboard.css" />
       <URL value="@../css/customer-management-page.css" />
       <URL value="@../css/login-page.css" />
       <URL value="@../css/repair-management-page.css" />
+      <URL value="@../css/spare-parts-page.css" />
+      <URL value="@../css/dashboard.css" />
+      <URL value="@../css/create-repair-estimate-page.css" />
+      <URL value="@../css/create-repair-job-page.css" />
    </stylesheets>
    <children>
       <BorderPane prefHeight="720.0" prefWidth="1472.0" styleClass="dashboard-root">
@@ -48,13 +50,12 @@
                         <Button fx:id="dashboardNavButton" mnemonicParsing="false" onAction="#dashboardNavButtonOnAction" prefHeight="23.0" prefWidth="217.0" styleClass="nav-button" text="Dashboard" />
                         <Button fx:id="customersNavButton" layoutX="10.0" layoutY="10.0" mnemonicParsing="false" onAction="#customersNavButtonOnAction" prefHeight="23.0" prefWidth="217.0" styleClass="nav-button" text="Customers" />
                         <Button fx:id="devicesNavButton" layoutX="10.0" layoutY="54.0" mnemonicParsing="false" onAction="#devicesNavButtonOnAction" prefHeight="23.0" prefWidth="217.0" styleClass="nav-button" text="Devices" />
-                        <Button fx:id="repairsNavButton" layoutX="10.0" layoutY="37.0" mnemonicParsing="false" onAction="#repairsNavButtonOnAction" prefHeight="23.0" prefWidth="217.0" text="Repair Management">
+                        <Button fx:id="repairsNavButton" layoutX="10.0" layoutY="37.0" mnemonicParsing="false" onAction="#repairsNavButtonOnAction" prefHeight="23.0" prefWidth="217.0" styleClass="nav-button" text="Repair Management" />
+                        <Button fx:id="sparePartsNavButton" layoutX="10.0" layoutY="64.0" mnemonicParsing="false" onAction="#sparePartsNavButtonOnAction" prefHeight="23.0" prefWidth="217.0" text="Spare Parts">
                            <styleClass>
                               <String fx:value="nav-button" />
                               <String fx:value="nav-button-active" />
-                           </styleClass>
-                        </Button>
-                        <Button fx:id="sparePartsNavButton" layoutX="10.0" layoutY="64.0" mnemonicParsing="false" onAction="#sparePartsNavButtonOnAction" prefHeight="23.0" prefWidth="217.0" styleClass="nav-button" text="Spare Parts" />
+                           </styleClass></Button>
                         <Button fx:id="suppliersNavButton" layoutX="10.0" layoutY="92.0" mnemonicParsing="false" onAction="#suppliersNavButtonOnAction" prefHeight="23.0" prefWidth="217.0" styleClass="nav-button" text="Suppliers" />
                         <Button fx:id="purchasesNavButton" layoutX="10.0" layoutY="119.0" mnemonicParsing="false" onAction="#purchasesNavButtonOnAction" prefHeight="23.0" prefWidth="217.0" styleClass="nav-button" text="Purchases" />
                         <Button fx:id="invoicesNavButton" layoutX="10.0" layoutY="146.0" mnemonicParsing="false" onAction="#invoicesNavButtonOnAction" prefHeight="23.0" prefWidth="217.0" styleClass="nav-button" text="Invoices" />
@@ -78,8 +79,8 @@
                      <children>
                         <VBox prefHeight="69.0" prefWidth="730.0" styleClass="header-title-group">
                            <children>
-                              <Label styleClass="page-title" text="Repair Management" />
-                              <Label styleClass="welcome-label" text="Manage repair estimates and jobs" />
+                              <Label styleClass="page-title" text="Spare Parts" />
+                              <Label styleClass="welcome-label" text="Manage spare parts, stock levels and product categories." />
                            </children>
                         </VBox>
                         <HBox prefHeight="69.0" prefWidth="304.0" styleClass="header-user-group">
@@ -105,134 +106,48 @@
                   </HBox>
                </top>
                <center>
-                  <VBox prefHeight="200.0" prefWidth="100.0" styleClass="repair-content" BorderPane.alignment="CENTER">
-                     <children>
-                        <HBox prefHeight="100.0" prefWidth="200.0" styleClass="repair-summary-cards">
+                  <ScrollPane prefHeight="200.0" prefWidth="200.0" BorderPane.alignment="CENTER">
+                     <content>
+                        <VBox prefHeight="535.0" prefWidth="1232.0" styleClass="content-container">
                            <children>
-                              <VBox prefHeight="200.0" prefWidth="100.0" styleClass="summary-card">
+                              <VBox prefHeight="94.0" prefWidth="1232.0" spacing="20.0" styleClass="spare-parts-content">
                                  <children>
-                                    <Label styleClass="card-title" text="Total Estimates" />
-                                    <Label fx:id="lblTotalEstimatesValue" styleClass="card-value" text="04" />
+                                    <HBox alignment="CENTER_LEFT" prefHeight="100.0" prefWidth="200.0" spacing="10.0" styleClass="page-toolbar">
+                                       <children>
+                                          <TextField fx:id="txtSearch" prefWidth="351.0" promptText="Search by part code or name..." styleClass="search-field" />
+                                          <ComboBox fx:id="cmbCategories" prefWidth="170.0" promptText="All Categories" styleClass="filter-combo-box" />
+                                          <ComboBox fx:id="cmbStatus" prefHeight="45.0" prefWidth="193.0" promptText="All Stock Status" styleClass="filter-combo-box" />
+                                          <Region prefHeight="45.0" prefWidth="26.0" />
+                                          <Button fx:id="manageCategoriesButton" mnemonicParsing="false" onAction="#manageCategoriesButtonOnAction" styleClass="secondary-button" text="Manage Categories" />
+                                          <Button fx:id="addSparePartsButton" mnemonicParsing="false" onAction="#addSparePartsButtonOnAction" styleClass="primary-button" text="+ Add Spare Part" />
+                                       </children>
+                                    </HBox>
                                  </children>
                               </VBox>
-                              <Region prefHeight="150.0" prefWidth="50.0" />
-                              <VBox layoutX="10.0" layoutY="10.0" prefHeight="200.0" prefWidth="100.0" styleClass="summary-card">
+                              <VBox prefHeight="405.0" prefWidth="1190.0" spacing="12.0" styleClass="table-container">
                                  <children>
-                                    <Label styleClass="card-title" text="Total Repair Jobs" />
-                                    <Label fx:id="lblTotalJobsValue" styleClass="card-value" text="03" />
-                                 </children>
-                              </VBox>
-                              <Region prefHeight="150.0" prefWidth="54.0" />
-                              <VBox layoutX="248.0" layoutY="10.0" prefHeight="200.0" prefWidth="100.0" styleClass="summary-card">
-                                 <children>
-                                    <Label styleClass="card-title" text="In Progress" />
-                                    <Label fx:id="lblInProgressValue" styleClass="card-value" text="02" />
-                                 </children>
-                              </VBox>
-                              <Region prefHeight="150.0" prefWidth="52.0" />
-                              <VBox layoutX="487.0" layoutY="10.0" prefHeight="200.0" prefWidth="100.0" styleClass="summary-card">
-                                 <children>
-                                    <Label styleClass="card-title" text="Completed" />
-                                    <Label fx:id="lblCompletedValue" styleClass="card-value" text="00" />
+                                    <Label styleClass="section-title" text="Spare Parts List" />
+                                    <TableView fx:id="tblSparePartList" prefHeight="352.0" prefWidth="1190.0">
+                                      <columns>
+                                        <TableColumn fx:id="clmPartCode" minWidth="100.0" prefWidth="75.0" text="Part Code" />
+                                        <TableColumn fx:id="clmPartName" prefWidth="180.0" text="Part Name" />
+                                          <TableColumn fx:id="clmCategory" prefWidth="150.0" text="Category" />
+                                          <TableColumn fx:id="clmBrand" prefWidth="110.0" text="Brand" />
+                                          <TableColumn fx:id="clmStock" prefWidth="75.0" text="Stock" />
+                                          <TableColumn fx:id="clmSellingPrice" prefWidth="110.0" text="Selling Price" />
+                                          <TableColumn fx:id="clmStatus" prefWidth="145.60009765625" text="Status" />
+                                          <TableColumn fx:id="clmAction" prefWidth="315.19998779296884" text="Action" />
+                                      </columns>
+                                       <columnResizePolicy>
+                                          <TableView fx:constant="CONSTRAINED_RESIZE_POLICY" />
+                                       </columnResizePolicy>
+                                    </TableView>
                                  </children>
                               </VBox>
                            </children>
-                        </HBox>
-                        <TabPane fx:id="IdRepairTabPane" prefHeight="392.0" prefWidth="1051.0" tabClosingPolicy="UNAVAILABLE">
-                          <tabs>
-                            <Tab fx:id="IdEstimateTab" text="Repair Estimates">
-                              <content>
-                                <AnchorPane minHeight="0.0" minWidth="0.0" prefHeight="180.0" prefWidth="200.0">
-                                       <children>
-                                          <VBox layoutX="2.0" layoutY="2.0" prefHeight="335.0" prefWidth="1171.0" styleClass="tab-content-area">
-                                             <children>
-                                                <HBox prefHeight="59.0" prefWidth="1050.0" styleClass="estimateActionBar">
-                                                   <children>
-                                                      <TextField fx:id="estimateSearchField" prefWidth="754.0" promptText="Search estimates By estimate Code..." styleClass="customer-search-field" />
-                                                      <ComboBox fx:id="cmbFilterStatus" prefHeight="46.0" prefWidth="203.0" promptText="Filter by Status">
-                                                         <styleClass>
-                                                            <String fx:value="status-filter" />
-                                                            <String fx:value="list-cell" />
-                                                            <String fx:value="arrow-button" />
-                                                            <String fx:value="arrow" />
-                                                         </styleClass>
-                                                      </ComboBox>
-                                                      <Button fx:id="IdAddEstimateButton" mnemonicParsing="false" prefHeight="37.0" prefWidth="171.0" styleClass="add-customer-button" text="+ New Estimate" />
-                                                   </children>
-                                                </HBox>
-                                                <VBox prefHeight="280.0" prefWidth="1133.0" styleClass="customer-table-section">
-                                                   <children>
-                                                      <Label styleClass="section-heading" text="Repair Estimate List" />
-                                                      <TableView fx:id="estimateTable" prefHeight="200.0" prefWidth="200.0">
-                                                        <columns>
-                                                          <TableColumn fx:id="clmEstimateCode" prefWidth="106.39996600151062" text="Estimate Code" />
-                                                          <TableColumn fx:id="clmCustomer" prefWidth="129.60003662109375" text="Customer" />
-                                                            <TableColumn fx:id="clmDevice" prefWidth="121.59999084472656" text="Device" />
-                                                            <TableColumn fx:id="clmEstimateDate" prefWidth="129.5999755859375" text="Estimate Date" />
-                                                            <TableColumn fx:id="clmEstimatedAmount" prefWidth="136.800048828125" text="Estimated Amount" />
-                                                            <TableColumn fx:id="clmExpectedCompletion" prefWidth="144.79986572265625" text="Expected Completion" />
-                                                            <TableColumn fx:id="clmStatus" prefWidth="88.0" text="Status" />
-                                                            <TableColumn fx:id="clmActions" prefWidth="268.80001220703116" text="Actions" />
-                                                        </columns>
-                                                      </TableView>
-                                                   </children>
-                                                </VBox>
-                                             </children>
-                                          </VBox>
-                                       </children>
-                                    </AnchorPane>
-                              </content>
-                            </Tab>
-                            <Tab fx:id="IdJobsTab" text="Repair Jobs">
-                              <content>
-                                <AnchorPane minHeight="0.0" minWidth="0.0" prefHeight="180.0" prefWidth="200.0">
-                                       <children>
-                                          <VBox layoutY="1.0" prefHeight="335.0" prefWidth="1171.0" styleClass="tab-content-area">
-                                             <children>
-                                                <VBox prefHeight="53.0" prefWidth="1171.0" styleClass="tab-content-area">
-                                                   <children>
-                                                      <HBox prefHeight="100.0" prefWidth="200.0" styleClass="jobActionBar">
-                                                         <children>
-                                                            <TextField fx:id="JobSearchField" promptText="Search repair jobs By Job ID,  customer or device " styleClass="customer-search-field" />
-                                                            <ComboBox fx:id="cmbFilterStatus" prefHeight="45.0" prefWidth="272.0" promptText="Filter by Status" styleClass="status-filter" />
-                                                         </children>
-                                                      </HBox>
-                                                   </children>
-                                                </VBox>
-                                                <VBox prefHeight="285.0" prefWidth="1171.0" styleClass="customer-table-section">
-                                                   <children>
-                                                      <Label styleClass="section-heading" text="Repair Job List" />
-                                                      <TableView prefHeight="200.0" prefWidth="200.0">
-                                                        <columns>
-                                                          <TableColumn fx:id="clmJobCode" prefWidth="75.0" text="Job Code" />
-                                                          <TableColumn fx:id="clmEstimateCode" prefWidth="119.19998931884766" text="Estimate Code" />
-                                                            <TableColumn fx:id="clmCustomer" prefWidth="77.60005187988281" text="Customer" />
-                                                            <TableColumn fx:id="clmDevice" minWidth="3.20001220703125" prefWidth="93.60003662109375" text="Device" />
-                                                            <TableColumn fx:id="clmTechnician" prefWidth="75.199951171875" text="Technician" />
-                                                            <TableColumn fx:id="clmStartDate" prefWidth="117.59994506835938" text="Start Date" />
-                                                            <TableColumn fx:id="clmExpectedCompletion" prefWidth="136.800048828125" text="Expected Completion" />
-                                                            <TableColumn fx:id="clmActualCompletion" prefWidth="116.800048828125" text="Actual Completion" />
-                                                            <TableColumn fx:id="clmStatus" prefWidth="84.0" text="Status" />
-                                                            <TableColumn fx:id="clmActions" prefWidth="238.39984130859375" text="Actions" />
-                                                        </columns>
-                                                      </TableView>
-                                                   </children>
-                                                </VBox>
-                                             </children>
-                                          </VBox>
-                                       </children>
-                                    </AnchorPane>
-                              </content>
-                            </Tab>
-                          </tabs>
-                           <styleClass>
-                              <String fx:value="repair-tab-content" />
-                              <String fx:value="repair-tab-pane" />
-                              <String fx:value="tab-label" />
-                           </styleClass>
-                        </TabPane>
-                     </children>
-                  </VBox>
+                        </VBox>
+                     </content>
+                  </ScrollPane>
                </center>
             </BorderPane>
          </center>

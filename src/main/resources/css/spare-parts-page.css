@@ -1,0 +1,267 @@
+/* Spare Parts Content */
+
+.spare-parts-content {
+    -fx-background-color: #F5F7FB;
+    -fx-padding: 25px;
+    -fx-spacing: 20px;
+}
+
+/* Toolbar */
+
+.spare-parts-content .page-toolbar {
+    -fx-alignment: center-left;
+    -fx-spacing: 10px;
+}
+
+.spare-parts-content .search-field {
+    -fx-pref-height: 38px;
+    -fx-background-color: #FFFFFF;
+    -fx-border-color: #E2E8F0;
+    -fx-border-radius: 3px;
+    -fx-background-radius: 3px;
+    -fx-padding: 0 10px;
+}
+
+.spare-parts-content .filter-combo-box {
+    -fx-pref-height: 38px;
+    -fx-background-color: #FFFFFF;
+    -fx-border-color: #E2E8F0;
+    -fx-border-radius: 3px;
+    -fx-background-radius: 3px;
+}
+
+/* Buttons */
+
+.spare-parts-content .primary-button {
+    -fx-background-color: #17233D;
+    -fx-text-fill: #FFFFFF;
+    -fx-font-weight: bold;
+    -fx-padding: 10px 16px;
+    -fx-cursor: hand;
+}
+
+.spare-parts-content .secondary-button {
+    -fx-background-color: #FFFFFF;
+    -fx-text-fill: #17233D;
+    -fx-border-color: #E2E8F0;
+    -fx-border-radius: 3px;
+    -fx-background-radius: 3px;
+    -fx-padding: 9px 14px;
+    -fx-cursor: hand;
+}
+
+/* Table Container */
+
+.spare-parts-content .table-container {
+    -fx-background-color: #FFFFFF;
+    -fx-padding: 18px;
+    -fx-border-color: #E2E8F0;
+    -fx-border-radius: 3px;
+    -fx-background-radius: 3px;
+}
+
+.spare-parts-content .table-title {
+    -fx-font-size: 16px;
+    -fx-font-weight: bold;
+    -fx-text-fill: #17233D;
+}
+
+/* Table */
+
+.spare-parts-content .data-table {
+    -fx-background-color: #FFFFFF;
+    -fx-border-color: #E2E8F0;
+    -fx-border-radius: 3px;
+    -fx-background-radius: 3px;
+}
+
+.spare-parts-content .data-table .column-header-background {
+    -fx-background-color: #F5F7FB;
+}
+
+.spare-parts-content .data-table .column-header {
+    -fx-background-color: #F5F7FB;
+    -fx-size: 40px;
+}
+
+.spare-parts-content .data-table .column-header .label {
+    -fx-text-fill: #17233D;
+    -fx-font-weight: bold;
+    -fx-font-size: 12px;
+}
+
+.spare-parts-content .data-table .table-cell {
+    -fx-text-fill: #334155;
+    -fx-font-size: 12px;
+    -fx-padding: 10px;
+    -fx-border-color: transparent transparent #E2E8F0 transparent;
+}
+
+.spare-parts-content .data-table .table-row-cell {
+    -fx-background-color: #FFFFFF;
+}
+
+.spare-parts-content .data-table .table-row-cell:selected {
+    -fx-background-color: #E8EDF5;
+}
+
+
+/*ADD SPARE PART PAGE*/
+
+.spare-parts-form-page {
+    -fx-background-color: #F5F7FB;
+    -fx-spacing: 20px;
+    -fx-padding: 25px;
+}
+
+/* Page Header */
+
+.spare-parts-form-page .page-header {
+    -fx-alignment: center-left;
+}
+
+.spare-parts-form-page .header-title-group {
+    -fx-spacing: 5px;
+}
+
+.spare-parts-form-page .page-title {
+    -fx-font-size: 22px;
+    -fx-font-weight: bold;
+    -fx-text-fill: #17233D;
+}
+
+.spare-parts-form-page .page-description {
+    -fx-font-size: 13px;
+    -fx-text-fill: #64748B;
+}
+
+/* Form Container */
+
+.spare-parts-form-page .form-container {
+    -fx-background-color: #FFFFFF;
+    -fx-padding: 20px;
+    -fx-spacing: 18px;
+    -fx-border-color: #E2E8F0;
+    -fx-border-radius: 3px;
+    -fx-background-radius: 3px;
+}
+
+/* Form Rows */
+
+.spare-parts-form-page .form-row {
+    -fx-spacing: 20px;
+    -fx-alignment: center-left;
+}
+
+/* Form Field Groups */
+
+.spare-parts-form-page .form-field-group {
+    -fx-spacing: 7px;
+}
+
+/* Field Labels */
+
+.spare-parts-form-page .field-label {
+    -fx-font-size: 13px;
+    -fx-font-weight: bold;
+    -fx-text-fill: #334155;
+}
+
+/* Text Fields */
+
+.spare-parts-form-page .form-field {
+    -fx-pref-height: 38px;
+    -fx-background-color: #FFFFFF;
+    -fx-border-color: #E2E8F0;
+    -fx-border-radius: 3px;
+    -fx-background-radius: 3px;
+    -fx-padding: 0 10px;
+    -fx-font-size: 13px;
+    -fx-text-fill: #334155;
+}
+
+.spare-parts-form-page .form-field:focused {
+    -fx-border-color: #2563EB;
+}
+
+/* Combo Boxes */
+
+.spare-parts-form-page .form-combo-box {
+    -fx-pref-height: 38px;
+    -fx-background-color: #FFFFFF;
+    -fx-border-color: #E2E8F0;
+    -fx-border-radius: 3px;
+    -fx-background-radius: 3px;
+    -fx-font-size: 13px;
+}
+
+/* Description Text Area */
+
+.spare-parts-form-page .form-text-area {
+    -fx-background-color: #FFFFFF;
+    -fx-border-color: #E2E8F0;
+    -fx-border-radius: 3px;
+    -fx-background-radius: 3px;
+    -fx-font-size: 13px;
+    -fx-text-fill: #334155;
+}
+
+.spare-parts-form-page .form-text-area .content {
+    -fx-background-color: #FFFFFF;
+    -fx-padding: 8px;
+}
+
+.spare-parts-form-page .form-text-area:focused {
+    -fx-border-color: #2563EB;
+}
+
+/* Action Bar */
+
+.spare-parts-form-page .form-action-bar {
+    -fx-alignment: center-right;
+    -fx-spacing: 10px;
+}
+
+/* Secondary Buttons */
+
+.spare-parts-form-page .secondary-button {
+    -fx-background-color: #FFFFFF;
+    -fx-text-fill: #17233D;
+    -fx-border-color: #E2E8F0;
+    -fx-border-radius: 3px;
+    -fx-background-radius: 3px;
+    -fx-padding: 10px 18px;
+    -fx-font-size: 13px;
+    -fx-cursor: hand;
+}
+
+.spare-parts-form-page .secondary-button:hover {
+    -fx-background-color: #F5F7FB;
+}
+
+/* Primary Button */
+
+.spare-parts-form-page .primary-button {
+    -fx-background-color: #17233D;
+    -fx-text-fill: #FFFFFF;
+    -fx-font-size: 13px;
+    -fx-font-weight: bold;
+    -fx-padding: 10px 18px;
+    -fx-background-radius: 3px;
+    -fx-border-radius: 3px;
+    -fx-cursor: hand;
+}
+
+.spare-parts-form-page .primary-button:hover {
+    -fx-background-color: #2563EB;
+}
+
+/* Spare Part Detail Values */
+
+.spare-parts-form-page .detail-value {
+    -fx-font-size: 14px;
+    -fx-text-fill: #334155;
+    -fx-padding: 8px 10px;
+    -fx-background-color: #F5F7FB;
+    -fx-background-radius: 3px;
+}
