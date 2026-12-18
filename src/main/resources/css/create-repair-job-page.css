@@ -5,12 +5,6 @@
     -fx-padding: 25;
 }
 
-/* Header */
-
-.form-header {
-    -fx-padding: 0 0 10 0;
-}
-
 /* Form Section */
 
 .create-job-form-section {
@@ -153,4 +147,113 @@
 .view-job-content {
     -fx-spacing: 16;
     -fx-padding: 5 5 15 5;
+}
+
+/* Manage Used Spare Parts Page */
+
+.used-parts-page {
+    -fx-background-color: #F5F7FB;
+}
+
+/* Containers */
+
+.used-parts-container {
+    -fx-background-color: #FFFFFF;
+    -fx-border-color: #E2E8F0;
+    -fx-border-width: 1;
+    -fx-spacing: 12;
+    -fx-padding: 18;
+}
+
+/* Job Information */
+
+.job-info-row {
+    -fx-spacing: 25;
+    -fx-alignment: CENTER_LEFT;
+}
+
+.job-info-row VBox {
+    -fx-spacing: 5;
+}
+
+/* Spare Part Input */
+
+.spare-part-input-row {
+    -fx-spacing: 12;
+    -fx-alignment: BOTTOM_LEFT;
+}
+
+.spare-part-input-row .form-input {
+    -fx-pref-height: 38;
+}
+
+/* Used Parts Table */
+
+.data-table {
+    -fx-background-color: #FFFFFF;
+    -fx-border-color: #E2E8F0;
+    -fx-border-width: 1;
+    -fx-table-cell-border-color: #E2E8F0;
+}
+
+.data-table .column-header-background {
+    -fx-background-color: #F5F7FB;
+}
+
+.data-table .column-header {
+    -fx-background-color: #F5F7FB;
+    -fx-size: 38px;
+}
+
+.data-table .table-cell {
+    -fx-padding: 9 10 9 10;
+    -fx-text-fill: #334155;
+    -fx-alignment: CENTER_LEFT;
+}
+
+/* Total and Action Bar */
+
+.used-parts-action-bar {
+    -fx-alignment: CENTER_RIGHT;
+    -fx-spacing: 10;
+    -fx-padding: 10 5 5 5;
+}
+
+/* Return Device Page */
+
+.return-device-page {
+    -fx-background-color: #F5F7FB;
+}
+
+/* Return Form Containers */
+
+.return-form-container {
+    -fx-background-color: #FFFFFF;
+    -fx-border-color: #E2E8F0;
+    -fx-border-width: 1;
+    -fx-spacing: 12;
+    -fx-padding: 18;
+}
+
+/* Job Information */
+
+.job-info-row {
+    -fx-spacing: 25;
+    -fx-alignment: CENTER_LEFT;
+}
+
+.job-info-row VBox {
+    -fx-spacing: 5;
+}
+
+/* Return Date */
+
+.return-date-group {
+    -fx-spacing: 5;
+}
+
+/* Return Notes */
+
+.return-notes-area {
+    -fx-pref-height: 75px;
 }
