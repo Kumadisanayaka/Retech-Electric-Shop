@@ -1,14 +1,135 @@
 <?xml version="1.0" encoding="UTF-8"?>
 
-<?import java.lang.*?>
-<?import java.util.*?>
-<?import javafx.scene.*?>
-<?import javafx.scene.control.*?>
-<?import javafx.scene.layout.*?>
+<?import java.net.URL?>
+<?import javafx.geometry.Insets?>
+<?import javafx.scene.control.Button?>
+<?import javafx.scene.control.Label?>
+<?import javafx.scene.layout.AnchorPane?>
+<?import javafx.scene.layout.HBox?>
+<?import javafx.scene.layout.VBox?>
 
-<AnchorPane xmlns="http://javafx.com/javafx"
-            xmlns:fx="http://javafx.com/fxml"
-            fx:controller="$CONTROLLER_NAME$"
-            prefHeight="400.0" prefWidth="600.0" >
 
+<AnchorPane prefHeight="684.0" prefWidth="927.0" xmlns="http://javafx.com/javafx/26" xmlns:fx="http://javafx.com/fxml/1" fx:controller="controller.sparePartsManagementController.View_spare_part_page_controller">
+   <stylesheets>
+      <URL value="@../css/common.css" />
+      <URL value="@../css/spare-parts-page.css" />
+      <URL value="@../css/create-repair-estimate-page.css" />
+      <URL value="@../css/create-repair-job-page.css" />
+   </stylesheets>
+   <children>
+      <VBox prefHeight="684.0" prefWidth="927.0" spacing="20.0" styleClass="spare-parts-form-page">
+         <padding>
+            <Insets bottom="25.0" left="25.0" right="25.0" top="25.0" />
+         </padding>
+         <children>
+            <HBox alignment="CENTER_LEFT" prefHeight="70.0" prefWidth="878.0" styleClass="page-header">
+               <children>
+                  <VBox alignment="CENTER_LEFT" prefHeight="100.0" prefWidth="439.0" spacing="5.0" styleClass="header-title-group">
+                     <children>
+                        <Label styleClass="page-title" text="View Spare Part" />
+                        <Label styleClass="page-description" text="View complete information about the selected spare part." />
+                     </children>
+                  </VBox>
+               </children>
+            </HBox>
+            <VBox prefHeight="200.0" prefWidth="100.0" spacing="18.0" styleClass="form-container">
+               <padding>
+                  <Insets bottom="20.0" left="20.0" right="20.0" top="20.0" />
+               </padding>
+               <children>
+                  <HBox prefHeight="65.0" prefWidth="836.0" spacing="20.0" styleClass="form-row">
+                     <children>
+                        <VBox prefHeight="66.0" prefWidth="326.0" spacing="15.0" styleClass="form-field-group">
+                           <children>
+                              <Label styleClass="detail-label" text="Part Code" />
+                              <Label fx:id="lblPartCode" prefHeight="15.0" prefWidth="324.0" styleClass="detail-value" text="-" />
+                           </children>
+                        </VBox>
+                        <VBox layoutX="10.0" layoutY="10.0" prefHeight="66.0" prefWidth="326.0" spacing="15.0" styleClass="form-field-group">
+                           <children>
+                              <Label styleClass="detail-label" text="Part Name" />
+                              <Label fx:id="lblPartName" prefHeight="15.0" prefWidth="324.0" styleClass="detail-value" text="-" />
+                           </children>
+                        </VBox>
+                     </children>
+                  </HBox>
+                  <HBox layoutX="31.0" layoutY="31.0" prefHeight="65.0" prefWidth="836.0" spacing="20.0" styleClass="form-row">
+                     <children>
+                        <VBox prefHeight="66.0" prefWidth="326.0" spacing="15.0" styleClass="form-field-group">
+                           <children>
+                              <Label styleClass="detail-label" text="Category" />
+                              <Label fx:id="lblCategory" prefHeight="15.0" prefWidth="324.0" styleClass="detail-value" text="-" />
+                           </children>
+                        </VBox>
+                        <VBox layoutX="10.0" layoutY="10.0" prefHeight="66.0" prefWidth="326.0" spacing="15.0" styleClass="form-field-group">
+                           <children>
+                              <Label styleClass="detail-label" text="Brand" />
+                              <Label fx:id="lblBrand" prefHeight="15.0" prefWidth="324.0" styleClass="detail-value" text="-" />
+                           </children>
+                        </VBox>
+                     </children>
+                  </HBox>
+                  <HBox layoutX="31.0" layoutY="115.0" prefHeight="65.0" prefWidth="836.0" spacing="20.0" styleClass="form-row">
+                     <children>
+                        <VBox prefHeight="55.0" prefWidth="673.0" spacing="15.0" styleClass="form-field-group">
+                           <children>
+                              <Label styleClass="detail-label" text="Description" />
+                              <Label fx:id="lblDescription" prefHeight="32.0" prefWidth="676.0" styleClass="detail-value" text="-" wrapText="true" />
+                           </children>
+                        </VBox>
+                     </children>
+                  </HBox>
+                  <HBox layoutX="31.0" layoutY="104.0" prefHeight="65.0" prefWidth="836.0" spacing="20.0" styleClass="form-row">
+                     <children>
+                        <VBox prefHeight="66.0" prefWidth="326.0" spacing="15.0" styleClass="form-field-group">
+                           <children>
+                              <Label styleClass="detail-label" text="Purchase Price" />
+                              <Label fx:id="lblPurchasePrice" prefHeight="15.0" prefWidth="324.0" styleClass="detail-value" text="-" />
+                           </children>
+                        </VBox>
+                        <VBox layoutX="10.0" layoutY="10.0" prefHeight="66.0" prefWidth="326.0" spacing="15.0" styleClass="form-field-group">
+                           <children>
+                              <Label styleClass="detail-label" text="Selling Price" />
+                              <Label fx:id="lblSellingPrice" prefHeight="15.0" prefWidth="324.0" styleClass="detail-value" text="-" />
+                           </children>
+                        </VBox>
+                     </children>
+                  </HBox>
+                  <HBox layoutX="31.0" layoutY="252.0" prefHeight="65.0" prefWidth="836.0" spacing="20.0" styleClass="form-row">
+                     <children>
+                        <VBox prefHeight="66.0" prefWidth="326.0" spacing="15.0" styleClass="form-field-group">
+                           <children>
+                              <Label styleClass="detail-label" text="Stock Quantity" />
+                              <Label fx:id="lblStockQuantity" prefHeight="15.0" prefWidth="324.0" styleClass="detail-value" text="-" />
+                           </children>
+                        </VBox>
+                        <VBox layoutX="10.0" layoutY="10.0" prefHeight="66.0" prefWidth="326.0" spacing="15.0" styleClass="form-field-group">
+                           <children>
+                              <Label styleClass="detail-label" text="Reorder Level" />
+                              <Label fx:id="lblReorderLevel" prefHeight="15.0" prefWidth="324.0" styleClass="detail-value" text="-" />
+                           </children>
+                        </VBox>
+                     </children>
+                  </HBox>
+                  <HBox layoutX="31.0" layoutY="178.0" prefHeight="65.0" prefWidth="836.0" spacing="20.0" styleClass="form-row">
+                     <children>
+                        <VBox prefHeight="55.0" prefWidth="325.0" spacing="15.0" styleClass="form-field-group">
+                           <children>
+                              <Label styleClass="detail-label" text="Status" />
+                              <Label fx:id="lblStatus" prefHeight="32.0" prefWidth="676.0" styleClass="status-value" text="-" wrapText="true" />
+                           </children>
+                        </VBox>
+                     </children>
+                  </HBox>
+               </children>
+            </VBox>
+            <HBox alignment="CENTER_RIGHT" prefHeight="100.0" prefWidth="200.0" spacing="10.0" styleClass="form-action-bar">
+               <children>
+                  <Button fx:id="backButton" mnemonicParsing="false" onAction="#backButtonOnAction" styleClass="secondary-button" text="Back" />
+                  <Button fx:id="editSparePartButton" mnemonicParsing="false" onAction="#editSparePartButtonOnAction" styleClass="primary-button" text="Edit Spare Part" />
+               </children>
+            </HBox>
+         </children>
+      </VBox>
+   </children>
 </AnchorPane>
