@@ -1,14 +1,127 @@
 <?xml version="1.0" encoding="UTF-8"?>
 
-<?import java.lang.*?>
-<?import java.util.*?>
-<?import javafx.scene.*?>
-<?import javafx.scene.control.*?>
-<?import javafx.scene.layout.*?>
+<?import java.net.URL?>
+<?import javafx.geometry.Insets?>
+<?import javafx.scene.control.Button?>
+<?import javafx.scene.control.ComboBox?>
+<?import javafx.scene.control.DatePicker?>
+<?import javafx.scene.control.Label?>
+<?import javafx.scene.control.TextArea?>
+<?import javafx.scene.control.TextField?>
+<?import javafx.scene.layout.AnchorPane?>
+<?import javafx.scene.layout.HBox?>
+<?import javafx.scene.layout.VBox?>
 
-<AnchorPane xmlns="http://javafx.com/javafx"
-            xmlns:fx="http://javafx.com/fxml"
-            fx:controller="$CONTROLLER_NAME$"
-            prefHeight="400.0" prefWidth="600.0" >
 
+<AnchorPane prefHeight="720.0" prefWidth="942.0" styleClass="root" xmlns="http://javafx.com/javafx/26" xmlns:fx="http://javafx.com/fxml/1" fx:controller="controller.repairManagemntController.Return_device_page_controller">
+   <children>
+      <VBox prefHeight="670.0" prefWidth="942.0" spacing="18.0" styleClass="return-device-page">
+         <padding>
+            <Insets bottom="25.0" left="25.0" right="25.0" top="25.0" />
+         </padding>
+         <children>
+            <HBox alignment="CENTER_LEFT" prefHeight="100.0" prefWidth="200.0" styleClass="form-header">
+               <children>
+                  <VBox alignment="CENTER_LEFT" prefHeight="85.0" prefWidth="431.0" spacing="5.0" styleClass="header-title-group">
+                     <children>
+                        <Label styleClass="page-title" text="Return Device" />
+                        <Label styleClass="welcome-label" text="Record device handover to the customer" />
+                     </children>
+                  </VBox>
+               </children>
+            </HBox>
+            <VBox prefHeight="145.0" prefWidth="893.0" spacing="12.0" styleClass="return-form-container">
+               <padding>
+                  <Insets bottom="18.0" left="18.0" right="18.0" top="18.0" />
+               </padding>
+               <children>
+                  <Label styleClass="section-heading" text=" Select Repair Job" />
+                  <HBox alignment="CENTER_LEFT" prefHeight="100.0" prefWidth="200.0" spacing="12.0">
+                     <children>
+                        <VBox prefHeight="100.0" prefWidth="342.0" spacing="5.0" styleClass="customer-form-group" HBox.hgrow="ALWAYS">
+                           <children>
+                              <Label styleClass="form-label" text="Repair Job" />
+                              <ComboBox fx:id="cmbRepairJob" prefHeight="46.0" prefWidth="630.0" promptText="Select Repair Job" styleClass="form-input" />
+                           </children>
+                        </VBox>
+                        <Button fx:id="loadJobButton" mnemonicParsing="false" onAction="#loadJobButtonOnAction" prefHeight="37.0" prefWidth="198.0" styleClass="secondary-button" text="Load Job" />
+                     </children>
+                  </HBox>
+               </children>
+            </VBox>
+            <VBox layoutX="35.0" layoutY="153.0" prefHeight="123.0" prefWidth="893.0" spacing="12.0" styleClass="return-form-container">
+               <padding>
+                  <Insets bottom="18.0" left="18.0" right="18.0" top="18.0" />
+               </padding>
+               <children>
+                  <Label styleClass="section-heading" text=" Select Repair Job" />
+                  <HBox alignment="CENTER_LEFT" prefHeight="100.0" prefWidth="200.0" spacing="12.0">
+                     <children>
+                        <VBox prefHeight="75.0" prefWidth="272.0" spacing="5.0" styleClass="customer-form-group">
+                           <children>
+                              <Label styleClass="detail-label" text="Job Code" />
+                              <Label fx:id="lblJobCode" prefHeight="32.0" prefWidth="276.0" styleClass="detail-value" text="-" />
+                           </children>
+                        </VBox>
+                        <VBox layoutX="10.0" layoutY="10.0" prefHeight="75.0" prefWidth="272.0" spacing="5.0" styleClass="customer-form-group">
+                           <children>
+                              <Label styleClass="detail-label" text="Customer" />
+                              <Label fx:id="lblCustomer" prefHeight="32.0" prefWidth="276.0" styleClass="detail-value" text="-" />
+                           </children>
+                        </VBox>
+                        <VBox layoutX="294.0" layoutY="10.0" prefHeight="75.0" prefWidth="272.0" spacing="5.0" styleClass="customer-form-group">
+                           <children>
+                              <Label styleClass="detail-label" text="Device" />
+                              <Label fx:id="lblDevice" prefHeight="32.0" prefWidth="276.0" styleClass="detail-value" text="-" />
+                           </children>
+                        </VBox>
+                     </children>
+                  </HBox>
+               </children>
+            </VBox>
+            <VBox layoutX="35.0" layoutY="317.0" prefHeight="123.0" prefWidth="893.0" spacing="12.0" styleClass="return-form-container">
+               <padding>
+                  <Insets bottom="18.0" left="18.0" right="18.0" top="18.0" />
+               </padding>
+               <children>
+                  <Label styleClass="section-heading" text=" Return Details" />
+                  <HBox alignment="CENTER_LEFT" prefHeight="100.0" prefWidth="200.0" spacing="12.0">
+                     <children>
+                        <VBox prefHeight="75.0" prefWidth="272.0" spacing="5.0" styleClass="customer-form-group">
+                           <children>
+                              <Label styleClass="form-label" text="Return Date" />
+                              <DatePicker fx:id="datePickerReturnDate" prefWidth="300.0" styleClass="form-input" />
+                           </children>
+                        </VBox>
+                        <VBox layoutX="10.0" layoutY="10.0" prefHeight="75.0" prefWidth="272.0" spacing="5.0" styleClass="customer-form-group">
+                           <children>
+                              <Label styleClass="form-label" text="Received By" />
+                              <TextField fx:id="txtReceivedBy" promptText="Enter receiver name" styleClass="form-input" />
+                           </children>
+                        </VBox>
+                        <VBox layoutX="294.0" layoutY="10.0" prefHeight="75.0" prefWidth="272.0" spacing="5.0" styleClass="customer-form-group">
+                           <children>
+                              <Label styleClass="form-label" text="Notes" />
+                              <TextArea fx:id="textAreaNotes" prefHeight="200.0" prefRowCount="3" prefWidth="200.0" promptText="Enter additional return notes" styleClass="form-input" wrapText="true" />
+                           </children>
+                        </VBox>
+                     </children>
+                  </HBox>
+               </children>
+            </VBox>
+            <HBox alignment="CENTER_RIGHT" prefHeight="100.0" prefWidth="200.0" spacing="10.0" styleClass="view-estimate-action-bar">
+               <children>
+                  <Button fx:id="cancelButton" mnemonicParsing="false" onAction="#cancelButtonOnAction" styleClass="secondary-button" text="Cancel" />
+                  <Button fx:id="saveReturnButton" mnemonicParsing="false" onAction="#saveReturnButtonOnAction" styleClass="primary-button" text="Save Return" />
+               </children>
+            </HBox>
+         </children>
+      </VBox>
+   </children>
+   <stylesheets>
+      <URL value="@../css/common.css" />
+      <URL value="@../css/repair-management-page.css" />
+      <URL value="@../css/create-repair-estimate-page.css" />
+      <URL value="@../css/create-repair-job-page.css" />
+   </stylesheets>
 </AnchorPane>
