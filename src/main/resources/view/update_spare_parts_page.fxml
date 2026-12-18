@@ -11,8 +11,7 @@
 <?import javafx.scene.layout.HBox?>
 <?import javafx.scene.layout.VBox?>
 
-
-<AnchorPane prefHeight="737.0" prefWidth="826.0" styleClass="spare-parts-form-page" xmlns="http://javafx.com/javafx/26" xmlns:fx="http://javafx.com/fxml/1" fx:controller="controller.sparePartsManagementController.Add_spare_parts_page_controller">
+<AnchorPane prefHeight="737.0" prefWidth="826.0" styleClass="spare-parts-form-page" xmlns="http://javafx.com/javafx/26" xmlns:fx="http://javafx.com/fxml/1" fx:controller="controller.sparePartsManagementController.Update_spare_parts_page_controller">
    <children>
       <VBox prefHeight="737.0" prefWidth="826.0" spacing="20.0">
          <padding>
@@ -23,8 +22,8 @@
                <children>
                   <VBox alignment="CENTER_LEFT" prefHeight="200.0" prefWidth="100.0" spacing="5.0" styleClass="header-title-group">
                      <children>
-                        <Label styleClass="page-title" text="Add Spare Part" />
-                        <Label styleClass="page-description" text="Add a new spare part to your inventory." />
+                        <Label styleClass="page-title" text="Update Spare Part" />
+                        <Label styleClass="page-description" text="Update existing spare part details and inventory information." />
                      </children>
                   </VBox>
                </children>
@@ -122,9 +121,8 @@
             </VBox>
             <HBox alignment="CENTER_RIGHT" prefHeight="100.0" prefWidth="200.0" spacing="10.0" styleClass="form-action-bar">
                <children>
-                  <Button fx:id="clearButton" mnemonicParsing="false" onAction="#clearButtonOnAction" styleClass="secondary-button" text="Clear" />
                   <Button fx:id="cancelButton" mnemonicParsing="false" onAction="#cancelButtonOnAction" styleClass="secondary-button" text="Cancel" />
-                  <Button fx:id="saveSparePartButton" mnemonicParsing="false" onAction="#saveSparePartButtonOnAction" styleClass="primary-button" text="Save Spare Part" />
+                  <Button fx:id="updateSparePartButton" mnemonicParsing="false" onAction="#updateSparePartButtonOnAction" styleClass="primary-button" text="Update Spare Part" />
                </children>
             </HBox>
          </children>
