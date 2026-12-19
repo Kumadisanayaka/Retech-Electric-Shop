@@ -9,7 +9,7 @@
 <?import javafx.scene.layout.HBox?>
 <?import javafx.scene.layout.VBox?>
 
-<AnchorPane prefHeight="391.0" prefWidth="848.0" styleClass="spare-parts-form-page" xmlns="http://javafx.com/javafx/26" xmlns:fx="http://javafx.com/fxml/1" fx:controller="controller.sparePartsManagementController.Add_spare_part_category_page_controller">
+<AnchorPane prefHeight="391.0" prefWidth="848.0" styleClass="spare-parts-form-page" xmlns="http://javafx.com/javafx/26" xmlns:fx="http://javafx.com/fxml/1" fx:controller="controller.sparePartsManagementController.Update_spare_part_category_page_controller">
    <children>
       <VBox prefHeight="376.0" prefWidth="822.0" spacing="20.0">
          <children>
@@ -17,8 +17,8 @@
                <children>
                   <VBox alignment="CENTER_LEFT" prefHeight="200.0" prefWidth="100.0" spacing="5.0" styleClass="header-title-group">
                      <children>
-                        <Label styleClass="page-title" text="Add Category" />
-                        <Label styleClass="page-description" text="Create a new category to organize your spare parts." />
+                        <Label styleClass="page-title" text=" Update Category" />
+                        <Label styleClass="page-description" text="Update the name of an existing spare part category." />
                      </children>
                      <padding>
                         <Insets bottom="25.0" left="25.0" right="25.0" top="25.0" />
@@ -45,9 +45,8 @@
             </VBox>
             <HBox alignment="CENTER_RIGHT" prefHeight="100.0" prefWidth="200.0" spacing="10.0" styleClass="form-action-bar">
                <children>
-                  <Button fx:id="clearButton" mnemonicParsing="false" onAction="#clearButtonOnAction" styleClass="secondary-button" text="Clear" />
                   <Button fx:id="cancelButton" mnemonicParsing="false" onAction="#cancelButtonOnAction" styleClass="secondary-button" text="Cancel" />
-                  <Button fx:id="saveCategoryButton" mnemonicParsing="false" onAction="#saveCategoryButtonOnAction" styleClass="primary-button" text="Save Category" />
+                  <Button fx:id="updateCategoryButton" mnemonicParsing="false" onAction="#updateCategoryButtonOnAction" styleClass="primary-button" text="Update Category" />
                </children>
             </HBox>
          </children>
