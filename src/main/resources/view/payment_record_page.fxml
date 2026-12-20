@@ -4,180 +4,109 @@
 <?import javafx.geometry.Insets?>
 <?import javafx.scene.control.Button?>
 <?import javafx.scene.control.ComboBox?>
-<?import javafx.scene.control.DatePicker?>
 <?import javafx.scene.control.Label?>
-<?import javafx.scene.control.Tab?>
-<?import javafx.scene.control.TabPane?>
-<?import javafx.scene.control.TableColumn?>
-<?import javafx.scene.control.TableView?>
 <?import javafx.scene.control.TextArea?>
 <?import javafx.scene.control.TextField?>
 <?import javafx.scene.layout.AnchorPane?>
 <?import javafx.scene.layout.HBox?>
 <?import javafx.scene.layout.VBox?>
 
-
-<AnchorPane prefHeight="785.0" prefWidth="1014.0" xmlns="http://javafx.com/javafx/26" xmlns:fx="http://javafx.com/fxml/1" fx:controller="controller.invoiceManagementController.Create_invoice_page_controller">
+<AnchorPane prefHeight="653.0" prefWidth="1014.0" xmlns="http://javafx.com/javafx/26" xmlns:fx="http://javafx.com/fxml/1" fx:controller="controller.paymentManagementController.Record_payment_management_page_controller">
    <stylesheets>
       <URL value="@../css/common.css" />
       <URL value="@../css/invoice.css" />
       <URL value="@../css/create-repair-estimate-page.css" />
       <URL value="@../css/create-repair-job-page.css" />
       <URL value="@../css/spare-parts-page.css" />
+      <URL value="@../css/payment-page.css" />
    </stylesheets>
    <children>
-      <VBox maxWidth="1014.0" prefHeight="785.0" prefWidth="1014.0" spacing="15.0" styleClass="invoices-form-page">
+      <VBox maxWidth="1014.0" prefHeight="653.0" prefWidth="1014.0" spacing="15.0" styleClass="invoices-form-page">
          <children>
             <HBox alignment="CENTER_LEFT" prefHeight="56.0" prefWidth="882.0" styleClass="page-header">
                <children>
                   <VBox alignment="CENTER_LEFT" prefHeight="56.0" prefWidth="476.0" styleClass="header-title-group">
                      <children>
-                        <Label styleClass="page-title" text="Create Invoice" />
-                        <Label styleClass="page-description" text="Create a repair invoice or a spare part sales invoice." />
+                        <Label styleClass="page-title" text="Record Payment" />
+                        <Label styleClass="page-description" text="Record a full payment for an unpaid invoice." />
                      </children>
                   </VBox>
                </children>
             </HBox>
-            <VBox prefHeight="622.0" prefWidth="965.0" spacing="18.0" styleClass="return-form-container">
+            <VBox prefHeight="454.0" prefWidth="965.0" spacing="20.0" styleClass="return-form-container">
                <children>
                   <HBox prefHeight="62.0" prefWidth="843.0" spacing="10.0" styleClass="form-row">
                      <children>
                         <VBox alignment="CENTER_LEFT" prefHeight="68.0" prefWidth="394.0" spacing="7.0" styleClass="form-field-group">
                            <children>
-                              <Label styleClass="detail-label" text="Invoice Type" />
-                              <ComboBox fx:id="cmbInvoiceType" prefHeight="45.0" prefWidth="842.0" promptText="Select Invoice Type" styleClass="form-combo-box" />
+                              <Label styleClass="detail-label" text="Payment Code" />
+                              <TextField fx:id="txtPaymentCode" editable="false" promptText="Auto-Genarated Payment Code" />
                            </children>
                         </VBox>
                         <VBox alignment="CENTER_LEFT" layoutX="10.0" layoutY="10.0" prefHeight="68.0" prefWidth="394.0" spacing="7.0" styleClass="form-field-group">
                            <children>
-                              <Label styleClass="detail-label" text="Invoice Code" />
-                              <TextField fx:id="txtInvoiceCode" editable="false" promptText="Auto-Genarated Invoice Code" />
+                              <Label styleClass="detail-label" text="Payment Date &amp; Time" />
+                              <Label fx:id="lblPaymentDateTime" layoutX="10.0" layoutY="43.0" prefHeight="32.0" prefWidth="302.0" styleClass="detail-value" text="-" />
                            </children>
                         </VBox>
                         <VBox alignment="CENTER_LEFT" layoutX="415.0" layoutY="10.0" prefHeight="68.0" prefWidth="394.0" spacing="7.0" styleClass="form-field-group">
                            <children>
-                              <Label styleClass="detail-label" text="Invoice Date" />
-                              <DatePicker fx:id="datePickerInvoiceDate" prefHeight="58.0" prefWidth="313.0" promptText="Select Invoice Date" styleClass="form-field" />
+                              <Label styleClass="detail-label" text="Select Unpaid Invoice" />
+                              <ComboBox fx:id="cmbUnpaidInvoice" prefHeight="45.0" prefWidth="314.0" promptText="Select an unpaid invoice" styleClass="form-combo-box" />
                            </children>
                         </VBox>
                      </children>
                   </HBox>
-                  <TabPane fx:id="invoiceTabPane" prefHeight="502.0" prefWidth="926.0" styleClass="invoice-tab-pane" tabClosingPolicy="UNAVAILABLE">
-                    <tabs>
-                      <Tab fx:id="tabRepairInvoice" text="Repair Invoice">
-                           <content>
-                              <VBox prefHeight="200.0" prefWidth="100.0" spacing="18.0" styleClass="invoice-type-container">
-                                 <padding>
-                                    <Insets bottom="20.0" left="20.0" right="20.0" top="20.0" />
-                                 </padding>
-                                 <children>
-                                    <HBox prefHeight="63.0" prefWidth="883.0" spacing="10.0">
-                                       <children>
-                                          <VBox prefHeight="63.0" prefWidth="415.0" spacing="7.0" styleClass="form-field-group">
-                                             <children>
-                                                <Label styleClass="detail-label" text=" Repair Job" />
-                                                <ComboBox fx:id="cmbRepairJob" prefHeight="45.0" prefWidth="418.0" promptText="Select Completed Repair Job" styleClass="form-combo-box" />
-                                             </children>
-                                          </VBox>
-                                          <VBox layoutX="10.0" layoutY="10.0" prefHeight="63.0" prefWidth="415.0" spacing="7.0" styleClass="form-field-group">
-                                             <children>
-                                                <Label styleClass="detail-label" text="Customer" />
-                                                <Label fx:id="lblCustomerName" prefHeight="32.0" prefWidth="413.0" styleClass="detail-value" text="Customer Name" />
-                                             </children>
-                                          </VBox>
-                                       </children>
-                                    </HBox>
-                                    <Label styleClass="table-title" text="Used Spare Parts" />
-                                    <TableView fx:id="tblUsedSpareParts" prefHeight="107.0" prefWidth="883.0">
-                                      <columns>
-                                        <TableColumn fx:id="clmSparePartsTabRepair" prefWidth="363.20005106925964" text="Spare Part" />
-                                        <TableColumn fx:id="clmQuantityTabRepair" prefWidth="99.20001220703125" text="Quantity" />
-                                          <TableColumn fx:id="clmUnitPriceTabRepair" prefWidth="208.80001831054688" text="Unit Price (LKR)" />
-                                          <TableColumn fx:id="clmSubtotalTabRepair" prefWidth="211.20004272460938" text="Subtotal (LKR)" />
-                                      </columns>
-                                    </TableView>
-                                    <VBox prefHeight="49.0" prefWidth="883.0" spacing="7.0" styleClass="form-field-group">
-                                       <children>
-                                          <VBox alignment="CENTER_LEFT" prefHeight="68.0" prefWidth="394.0" spacing="7.0" styleClass="form-field-group">
-                                             <children>
-                                                <Label styleClass="detail-label" text="Labour Charge (LKR)" />
-                                                <TextField fx:id="txtLabourCost" promptText="Enter Labour Charge" styleClass="form-field" />
-                                             </children>
-                                          </VBox>
-                                       </children>
-                                    </VBox>
-                                 </children>
-                              </VBox>
-                           </content>
-                        </Tab>
-                      <Tab fx:id="tabSaleInvoice" closable="false" text="Sale Invoice">
-                           <content>
-                              <VBox prefHeight="489.0" prefWidth="925.0" spacing="10.0" styleClass="invoice-type-container">
-                                 <padding>
-                                    <Insets bottom="15.0" left="15.0" right="15.0" top="15.0" />
-                                 </padding>
-                                 <children>
-                                    <VBox prefHeight="64.0" prefWidth="883.0" styleClass="form-field-group">
-                                       <children>
-                                          <VBox alignment="CENTER_LEFT" prefHeight="68.0" prefWidth="394.0" spacing="7.0" styleClass="form-field-group">
-                                             <children>
-                                                <Label styleClass="detail-label" text="Customer" />
-                                                <ComboBox fx:id="cmbCustomer" prefHeight="45.0" prefWidth="842.0" promptText="Select Customer" styleClass="form-combo-box" />
-                                             </children>
-                                          </VBox>
-                                       </children>
-                                    </VBox>
-                                    <HBox alignment="CENTER_LEFT" prefHeight="62.0" prefWidth="843.0" spacing="10.0" styleClass="form-row">
-                                       <children>
-                                          <VBox alignment="CENTER_LEFT" prefHeight="68.0" prefWidth="394.0" spacing="7.0" styleClass="form-field-group">
-                                             <children>
-                                                <Label styleClass="detail-label" text="Spare Part" />
-                                                <ComboBox fx:id="cmbSparePart" prefHeight="45.0" prefWidth="842.0" promptText="Select Spare Part" styleClass="form-combo-box" />
-                                             </children>
-                                          </VBox>
-                                          <VBox alignment="CENTER_LEFT" layoutX="10.0" layoutY="10.0" prefHeight="68.0" prefWidth="394.0" spacing="7.0" styleClass="form-field-group">
-                                             <children>
-                                                <Label styleClass="detail-label" text="Quantity" />
-                                                <TextField fx:id="txtQuantity" promptText="Enter Quantity" />
-                                             </children>
-                                          </VBox>
-                                          <Button fx:id="addItemButton" mnemonicParsing="false" onAction="#addItemButtonOnAction" prefHeight="37.0" prefWidth="190.0" styleClass="primary-button" text="+ Add Item" />
-                                       </children>
-                                    </HBox>
-                                    <TableView fx:id="tblSpareParts" prefHeight="118.0" prefWidth="883.0">
-                                      <columns>
-                                        <TableColumn fx:id="clmSparePartTabSele" prefWidth="288.0000388622284" text="Spare Part" />
-                                        <TableColumn fx:id="clmQuantityTabSale" text="Quantity" />
-                                          <TableColumn fx:id="clmUnitPriceTabSale" prefWidth="155.2000732421875" text=" Unit Price (LKR)" />
-                                          <TableColumn fx:id="clmSubtotalTabSale" prefWidth="132.0" text="Subtotal (LKR)" />
-                                          <TableColumn fx:id="clmActionsTabSale" prefWidth="232.0" text="Action" />
-                                      </columns>
-                                    </TableView>
-                                    <HBox alignment="CENTER_RIGHT" prefHeight="25.0" prefWidth="883.0" spacing="12.0">
-                                       <children>
-                                          <Label styleClass="invoice-total-label" text="Total Amount (LKR):" />
-                                          <Label fx:id="lblTotalAmount" styleClass="invoice-total-value" text="0.00" />
-                                       </children>
-                                       <padding>
-                                          <Insets bottom="10.0" left="10.0" right="10.0" top="10.0" />
-                                       </padding>
-                                    </HBox>
-                                    <VBox prefHeight="57.0" prefWidth="883.0">
-                                       <children>
-                                          <VBox alignment="CENTER_LEFT" prefHeight="68.0" prefWidth="394.0" spacing="7.0" styleClass="form-field-group">
-                                             <children>
-                                                <Label styleClass="detail-label" text="Notes" />
-                                                <TextArea fx:id="textAreaNotes" prefHeight="200.0" prefWidth="200.0" promptText="Enter additional invoice notes..." styleClass="form-text-area" wrapText="true" />
-                                             </children>
-                                          </VBox>
-                                       </children>
-                                    </VBox>
-                                 </children>
-                              </VBox>
-                           </content>
-                        </Tab>
-                    </tabs>
-                  </TabPane>
+                  <HBox layoutX="29.0" layoutY="29.0" prefHeight="62.0" prefWidth="843.0" spacing="10.0" styleClass="form-row">
+                     <children>
+                        <VBox alignment="CENTER_LEFT" prefHeight="68.0" prefWidth="394.0" spacing="7.0" styleClass="form-field-group">
+                           <children>
+                              <Label styleClass="detail-label" text="Invoice Code" />
+                              <Label fx:id="lblInvoiceCode" prefHeight="32.0" prefWidth="302.0" styleClass="detail-value" text="-" />
+                           </children>
+                        </VBox>
+                        <VBox alignment="CENTER_LEFT" layoutX="10.0" layoutY="10.0" prefHeight="68.0" prefWidth="394.0" spacing="7.0" styleClass="form-field-group">
+                           <children>
+                              <Label styleClass="detail-label" text="Customer Name" />
+                              <Label fx:id="lblCustomerName" layoutX="10.0" layoutY="43.0" prefHeight="32.0" prefWidth="302.0" styleClass="detail-value" text="-" />
+                           </children>
+                        </VBox>
+                        <VBox alignment="CENTER_LEFT" layoutX="415.0" layoutY="10.0" prefHeight="68.0" prefWidth="394.0" spacing="7.0" styleClass="form-field-group">
+                           <children>
+                              <Label styleClass="detail-label" text="Invoice Type" />
+                              <Label fx:id="lblInvoiceType" layoutX="10.0" layoutY="43.0" prefHeight="32.0" prefWidth="302.0" styleClass="detail-value" text="-" />
+                           </children>
+                        </VBox>
+                     </children>
+                  </HBox>
+                  <HBox layoutX="29.0" layoutY="29.0" prefHeight="62.0" prefWidth="843.0" spacing="10.0" styleClass="form-row">
+                     <children>
+                        <VBox alignment="CENTER_LEFT" prefHeight="68.0" prefWidth="394.0" spacing="7.0" styleClass="form-field-group">
+                           <children>
+                              <Label styleClass="detail-label" text="Payment Amount (LKR)" />
+                              <TextField fx:id="txtPaymentAmount" promptText="Invoice total amount" />
+                           </children>
+                        </VBox>
+                        <VBox alignment="CENTER_LEFT" layoutX="415.0" layoutY="10.0" prefHeight="68.0" prefWidth="394.0" spacing="7.0" styleClass="form-field-group">
+                           <children>
+                              <Label styleClass="detail-label" text="Payment Method" />
+                              <ComboBox fx:id="cmbPaymentMethod" prefHeight="45.0" prefWidth="314.0" promptText="Select payment method" styleClass="form-combo-box" />
+                           </children>
+                        </VBox>
+                        <VBox alignment="CENTER_LEFT" layoutX="10.0" layoutY="10.0" prefHeight="68.0" prefWidth="394.0" spacing="7.0" styleClass="form-field-group">
+                           <children>
+                              <Label styleClass="detail-label" text="Reference Number" />
+                              <TextField fx:id="txtReferenceNumber" promptText="Enter transaction reference number (optional)" />
+                           </children>
+                        </VBox>
+                     </children>
+                  </HBox>
+                  <VBox alignment="CENTER_LEFT" prefHeight="99.0" prefWidth="926.0" spacing="7.0" styleClass="form-field-group">
+                     <children>
+                        <Label styleClass="detail-label" text="Notes" />
+                        <TextArea fx:id="textAreaNotes" prefHeight="200.0" prefRowCount="2" prefWidth="200.0" promptText="Enter payment notes (optional)" styleClass="form-text-area" wrapText="true" />
+                     </children>
+                  </VBox>
                </children>
                <padding>
                   <Insets bottom="20.0" left="20.0" right="20.0" top="20.0" />
@@ -186,7 +115,7 @@
             <HBox alignment="CENTER_RIGHT" prefHeight="38.0" prefWidth="965.0" spacing="10.0" styleClass="form-action-bar">
                <children>
                   <Button fx:id="cancelButton" mnemonicParsing="false" onAction="#cancelButtonOnAction" styleClass="secondary-button" text="Cancel" />
-                  <Button fx:id="createInvoiceButton" mnemonicParsing="false" onAction="#createInvoiceButtonOnAction" styleClass="primary-button" text="Create Invoice" />
+                  <Button fx:id="savePaymentButton" mnemonicParsing="false" onAction="#savePaymentButtonOnAction" styleClass="primary-button" text="Save Payment" />
                </children>
             </HBox>
          </children>
