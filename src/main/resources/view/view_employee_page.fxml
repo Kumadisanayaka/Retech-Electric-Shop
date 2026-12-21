@@ -1,0 +1,124 @@
+<?xml version="1.0" encoding="UTF-8"?>
+
+<?import java.net.URL?>
+<?import javafx.geometry.Insets?>
+<?import javafx.scene.control.Button?>
+<?import javafx.scene.control.Label?>
+<?import javafx.scene.control.TextArea?>
+<?import javafx.scene.layout.AnchorPane?>
+<?import javafx.scene.layout.HBox?>
+<?import javafx.scene.layout.VBox?>
+
+<AnchorPane prefHeight="653.0" prefWidth="1014.0" xmlns="http://javafx.com/javafx/26" xmlns:fx="http://javafx.com/fxml/1" fx:controller="controller.paymentManagementController.View_payment_page_controller">
+   <stylesheets>
+      <URL value="@../css/common.css" />
+      <URL value="@../css/invoice.css" />
+      <URL value="@../css/create-repair-estimate-page.css" />
+      <URL value="@../css/create-repair-job-page.css" />
+      <URL value="@../css/spare-parts-page.css" />
+      <URL value="@../css/payment-page.css" />
+   </stylesheets>
+   <children>
+      <VBox maxWidth="1014.0" prefHeight="653.0" prefWidth="1014.0" spacing="15.0" styleClass="invoices-form-page">
+         <children>
+            <HBox alignment="CENTER_LEFT" prefHeight="56.0" prefWidth="882.0" styleClass="page-header">
+               <children>
+                  <VBox alignment="CENTER_LEFT" prefHeight="56.0" prefWidth="476.0" styleClass="header-title-group">
+                     <children>
+                        <Label styleClass="page-title" text="View Payment" />
+                        <Label styleClass="page-description" text="View complete information about the selected payment." />
+                     </children>
+                  </VBox>
+               </children>
+            </HBox>
+            <VBox prefHeight="454.0" prefWidth="965.0" spacing="20.0" styleClass="return-form-container">
+               <children>
+                  <HBox prefHeight="62.0" prefWidth="843.0" spacing="10.0" styleClass="form-row">
+                     <children>
+                        <VBox alignment="CENTER_LEFT" prefHeight="62.0" prefWidth="303.0" spacing="7.0" styleClass="form-field-group">
+                           <children>
+                              <Label styleClass="detail-label" text="Payment Code" />
+                              <Label fx:id="lblPaymentCode" prefHeight="32.0" prefWidth="302.0" styleClass="detail-value" text="-" />
+                           </children>
+                        </VBox>
+                        <VBox alignment="CENTER_LEFT" layoutX="10.0" layoutY="10.0" prefHeight="68.0" prefWidth="394.0" spacing="7.0" styleClass="form-field-group">
+                           <children>
+                              <Label styleClass="detail-label" text="Payment Date &amp; Time" />
+                              <Label fx:id="lblPaymentDateTime" layoutX="10.0" layoutY="43.0" prefHeight="32.0" prefWidth="302.0" styleClass="detail-value" text="-" />
+                           </children>
+                        </VBox>
+                     </children>
+                  </HBox>
+                  <HBox layoutX="29.0" layoutY="29.0" prefHeight="62.0" prefWidth="843.0" spacing="10.0" styleClass="form-row">
+                     <children>
+                        <VBox alignment="CENTER_LEFT" prefHeight="68.0" prefWidth="394.0" spacing="7.0" styleClass="form-field-group">
+                           <children>
+                              <Label styleClass="detail-label" text="Invoice Code" />
+                              <Label fx:id="lblInvoiceCode" prefHeight="32.0" prefWidth="302.0" styleClass="detail-value" text="-" />
+                           </children>
+                        </VBox>
+                        <VBox alignment="CENTER_LEFT" layoutX="10.0" layoutY="10.0" prefHeight="68.0" prefWidth="394.0" spacing="7.0" styleClass="form-field-group">
+                           <children>
+                              <Label styleClass="detail-label" text="Customer Name" />
+                              <Label fx:id="lblCustomerName" layoutX="10.0" layoutY="43.0" prefHeight="32.0" prefWidth="302.0" styleClass="detail-value" text="-" />
+                           </children>
+                        </VBox>
+                        <VBox alignment="CENTER_LEFT" layoutX="415.0" layoutY="10.0" prefHeight="68.0" prefWidth="394.0" spacing="7.0" styleClass="form-field-group">
+                           <children>
+                              <Label styleClass="detail-label" text="Invoice Type" />
+                              <Label fx:id="lblInvoiceType" layoutX="10.0" layoutY="43.0" prefHeight="32.0" prefWidth="302.0" styleClass="detail-value" text="-" />
+                           </children>
+                        </VBox>
+                     </children>
+                  </HBox>
+                  <HBox layoutX="29.0" layoutY="104.0" prefHeight="62.0" prefWidth="843.0" spacing="10.0" styleClass="form-row">
+                     <children>
+                        <VBox alignment="CENTER_LEFT" prefHeight="68.0" prefWidth="394.0" spacing="7.0" styleClass="form-field-group">
+                           <children>
+                              <Label styleClass="detail-label" text="Invoice Total (LKR)" />
+                              <Label fx:id="lblInvoiceTotal" prefHeight="32.0" prefWidth="302.0" styleClass="detail-value" text="-" />
+                           </children>
+                        </VBox>
+                        <VBox alignment="CENTER_LEFT" layoutX="10.0" layoutY="10.0" prefHeight="68.0" prefWidth="394.0" spacing="7.0" styleClass="form-field-group">
+                           <children>
+                              <Label styleClass="detail-label" text="Payment Amount (LKR)" />
+                              <Label fx:id="lblPaymentAmount" layoutX="10.0" layoutY="43.0" prefHeight="32.0" prefWidth="302.0" styleClass="detail-value" text="-" />
+                           </children>
+                        </VBox>
+                        <VBox alignment="CENTER_LEFT" layoutX="415.0" layoutY="10.0" prefHeight="68.0" prefWidth="394.0" spacing="7.0" styleClass="form-field-group">
+                           <children>
+                              <Label styleClass="detail-label" text="Payment Method" />
+                              <Label fx:id="lblPaymentMethod" layoutX="10.0" layoutY="43.0" prefHeight="32.0" prefWidth="302.0" styleClass="detail-value" text="-" />
+                           </children>
+                        </VBox>
+                     </children>
+                  </HBox>
+                  <VBox alignment="CENTER_LEFT" prefHeight="68.0" prefWidth="394.0" spacing="7.0" styleClass="form-field-group">
+                     <children>
+                        <Label styleClass="detail-label" text="Reference Number" />
+                        <Label fx:id="lblReferenceNumber" layoutX="10.0" layoutY="43.0" prefHeight="32.0" prefWidth="926.0" styleClass="detail-value" text="-" />
+                     </children>
+                  </VBox>
+                  <VBox alignment="CENTER_LEFT" prefHeight="99.0" prefWidth="926.0" spacing="7.0" styleClass="form-field-group">
+                     <children>
+                        <Label styleClass="detail-label" text="Notes" />
+                        <TextArea fx:id="textAreaNotes" editable="false" prefHeight="200.0" prefRowCount="2" prefWidth="200.0" promptText="Enter payment notes (optional)" styleClass="form-text-area" wrapText="true" />
+                     </children>
+                  </VBox>
+               </children>
+               <padding>
+                  <Insets bottom="20.0" left="20.0" right="20.0" top="20.0" />
+               </padding>
+            </VBox>
+            <HBox alignment="CENTER_RIGHT" prefHeight="38.0" prefWidth="965.0" spacing="10.0" styleClass="form-action-bar">
+               <children>
+                  <Button fx:id="backButton" mnemonicParsing="false" onAction="#backButtonOnAction" prefHeight="37.0" prefWidth="136.0" styleClass="secondary-button" text="Back" />
+               </children>
+            </HBox>
+         </children>
+         <padding>
+            <Insets bottom="20.0" left="20.0" right="20.0" top="20.0" />
+         </padding>
+      </VBox>
+   </children>
+</AnchorPane>
