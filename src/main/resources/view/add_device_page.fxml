@@ -5,47 +5,42 @@
 <?import javafx.scene.control.Button?>
 <?import javafx.scene.control.ComboBox?>
 <?import javafx.scene.control.Label?>
-<?import javafx.scene.control.TextArea?>
 <?import javafx.scene.control.TextField?>
 <?import javafx.scene.layout.AnchorPane?>
 <?import javafx.scene.layout.HBox?>
 <?import javafx.scene.layout.VBox?>
 
-
-<AnchorPane prefHeight="737.0" prefWidth="826.0" styleClass="spare-parts-form-page" xmlns="http://javafx.com/javafx/26" xmlns:fx="http://javafx.com/fxml/1" fx:controller="controller.sparePartsManagementController.Add_spare_parts_page_controller">
+<AnchorPane prefHeight="517.0" prefWidth="876.0" styleClass="spare-parts-form-page" xmlns="http://javafx.com/javafx/26" xmlns:fx="http://javafx.com/fxml/1" fx:controller="controller.deviceManagementController.Add_device_page_controller">
    <children>
-      <VBox prefHeight="737.0" prefWidth="826.0" spacing="20.0">
+      <VBox prefHeight="512.0" prefWidth="826.0" spacing="20.0">
          <padding>
-            <Insets bottom="25.0" left="25.0" right="25.0" top="25.0" />
+            <Insets bottom="25.0" left="25.0" right="25.0" top="10.0" />
          </padding>
          <children>
             <VBox alignment="CENTER_LEFT" prefHeight="76.0" prefWidth="777.0" styleClass="page-header">
                <children>
                   <VBox alignment="CENTER_LEFT" prefHeight="200.0" prefWidth="100.0" spacing="5.0" styleClass="header-title-group">
                      <children>
-                        <Label styleClass="page-title" text="Add Spare Part" />
-                        <Label styleClass="page-description" text="Add a new spare part to your inventory." />
+                        <Label styleClass="page-title" text="Add Device" />
+                        <Label styleClass="page-description" text="Register a new customer device." />
                      </children>
                   </VBox>
                </children>
             </VBox>
-            <VBox prefHeight="544.0" prefWidth="777.0" spacing="18.0" styleClass="form-container">
-               <padding>
-                  <Insets bottom="20.0" left="20.0" right="20.0" top="20.0" />
-               </padding>
+            <VBox prefHeight="298.0" prefWidth="714.0" spacing="18.0" styleClass="form-container">
                <children>
                   <HBox prefHeight="70.0" prefWidth="737.0" spacing="15.0" styleClass="form-row">
                      <children>
                         <VBox prefHeight="70.0" prefWidth="295.0" spacing="7.0" styleClass="form-field-group">
                            <children>
-                              <Label styleClass="form-label" text="Part Code" />
-                              <TextField fx:id="txtPartCode" editable="false" promptText="Auto genarated part code" styleClass="form-field" />
+                              <Label styleClass="form-label" text="Device Code" />
+                              <TextField fx:id="txtDeviceCode" editable="false" promptText="Auto-generated Device Code" styleClass="form-field" />
                            </children>
                         </VBox>
                         <VBox layoutX="10.0" layoutY="10.0" prefHeight="70.0" prefWidth="295.0" spacing="7.0" styleClass="form-field-group">
                            <children>
-                              <Label styleClass="form-label" text="Part Name" />
-                              <TextField fx:id="txtPartName" promptText="Enter part name" styleClass="form-field" />
+                              <Label styleClass="form-label" text="Customer" />
+                              <ComboBox fx:id="cmbCustomer" prefHeight="45.0" prefWidth="309.0" promptText="Select Customer" styleClass="form-combo-box" />
                            </children>
                         </VBox>
                      </children>
@@ -54,8 +49,8 @@
                      <children>
                         <VBox prefHeight="70.0" prefWidth="295.0" spacing="7.0" styleClass="form-field-group">
                            <children>
-                              <Label styleClass="form-label" text="Category" />
-                              <ComboBox fx:id="cmbCategory" prefHeight="45.0" prefWidth="294.0" promptText="Select category" styleClass="form-combo-box" />
+                              <Label styleClass="form-label" text="Device Name" />
+                              <TextField fx:id="txtDeviceName" promptText="Enter Device Name" styleClass="form-field" />
                            </children>
                         </VBox>
                         <VBox layoutX="10.0" layoutY="10.0" prefHeight="70.0" prefWidth="295.0" spacing="7.0" styleClass="form-field-group">
@@ -66,65 +61,32 @@
                         </VBox>
                      </children>
                   </HBox>
-                  <HBox layoutX="30.0" layoutY="119.0" prefHeight="81.0" prefWidth="737.0" spacing="15.0" styleClass="form-row">
-                     <children>
-                        <VBox prefHeight="62.0" prefWidth="616.0" spacing="7.0" styleClass="form-field-group">
-                           <children>
-                              <Label styleClass="form-label" text="Description" />
-                              <TextArea fx:id="textAreaDescription" prefHeight="200.0" prefRowCount="3" prefWidth="200.0" promptText="Enter spare part description" styleClass="form-text-area" wrapText="true" />
-                           </children>
-                        </VBox>
-                     </children>
-                  </HBox>
-                  <HBox layoutX="30.0" layoutY="30.0" prefHeight="70.0" prefWidth="737.0" spacing="15.0" styleClass="form-row">
+                  <HBox layoutX="31.0" layoutY="117.0" prefHeight="70.0" prefWidth="737.0" spacing="15.0" styleClass="form-row">
                      <children>
                         <VBox prefHeight="70.0" prefWidth="295.0" spacing="7.0" styleClass="form-field-group">
                            <children>
-                              <Label styleClass="form-label" text="Purchase Price (LKR)" />
-                              <TextField fx:id="txtPurchasePrice" promptText="Enter purchase price" styleClass="form-field" />
+                              <Label styleClass="form-label" text="Model" />
+                              <TextField fx:id="txtModel" promptText="Enter Model" styleClass="form-field" />
                            </children>
                         </VBox>
                         <VBox layoutX="10.0" layoutY="10.0" prefHeight="70.0" prefWidth="295.0" spacing="7.0" styleClass="form-field-group">
                            <children>
-                              <Label styleClass="form-label" text="Selling Price (LKR)" />
-                              <TextField fx:id="txtSellingPrice" promptText="Enter selling price" styleClass="form-field" />
-                           </children>
-                        </VBox>
-                     </children>
-                  </HBox>
-                  <HBox layoutX="30.0" layoutY="301.0" prefHeight="70.0" prefWidth="737.0" spacing="15.0" styleClass="form-row">
-                     <children>
-                        <VBox prefHeight="70.0" prefWidth="295.0" spacing="7.0" styleClass="form-field-group">
-                           <children>
-                              <Label styleClass="form-label" text="Initial Stock Quantity" />
-                              <TextField fx:id="txtInitialStockQuantity" promptText="Enter stock quantity" styleClass="form-field" />
-                           </children>
-                        </VBox>
-                        <VBox layoutX="10.0" layoutY="10.0" prefHeight="70.0" prefWidth="295.0" spacing="7.0" styleClass="form-field-group">
-                           <children>
-                              <Label styleClass="form-label" text="Reorder Level" />
-                              <TextField fx:id="txtReorderLevel" promptText="Enter reorder level" styleClass="form-field" />
-                           </children>
-                        </VBox>
-                     </children>
-                  </HBox>
-                  <HBox layoutX="30.0" layoutY="108.0" prefHeight="70.0" prefWidth="737.0" spacing="15.0" styleClass="form-row">
-                     <children>
-                        <VBox prefHeight="70.0" prefWidth="295.0" spacing="7.0" styleClass="form-field-group">
-                           <children>
-                              <Label styleClass="form-label" text="Status" />
-                              <ComboBox fx:id="cmbStatus" prefHeight="45.0" prefWidth="294.0" promptText="Select status" styleClass="form-combo-box" />
+                              <Label styleClass="form-label" text="Serial Number" />
+                              <TextField fx:id="txtSerialNumber" promptText="Enter Serial Number" styleClass="form-field" />
                            </children>
                         </VBox>
                      </children>
                   </HBox>
                </children>
+               <padding>
+                  <Insets bottom="20.0" left="20.0" right="20.0" top="20.0" />
+               </padding>
             </VBox>
-            <HBox alignment="CENTER_RIGHT" prefHeight="100.0" prefWidth="200.0" spacing="10.0" styleClass="form-action-bar">
+            <HBox alignment="CENTER_RIGHT" prefHeight="57.0" prefWidth="777.0" spacing="10.0" styleClass="form-action-bar">
                <children>
                   <Button fx:id="clearButton" mnemonicParsing="false" onAction="#clearButtonOnAction" styleClass="secondary-button" text="Clear" />
                   <Button fx:id="cancelButton" mnemonicParsing="false" onAction="#cancelButtonOnAction" styleClass="secondary-button" text="Cancel" />
-                  <Button fx:id="saveSparePartButton" mnemonicParsing="false" onAction="#saveSparePartButtonOnAction" styleClass="primary-button" text="Save Spare Part" />
+                  <Button fx:id="saveDeviceButton" mnemonicParsing="false" onAction="#saveDeviceButtonOnAction" styleClass="primary-button" text="Save Device" />
                </children>
             </HBox>
          </children>

@@ -13,7 +13,7 @@
 <?import javafx.scene.layout.HBox?>
 <?import javafx.scene.layout.VBox?>
 
-<AnchorPane prefHeight="793.0" prefWidth="924.0" xmlns="http://javafx.com/javafx/26" xmlns:fx="http://javafx.com/fxml/1" fx:controller="controller.employeeManagementController.Add_employee_page_controller">
+<AnchorPane prefHeight="793.0" prefWidth="924.0" xmlns="http://javafx.com/javafx/26" xmlns:fx="http://javafx.com/fxml/1" fx:controller="controller.employeeManagementController.Update_employee_page_controller">
    <children>
       <VBox layoutX="1.0" layoutY="-1.0" prefHeight="808.0" prefWidth="923.0" styleClass="add-customer-root">
          <stylesheets>
@@ -27,8 +27,8 @@
                <children>
                   <VBox prefHeight="48.0" prefWidth="662.0" styleClass="form-title-group">
                      <children>
-                        <Label styleClass="page-title" text="Add Employee" />
-                        <Label prefHeight="15.0" prefWidth="272.0" styleClass="welcome-label" text="Register a new employee in your organization." />
+                        <Label styleClass="page-title" text="Update Employee" />
+                        <Label prefHeight="15.0" prefWidth="272.0" styleClass="welcome-label" text="Update existing employee information." />
                      </children>
                   </VBox>
                   <Button fx:id="backButton" mnemonicParsing="false" onAction="#backButtonOnAction" styleClass="secondary-button" text="← Back to Employee" />
@@ -110,7 +110,7 @@
                   <VBox layoutX="36.0" layoutY="428.0" prefHeight="126.0" prefWidth="601.0" styleClass="customer-form-group">
                      <children>
                         <Label styleClass="form-label" text="Technician Categories" />
-                        <FlowPane hgap="15.0" prefHeight="75.0" prefWidth="200.0" vgap="10.0">
+                        <FlowPane fx:id="flowPageTechnicianCategories" hgap="15.0" prefHeight="75.0" prefWidth="200.0" vgap="10.0">
                            <padding>
                               <Insets bottom="10.0" left="10.0" right="10.0" top="10.0" />
                            </padding>
@@ -123,7 +123,7 @@
                <children>
                   <Button fx:id="cancelButton" mnemonicParsing="false" onAction="#cancelButtonOnAction" styleClass="secondary-button" text="Cancel" />
                   <Button fx:id="clearButton" mnemonicParsing="false" onAction="#clearButtonOnAction" styleClass="clear-button" stylesheets="@../css/login-page.css" text="Clear" />
-                  <Button fx:id="saveEmployeeButton" mnemonicParsing="false" onAction="#saveEmployeeButtonOnAction" styleClass="primary-button" text="Save Employee" />
+                  <Button fx:id="updateEmployeeButton" mnemonicParsing="false" onAction="#updateEmployeeButtonOnAction" styleClass="primary-button" text="Update Employee" />
                </children>
             </HBox>
          </children>

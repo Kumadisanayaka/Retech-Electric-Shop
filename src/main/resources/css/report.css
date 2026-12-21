@@ -1,0 +1,59 @@
+
+/* Reports Main Page */
+
+.reports-page {
+    -fx-background-color: #F5F7FB;
+}
+
+/* Report Filter Container */
+
+.report-filter-container {
+    -fx-background-color: #FFFFFF;
+    -fx-border-color: #E2E8F0;
+    -fx-border-width: 1;
+}
+
+/* Report Filter Fields */
+
+.report-filter-field {
+    -fx-min-width: 150px;
+}
+
+.report-filter-field .combo-box,
+.report-filter-field .date-picker {
+    -fx-max-width: infinity;
+}
+
+/* Report Action Bar */
+
+.report-action-bar {
+    -fx-padding: 5 0 0 0;
+}
+
+/* Additional Filters */
+
+.additional-filters-container {
+    -fx-background-color: #FFFFFF;
+    -fx-border-color: #E2E8F0;
+    -fx-border-width: 1;
+    -fx-padding: 15;
+}
+
+/* Report Result Container */
+
+.report-result-container {
+    -fx-background-color: #FFFFFF;
+    -fx-border-color: #E2E8F0;
+    -fx-border-width: 1;
+}
+
+.report-result-header {
+    -fx-padding: 0 0 5 0;
+}
+
+/* Empty Report Message */
+
+.report-empty-message {
+    -fx-text-fill: #64748B;
+    -fx-font-size: 13px;
+}

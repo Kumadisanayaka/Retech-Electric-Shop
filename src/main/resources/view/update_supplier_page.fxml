@@ -11,7 +11,7 @@
 <?import javafx.scene.layout.HBox?>
 <?import javafx.scene.layout.VBox?>
 
-<AnchorPane prefHeight="634.0" prefWidth="876.0" styleClass="spare-parts-form-page" xmlns="http://javafx.com/javafx/26" xmlns:fx="http://javafx.com/fxml/1" fx:controller="controller.supplierManagementController.Add_supplier_page_controller">
+<AnchorPane prefHeight="634.0" prefWidth="876.0" styleClass="spare-parts-form-page" xmlns="http://javafx.com/javafx/26" xmlns:fx="http://javafx.com/fxml/1" fx:controller="controller.supplierManagementController.Update_supplier_page_controller">
    <children>
       <VBox prefHeight="644.0" prefWidth="822.0" spacing="20.0">
          <padding>
@@ -22,8 +22,8 @@
                <children>
                   <VBox alignment="CENTER_LEFT" prefHeight="200.0" prefWidth="100.0" spacing="5.0" styleClass="header-title-group">
                      <children>
-                        <Label styleClass="page-title" text="Add Supplier" />
-                        <Label styleClass="page-description" text="Register a new supplier in your organization." />
+                        <Label styleClass="page-title" text="Update Supplier" />
+                        <Label styleClass="page-description" text="Update supplier information and contact details." />
                      </children>
                   </VBox>
                </children>
@@ -95,9 +95,8 @@
             </VBox>
             <HBox alignment="CENTER_RIGHT" prefHeight="57.0" prefWidth="777.0" spacing="10.0" styleClass="form-action-bar">
                <children>
-                  <Button fx:id="clearButton" mnemonicParsing="false" onAction="#clearButtonOnAction" styleClass="secondary-button" text="Clear" />
                   <Button fx:id="cancelButton" mnemonicParsing="false" onAction="#cancelButtonOnAction" styleClass="secondary-button" text="Cancel" />
-                  <Button fx:id="saveSupplierButton" mnemonicParsing="false" onAction="#saveSupplierButtonOnAction" styleClass="primary-button" text="Save Supplier" />
+                  <Button fx:id="updateSupplierButton" mnemonicParsing="false" onAction="#updateSupplierButtonOnAction" styleClass="primary-button" text="Update Supplier" />
                </children>
             </HBox>
          </children>

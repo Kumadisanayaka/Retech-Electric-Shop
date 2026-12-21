@@ -1,0 +1,238 @@
+
+/* EMPLOYEES MAIN PAGE */
+
+.employees-page {
+    -fx-background-color: #F5F7FB;
+}
+
+/* PAGE TOOLBAR */
+
+.employees-page .page-toolbar {
+    -fx-spacing: 10px;
+    -fx-alignment: CENTER_LEFT;
+}
+
+.employees-page .search-field {
+    -fx-pref-width: 280px;
+}
+
+.employees-page .filter-combo-box {
+    -fx-pref-width: 170px;
+}
+
+.employees-page .page-toolbar .combo-box {
+    -fx-pref-height: 38px;
+}
+
+/* TABLE CONTAINER */
+
+.employees-page .table-container {
+    -fx-background-color: #FFFFFF;
+    -fx-border-color: #E2E8F0;
+    -fx-border-width: 1px;
+    -fx-border-radius: 4px;
+    -fx-background-radius: 4px;
+    -fx-padding: 18px;
+    -fx-spacing: 12px;
+}
+
+/* EMPLOYEES TABLE */
+
+.employees-page .data-table {
+    -fx-background-color: #FFFFFF;
+    -fx-border-color: #E2E8F0;
+    -fx-border-width: 1px;
+    -fx-fixed-cell-size: 42px;
+}
+
+.employees-page .data-table .column-header-background {
+    -fx-background-color: #F5F7FB;
+}
+
+.employees-page .data-table .column-header {
+    -fx-background-color: #F5F7FB;
+    -fx-size: 40px;
+    -fx-border-color: transparent transparent #E2E8F0 transparent;
+}
+
+.employees-page .data-table .column-header .label {
+    -fx-text-fill: #17233D;
+    -fx-font-size: 12px;
+    -fx-font-weight: bold;
+    -fx-alignment: CENTER_LEFT;
+    -fx-padding: 8px 10px;
+}
+
+.employees-page .data-table .table-cell {
+    -fx-text-fill: #334155;
+    -fx-font-size: 12px;
+    -fx-padding: 8px 10px;
+    -fx-border-color: transparent transparent #E2E8F0 transparent;
+    -fx-alignment: CENTER_LEFT;
+}
+
+.employees-page .data-table .table-row-cell {
+    -fx-background-color: #FFFFFF;
+}
+
+.employees-page .data-table .table-row-cell:odd {
+    -fx-background-color: #FAFBFD;
+}
+
+.employees-page .data-table .table-row-cell:selected {
+    -fx-background-color: #E8EEF8;
+}
+
+.employees-page .data-table .table-row-cell:selected .table-cell {
+    -fx-text-fill: #17233D;
+}
+
+/* TABLE ACTION BUTTONS */
+
+.employees-page .view-button {
+    -fx-background-color: #2563EB;
+    -fx-text-fill: #FFFFFF;
+    -fx-font-size: 11px;
+    -fx-font-weight: bold;
+    -fx-padding: 6px 12px;
+    -fx-background-radius: 3px;
+    -fx-cursor: hand;
+}
+
+.employees-page .view-button:hover {
+    -fx-background-color: #1D4ED8;
+}
+
+.employees-page .update-button {
+    -fx-background-color: #F59E0B;
+    -fx-text-fill: #FFFFFF;
+    -fx-font-size: 11px;
+    -fx-font-weight: bold;
+    -fx-padding: 6px 12px;
+    -fx-background-radius: 3px;
+    -fx-cursor: hand;
+}
+
+.employees-page .update-button:hover {
+    -fx-background-color: #D97706;
+}
+
+
+/* EMPLOYEE FORM PAGE */
+
+.employees-form-page {
+    -fx-background-color: #F5F7FB;
+}
+
+.employees-form-page .form-container {
+    -fx-background-color: #FFFFFF;
+    -fx-border-color: #E2E8F0;
+    -fx-border-width: 1px;
+    -fx-border-radius: 4px;
+    -fx-background-radius: 4px;
+    -fx-padding: 20px;
+    -fx-spacing: 18px;
+}
+
+.employees-form-page .form-row {
+    -fx-spacing: 20px;
+    -fx-alignment: CENTER_LEFT;
+}
+
+.employees-form-page .form-field-group {
+    -fx-spacing: 6px;
+}
+
+.employees-form-page .form-field,
+.employees-form-page .form-combo-box,
+.employees-form-page .form-date-picker {
+    -fx-pref-height: 38px;
+}
+
+.employees-form-page .form-field {
+    -fx-background-color: #FFFFFF;
+    -fx-border-color: #E2E8F0;
+    -fx-border-radius: 3px;
+    -fx-background-radius: 3px;
+    -fx-font-size: 13px;
+    -fx-text-fill: #334155;
+    -fx-padding: 8px 10px;
+}
+
+.employees-form-page .form-field:focused {
+    -fx-border-color: #2563EB;
+}
+
+.employees-form-page .form-combo-box,
+.employees-form-page .form-date-picker {
+    -fx-background-color: #FFFFFF;
+    -fx-border-color: #E2E8F0;
+    -fx-border-radius: 3px;
+    -fx-background-radius: 3px;
+    -fx-font-size: 13px;
+}
+
+.employees-form-page .form-combo-box:focused,
+.employees-form-page .form-date-picker:focused {
+    -fx-border-color: #2563EB;
+}
+
+.employees-form-page .form-text-area {
+    -fx-background-color: #FFFFFF;
+    -fx-border-color: #E2E8F0;
+    -fx-border-radius: 3px;
+    -fx-background-radius: 3px;
+    -fx-font-size: 13px;
+    -fx-text-fill: #334155;
+}
+
+.employees-form-page .form-text-area:focused {
+    -fx-border-color: #2563EB;
+}
+
+.employees-form-page .form-text-area .content {
+    -fx-background-color: #FFFFFF;
+    -fx-background-radius: 3px;
+}
+
+.employees-form-page .form-action-bar {
+    -fx-spacing: 10px;
+    -fx-alignment: CENTER_RIGHT;
+}
+
+/* ========================================
+   TECHNICIAN CATEGORIES
+======================================== */
+
+.employees-form-page .technician-categories-container {
+    -fx-background-color: #F5F7FB;
+    -fx-border-color: #E2E8F0;
+    -fx-border-width: 1px;
+    -fx-border-radius: 3px;
+    -fx-background-radius: 3px;
+    -fx-hgap: 15px;
+    -fx-vgap: 10px;
+    -fx-padding: 10px;
+}
+
+.employees-form-page .technician-category-checkbox {
+    -fx-text-fill: #334155;
+    -fx-font-size: 13px;
+    -fx-cursor: hand;
+}
+
+.employees-form-page .technician-category-checkbox .box {
+    -fx-background-color: #FFFFFF;
+    -fx-border-color: #94A3B8;
+    -fx-border-radius: 3px;
+}
+
+.employees-form-page .technician-category-checkbox:selected .box {
+    -fx-background-color: #2563EB;
+    -fx-border-color: #2563EB;
+}
+
+.employees-form-page .technician-category-checkbox:selected .mark {
+    -fx-background-color: #FFFFFF;
+}
+

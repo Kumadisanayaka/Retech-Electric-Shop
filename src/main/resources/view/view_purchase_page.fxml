@@ -3,18 +3,14 @@
 <?import java.net.URL?>
 <?import javafx.geometry.Insets?>
 <?import javafx.scene.control.Button?>
-<?import javafx.scene.control.ComboBox?>
-<?import javafx.scene.control.DatePicker?>
 <?import javafx.scene.control.Label?>
 <?import javafx.scene.control.TableColumn?>
 <?import javafx.scene.control.TableView?>
-<?import javafx.scene.control.TextArea?>
-<?import javafx.scene.control.TextField?>
 <?import javafx.scene.layout.AnchorPane?>
 <?import javafx.scene.layout.HBox?>
 <?import javafx.scene.layout.VBox?>
 
-<AnchorPane prefHeight="700.0" prefWidth="1293.0" styleClass="spare-parts-form-page" xmlns="http://javafx.com/javafx/26" xmlns:fx="http://javafx.com/fxml/1" fx:controller="controller.purchaseManagementController.Update_purchase_page_controller">
+<AnchorPane prefHeight="700.0" prefWidth="1293.0" styleClass="spare-parts-form-page" xmlns="http://javafx.com/javafx/26" xmlns:fx="http://javafx.com/fxml/1" fx:controller="controller.purchaseManagementController.View_purchase_page_controller">
    <children>
       <VBox prefHeight="682.0" prefWidth="1243.0" spacing="10.0">
          <padding>
@@ -25,8 +21,8 @@
                <children>
                   <VBox alignment="CENTER_LEFT" prefHeight="200.0" prefWidth="100.0" spacing="5.0" styleClass="header-title-group">
                      <children>
-                        <Label styleClass="page-title" text="Update Purchase" />
-                        <Label styleClass="page-description" text="Update purchase information, supplier details and purchased spare parts." />
+                        <Label styleClass="page-title" text="Purchase Details" />
+                        <Label styleClass="page-description" text="View purchase information and purchased spare parts." />
                      </children>
                   </VBox>
                </children>
@@ -41,95 +37,71 @@
                         <VBox prefHeight="70.0" prefWidth="295.0" spacing="7.0" styleClass="form-field-group">
                            <children>
                               <Label styleClass="form-label" text="Purchase Code" />
-                              <TextField fx:id="txtPurchaseCode" editable="false" promptText="Auto-generated Purchase Code" styleClass="form-field" />
+                              <Label fx:id="lblPurchaseCode" layoutX="10.0" layoutY="10.0" prefHeight="16.0" prefWidth="294.0" styleClass="detail-value" text="-" />
                            </children>
                         </VBox>
                         <VBox layoutX="325.0" layoutY="10.0" prefHeight="70.0" prefWidth="295.0" spacing="7.0" styleClass="form-field-group">
                            <children>
                               <Label styleClass="form-label" text="Supplier " />
-                              <ComboBox fx:id="cmbSupplier" prefHeight="45.0" prefWidth="294.0" promptText="Select Supplier" styleClass="form-combo-box" />
+                              <Label fx:id="lblSupplier" layoutX="10.0" layoutY="10.0" prefHeight="16.0" prefWidth="291.0" styleClass="detail-value" text="-" />
                            </children>
                         </VBox>
                         <VBox prefHeight="70.0" prefWidth="295.0" spacing="7.0" styleClass="form-field-group">
                            <children>
                               <Label styleClass="form-label" text=" Recorded By" />
-                              <ComboBox fx:id="cmbRecordedBy" prefHeight="45.0" prefWidth="294.0" promptText="Select Employee" styleClass="form-combo-box" />
+                              <Label fx:id="lblRecordedBy" prefHeight="16.0" prefWidth="291.0" styleClass="detail-value" text="-" />
                            </children>
                         </VBox>
                         <VBox prefHeight="70.0" prefWidth="295.0" spacing="7.0" styleClass="form-field-group">
                            <children>
-                              <Label styleClass="form-label" text="Status" />
-                              <ComboBox fx:id="cmbStatus" prefHeight="45.0" prefWidth="294.0" promptText="Select Status" styleClass="form-combo-box" />
+                              <Label styleClass="form-label" text="Purchase Date" />
+                              <Label fx:id="lblPurchaseDate" prefHeight="16.0" prefWidth="291.0" styleClass="detail-value" text="-" />
                            </children>
                         </VBox>
                      </children>
                   </HBox>
                   <HBox layoutX="30.0" layoutY="30.0" prefHeight="70.0" prefWidth="737.0" spacing="15.0" styleClass="form-row">
                      <children>
-                        <VBox prefHeight="70.0" prefWidth="295.0" spacing="7.0" styleClass="form-field-group">
+                        <VBox prefHeight="69.0" prefWidth="275.0" spacing="7.0" styleClass="form-field-group">
                            <children>
-                              <Label styleClass="form-label" text="Purchase Date" />
-                              <DatePicker fx:id="datePickerPurchaseDate" prefHeight="58.0" prefWidth="303.0" promptText="Select Purchase Date" />
+                              <Label styleClass="form-label" text="Status" />
+                              <Label fx:id="lblStatus" prefHeight="32.0" prefWidth="271.0" styleClass="detail-value" text="-" />
                            </children>
                         </VBox>
-                        <VBox prefHeight="81.0" prefWidth="836.0" spacing="7.0" styleClass="form-field-group">
+                        <VBox prefHeight="69.0" prefWidth="864.0" spacing="7.0" styleClass="form-field-group">
                            <children>
                               <Label styleClass="form-label" text="Notes" />
-                              <TextArea fx:id="textAreaNotes" prefHeight="200.0" prefRowCount="3" prefWidth="200.0" promptText="Enter Purchase Notes" styleClass="form-text-area" wrapText="true" />
+                              <Label fx:id="lblNotes" prefHeight="32.0" prefWidth="870.0" styleClass="detail-value" text="-" />
                            </children>
                         </VBox>
                      </children>
                   </HBox>
-                  <VBox prefHeight="258.0" prefWidth="1152.0" styleClass="table-container">
+                  <VBox prefHeight="287.0" prefWidth="1152.0" styleClass="table-container">
                      <children>
-                        <Label styleClass="table-title" text="Purchase Items" />
-                        <HBox prefHeight="70.0" prefWidth="737.0" spacing="15.0" styleClass="form-row">
-                           <children>
-                              <VBox prefHeight="70.0" prefWidth="295.0" spacing="7.0" styleClass="form-field-group">
-                                 <children>
-                                    <Label styleClass="form-label" text="Spare Part" />
-                                    <ComboBox fx:id="cmbSparePart" prefHeight="45.0" prefWidth="294.0" promptText="Select Spare Part" styleClass="form-combo-box" />
-                                 </children>
-                              </VBox>
-                              <VBox prefHeight="70.0" prefWidth="295.0" spacing="7.0" styleClass="form-field-group">
-                                 <children>
-                                    <Label styleClass="form-label" text="Quantity " />
-                                    <TextField fx:id="txtQuantity" promptText="Enter Qty" styleClass="form-field" />
-                                 </children>
-                              </VBox>
-                              <VBox layoutX="325.0" layoutY="10.0" prefHeight="70.0" prefWidth="295.0" spacing="7.0" styleClass="form-field-group">
-                                 <children>
-                                    <Label styleClass="form-label" text="Unit Price (LKR) " />
-                                    <TextField fx:id="txtUnitPrice" promptText="Enter Unit Price" styleClass="form-field" />
-                                 </children>
-                              </VBox>
-                              <Button fx:id="addButton" mnemonicParsing="false" onAction="#addButtonOnAction" prefHeight="38.0" prefWidth="165.0" styleClass="primary-button" text="+ Add" />
-                           </children>
-                        </HBox>
-                        <TableView fx:id="tblPurchaseItems" prefHeight="200.0" prefWidth="200.0">
+                        <Label styleClass="table-title" text="Purchased Spare Parts" />
+                        <TableView fx:id="tblPurchasedSpareParts" prefHeight="200.0" prefWidth="200.0">
                           <columns>
                             <TableColumn fx:id="clmPartCode" prefWidth="138.39999079704285" text="Part Code" />
-                            <TableColumn fx:id="clmSparePart" prefWidth="260.00001525878906" text="Spare Part" />
-                              <TableColumn fx:id="clmQuantity" prefWidth="123.19998168945312" text="Quantity" />
-                              <TableColumn fx:id="clmUnitPrice" prefWidth="153.5999755859375" text="Unit Price (LKR)" />
-                              <TableColumn fx:id="clmSubtotal" prefWidth="164.0" text="Subtotal (LKR)" />
-                              <TableColumn fx:id="clmAction" prefWidth="271.999755859375" text="Action" />
+                            <TableColumn fx:id="clmSparePart" prefWidth="544.0000152587891" text="Spare Part" />
+                              <TableColumn fx:id="clmQuantity" prefWidth="99.2000732421875" text="Quantity" />
+                              <TableColumn fx:id="clmUnitPrice" prefWidth="166.39996337890625" text="Unit Price (LKR)" />
+                              <TableColumn fx:id="clmSubtotal" prefWidth="160.79986572265625" text="Subtotal (LKR)" />
                           </columns>
                         </TableView>
+                        <HBox alignment="CENTER_RIGHT" prefHeight="39.0" prefWidth="1152.0" spacing="10.0">
+                           <children>
+                              <Label styleClass="invoice-total-label" text="Total Amount:" />
+                              <Label fx:id="lblTotalAmount" styleClass="invoice-total-value" text="LKR 0.00" />
+                           </children>
+                        </HBox>
                      </children>
                   </VBox>
-                  <HBox alignment="CENTER_RIGHT" prefHeight="39.0" prefWidth="1152.0" spacing="10.0">
-                     <children>
-                        <Label styleClass="invoice-total-label" text="Total Amount:" />
-                        <Label fx:id="lblTotalAmount" styleClass="invoice-total-value" text="LKR 0.00" />
-                     </children>
-                  </HBox>
                </children>
             </VBox>
             <HBox alignment="CENTER_RIGHT" prefHeight="55.0" prefWidth="1194.0" spacing="10.0" styleClass="form-action-bar">
                <children>
-                  <Button fx:id="cancelButton" mnemonicParsing="false" onAction="#cancelButtonOnAction" styleClass="secondary-button" text="Cancel" />
-                  <Button fx:id="updatePurchaseButton" mnemonicParsing="false" onAction="#updatePurchaseButtonOnAction" styleClass="primary-button" text="Update Purchase" />
+                  <Button fx:id="backButton" mnemonicParsing="false" onAction="#backButtonOnAction" prefHeight="38.0" prefWidth="101.0" styleClass="secondary-button" text="Back" />
+                  <Button fx:id="editPurchaseButton" mnemonicParsing="false" onAction="#editPurchaseButtonOnAction" prefHeight="37.0" prefWidth="159.0" styleClass="primary-button" text="Edit Purchase" />
                </children>
             </HBox>
          </children>

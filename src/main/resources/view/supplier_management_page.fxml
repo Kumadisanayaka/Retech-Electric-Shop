@@ -16,7 +16,7 @@
 <?import javafx.scene.layout.StackPane?>
 <?import javafx.scene.layout.VBox?>
 
-<AnchorPane prefHeight="814.0" prefWidth="1447.0" xmlns="http://javafx.com/javafx/26" xmlns:fx="http://javafx.com/fxml/1" fx:controller="controller.employeeManagementController.Employee_management_page_controller">
+<AnchorPane prefHeight="814.0" prefWidth="1447.0" xmlns="http://javafx.com/javafx/26" xmlns:fx="http://javafx.com/fxml/1" fx:controller="controller.supplierManagementController.Supplier_management_page_controller">
    <children>
       <BorderPane prefHeight="814.0" prefWidth="1447.0" styleClass="dashboard-root">
          <stylesheets>
@@ -49,15 +49,15 @@
                         <Button fx:id="devicesNavButton" layoutX="10.0" layoutY="106.0" mnemonicParsing="false" onAction="#devicesNavButtonOnAction" prefHeight="26.0" prefWidth="212.0" styleClass="nav-button" text="Devices" />
                         <Button fx:id="repairsNavButton" layoutX="10.0" layoutY="44.0" mnemonicParsing="false" onAction="#repairsNavButtonOnAction" prefHeight="26.0" prefWidth="212.0" styleClass="nav-button" text="Repair Management" />
                         <Button fx:id="sparePartsNavButton" layoutX="10.0" layoutY="79.0" mnemonicParsing="false" onAction="#sparePartsNavButtonOnAction" prefHeight="26.0" prefWidth="212.0" styleClass="nav-button" text="Spare Parts" />
-                        <Button fx:id="suppliersNavButton" layoutX="10.0" layoutY="113.0" mnemonicParsing="false" onAction="#suppliersNavButtonOnAction" prefHeight="26.0" prefWidth="212.0" styleClass="nav-button" text="Suppliers" />
-                        <Button fx:id="purchasesNavButton" layoutX="10.0" layoutY="148.0" mnemonicParsing="false" onAction="#purchasesNavButtonOnAction" prefHeight="26.0" prefWidth="212.0" styleClass="nav-button" text="Purchases" />
-                        <Button fx:id="invoicesNavButton" layoutX="10.0" layoutY="182.0" mnemonicParsing="false" onAction="#invoicesNavButtonOnAction" prefHeight="26.0" prefWidth="212.0" styleClass="nav-button" text="Invoices" />
-                        <Button fx:id="paymentsNavButton" layoutX="10.0" layoutY="212.0" mnemonicParsing="false" onAction="#paymentsNavButtonOnAction" prefHeight="26.0" prefWidth="212.0" styleClass="nav-button" text="Payments" />
-                        <Button fx:id="employeesNavButton" layoutX="10.0" layoutY="245.0" mnemonicParsing="false" onAction="#employeesNavButtonOnAction" prefHeight="26.0" prefWidth="212.0" text="Employees">
+                        <Button fx:id="suppliersNavButton" layoutX="10.0" layoutY="113.0" mnemonicParsing="false" onAction="#suppliersNavButtonOnAction" prefHeight="26.0" prefWidth="212.0" text="Suppliers">
                            <styleClass>
                               <String fx:value="nav-button" />
                               <String fx:value="nav-button-active" />
                            </styleClass></Button>
+                        <Button fx:id="purchasesNavButton" layoutX="10.0" layoutY="148.0" mnemonicParsing="false" onAction="#purchasesNavButtonOnAction" prefHeight="26.0" prefWidth="212.0" styleClass="nav-button" text="Purchases" />
+                        <Button fx:id="invoicesNavButton" layoutX="10.0" layoutY="182.0" mnemonicParsing="false" onAction="#invoicesNavButtonOnAction" prefHeight="26.0" prefWidth="212.0" styleClass="nav-button" text="Invoices" />
+                        <Button fx:id="paymentsNavButton" layoutX="10.0" layoutY="212.0" mnemonicParsing="false" onAction="#paymentsNavButtonOnAction" prefHeight="26.0" prefWidth="212.0" styleClass="nav-button" text="Payments" />
+                        <Button fx:id="employeesNavButton" layoutX="10.0" layoutY="245.0" mnemonicParsing="false" onAction="#employeesNavButtonOnAction" prefHeight="26.0" prefWidth="212.0" styleClass="nav-button" text="Employees" />
                         <Button fx:id="reportsNavButton" layoutX="10.0" layoutY="279.0" mnemonicParsing="false" onAction="#reportsNavButtonOnAction" prefHeight="26.0" prefWidth="212.0" styleClass="nav-button" text="Reports" />
                      </children>
                   </VBox>
@@ -76,8 +76,8 @@
                      <children>
                         <VBox prefHeight="69.0" prefWidth="748.0" styleClass="header-title-group">
                            <children>
-                              <Label styleClass="page-title" text="Employees" />
-                              <Label styleClass="welcome-label" text="Manage employee information and technician assignments." />
+                              <Label styleClass="page-title" text="Suppliers" />
+                              <Label styleClass="welcome-label" text="Manage supplier information and contact details." />
                            </children>
                         </VBox>
                         <HBox prefHeight="69.0" prefWidth="304.0" styleClass="header-user-group">
@@ -107,23 +107,21 @@
                      <children>
                         <HBox prefHeight="100.0" prefWidth="200.0" spacing="10.0" styleClass="page-toolbar">
                            <children>
-                              <TextField fx:id="txtSearch" prefHeight="40.0" prefWidth="464.0" promptText="Search by employee code, name or phone..." styleClass="search-field" />
-                              <ComboBox fx:id="cmbJobRole" prefHeight="48.0" prefWidth="223.0" promptText="All Job Roles" styleClass="filter-combo-box" />
-                              <ComboBox fx:id="cmbStatus" prefHeight="48.0" prefWidth="216.0" promptText="All Statuses" styleClass="filter-combo-box" />
-                              <Button fx:id="addEmployeeButton" mnemonicParsing="false" onAction="#addEmployeeButtonOnAction" prefHeight="40.0" prefWidth="192.0" styleClass="add-customer-button" text="+ Add Employee" />
+                              <TextField fx:id="txtSearch" prefHeight="40.0" prefWidth="681.0" promptText="Search by supplier code, name, contact person or phone..." styleClass="search-field" />
+                              <ComboBox fx:id="cmbStatus" prefHeight="48.0" prefWidth="223.0" promptText="All Statuses" styleClass="filter-combo-box" />
+                              <Button fx:id="addSupplierButton" mnemonicParsing="false" onAction="#addSupplierButtonOnAction" prefHeight="40.0" prefWidth="192.0" styleClass="add-customer-button" text="+ Add Supplier" />
                            </children>
                         </HBox>
                         <VBox prefHeight="430.0" prefWidth="829.0" styleClass="customer-table-section">
                            <children>
-                              <Label styleClass="section-heading" text="Employee List" />
-                              <TableView fx:id="tblEmployeeList" prefHeight="345.0" prefWidth="922.0">
+                              <Label styleClass="section-heading" text="Supplier List" />
+                              <TableView fx:id="tblSupplierList" prefHeight="345.0" prefWidth="922.0">
                                 <columns>
-                                  <TableColumn fx:id="clmEmployeeCode" prefWidth="105.59993815422058" text="Employee Code" />
-                                  <TableColumn fx:id="clmEmployeeName" prefWidth="145.59999084472656" text="Employee Name" />
-                                    <TableColumn fx:id="clmJobRole" prefWidth="124.80000305175781" text="Job Role" />
-                                    <TableColumn fx:id="clmTechnicianCategories" prefWidth="139.99993896484375" text="Technician Categories" />
-                                    <TableColumn fx:id="clmPhone" prefWidth="127.20001220703125" text="Phone" />
-                                    <TableColumn fx:id="clmHireDate" prefWidth="126.40008544921875" text="Hire Date" />
+                                  <TableColumn fx:id="clmSupplierCode" prefWidth="105.59993815422058" text="Supplier Code" />
+                                  <TableColumn fx:id="clmSupplierName" prefWidth="145.59999084472656" text="Supplier Name" />
+                                    <TableColumn fx:id="clmContactPerson" prefWidth="124.80000305175781" text="Contact Person" />
+                                    <TableColumn fx:id="clmPhone" prefWidth="139.99993896484375" text="Phone" />
+                                    <TableColumn fx:id="clmEmail" prefWidth="127.20001220703125" text="Email" />
                                     <TableColumn fx:id="clmStatus" prefWidth="103.2000732421875" text="Status" />
                                     <TableColumn fx:id="clmAction" prefWidth="235.999755859375" text="Action" />
                                 </columns>

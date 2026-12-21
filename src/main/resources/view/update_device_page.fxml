@@ -10,7 +10,7 @@
 <?import javafx.scene.layout.HBox?>
 <?import javafx.scene.layout.VBox?>
 
-<AnchorPane prefHeight="517.0" prefWidth="876.0" styleClass="spare-parts-form-page" xmlns="http://javafx.com/javafx/26" xmlns:fx="http://javafx.com/fxml/1" fx:controller="controller.deviceManagementController.Add_device_page_controller">
+<AnchorPane prefHeight="517.0" prefWidth="876.0" styleClass="spare-parts-form-page" xmlns="http://javafx.com/javafx/26" xmlns:fx="http://javafx.com/fxml/1" fx:controller="controller.deviceManagementController.Update_device_page_controller">
    <children>
       <VBox prefHeight="512.0" prefWidth="826.0" spacing="20.0">
          <padding>
@@ -21,8 +21,8 @@
                <children>
                   <VBox alignment="CENTER_LEFT" prefHeight="200.0" prefWidth="100.0" spacing="5.0" styleClass="header-title-group">
                      <children>
-                        <Label styleClass="page-title" text="Add Device" />
-                        <Label styleClass="page-description" text="Register a new customer device." />
+                        <Label styleClass="page-title" text="Update Device" />
+                        <Label styleClass="page-description" text="Update existing device information." />
                      </children>
                   </VBox>
                </children>
@@ -84,9 +84,8 @@
             </VBox>
             <HBox alignment="CENTER_RIGHT" prefHeight="57.0" prefWidth="777.0" spacing="10.0" styleClass="form-action-bar">
                <children>
-                  <Button fx:id="clearButton" mnemonicParsing="false" onAction="#clearButtonOnAction" styleClass="secondary-button" text="Clear" />
                   <Button fx:id="cancelButton" mnemonicParsing="false" onAction="#cancelButtonOnAction" styleClass="secondary-button" text="Cancel" />
-                  <Button fx:id="saveDeviceButton" mnemonicParsing="false" onAction="#saveDeviceButtonOnAction" styleClass="primary-button" text="Save Device" />
+                  <Button fx:id="updateDeviceButton" mnemonicParsing="false" onAction="#updateDeviceButtonOnAction" styleClass="primary-button" text="Update Device" />
                </children>
             </HBox>
          </children>
