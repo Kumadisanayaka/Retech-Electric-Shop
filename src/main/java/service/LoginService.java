@@ -1,4 +1,4 @@
 package service;
 
-public interface Login_service {
+public interface LoginService {
 }
