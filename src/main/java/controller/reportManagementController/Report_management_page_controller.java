@@ -7,6 +7,7 @@ import javafx.scene.control.ComboBox;
 import javafx.scene.control.DatePicker;
 import javafx.scene.control.Label;
 import javafx.scene.control.TableView;
+import scene.SceneManager;
 
 public class Report_management_page_controller {
 
@@ -85,6 +86,7 @@ public class Report_management_page_controller {
 
     @FXML
     void dashboardNavButtonOnAction(ActionEvent event) {
+        SceneManager.switchPage("/view/main_dashboard_page.fxml");
 
     }
 

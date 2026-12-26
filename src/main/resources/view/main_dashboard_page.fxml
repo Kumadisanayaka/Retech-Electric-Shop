@@ -1,11 +1,10 @@
 <?xml version="1.0" encoding="UTF-8"?>
 
-<?import com.gluonhq.charm.glisten.control.Avatar?>
 <?import java.lang.String?>
+<?import java.net.URL?>
 <?import javafx.scene.chart.PieChart?>
 <?import javafx.scene.control.Button?>
 <?import javafx.scene.control.Label?>
-<?import javafx.scene.control.ScrollPane?>
 <?import javafx.scene.control.TableColumn?>
 <?import javafx.scene.control.TableView?>
 <?import javafx.scene.image.Image?>
@@ -13,15 +12,16 @@
 <?import javafx.scene.layout.AnchorPane?>
 <?import javafx.scene.layout.BorderPane?>
 <?import javafx.scene.layout.HBox?>
+<?import javafx.scene.layout.StackPane?>
 <?import javafx.scene.layout.VBox?>
 
-<AnchorPane prefHeight="747.0" prefWidth="960.0" stylesheets="@../css/common.css" xmlns="http://javafx.com/javafx/26" xmlns:fx="http://javafx.com/fxml/1" fx:controller="controller.mainDashboardController.Main_dashboard_page_controller">
+<AnchorPane maxHeight="-Infinity" maxWidth="-Infinity" prefHeight="720.0" prefWidth="1386.0" xmlns="http://javafx.com/javafx/26" xmlns:fx="http://javafx.com/fxml/1" fx:controller="controller.mainDashboardController.Main_dashboard_page_controller">
    <children>
-      <BorderPane prefHeight="747.0" prefWidth="1416.0" stylesheets="@../css/dashboard.css">
+       <BorderPane prefHeight="720.0" AnchorPane.bottomAnchor="0.0" AnchorPane.leftAnchor="0.0" AnchorPane.rightAnchor="0.0" AnchorPane.topAnchor="0.0">
          <left>
-            <VBox prefHeight="655.0" prefWidth="240.0" spacing="15.0" styleClass="sidebar" BorderPane.alignment="CENTER">
+            <VBox prefHeight="710.0" prefWidth="240.0" spacing="10.0" styleClass="sidebar" BorderPane.alignment="CENTER">
                <children>
-                  <VBox prefHeight="126.0" prefWidth="210.0" styleClass="sidebar-brand">
+                  <VBox prefHeight="123.0" prefWidth="210.0" styleClass="sidebar-brand">
                      <children>
                         <ImageView fitHeight="150.0" fitWidth="200.0" pickOnBounds="true" preserveRatio="true" styleClass="sidebar-logo">
                            <image>
@@ -32,7 +32,7 @@
                         <Label styleClass="sidebar-subtitle" text="ELECTRIC SHOP" />
                      </children>
                   </VBox>
-                  <VBox prefHeight="487.0" prefWidth="210.0" styleClass="navigation-menu">
+                  <VBox prefHeight="468.0" prefWidth="206.0" styleClass="navigation-menu" VBox.vgrow="ALWAYS">
                      <children>
                         <Button fx:id="dashboardNavButton" mnemonicParsing="false" onAction="#dashboardNavButtonOnAction" prefHeight="40.0" prefWidth="209.0" text="Dashboard">
                            <styleClass>
@@ -51,7 +51,7 @@
                         <Button fx:id="reportsNavButton" layoutX="10.0" layoutY="253.0" mnemonicParsing="false" onAction="#reportsNavButtonOnAction" prefHeight="40.0" prefWidth="209.0" styleClass="nav-button" text="Reports" />
                      </children>
                   </VBox>
-                  <VBox prefHeight="78.0" prefWidth="210.0" VBox.vgrow="ALWAYS">
+                  <VBox prefHeight="43.0" prefWidth="210.0" VBox.vgrow="ALWAYS">
                      <children>
                         <Button fx:id="logoutButton" mnemonicParsing="false" onAction="#logoutButtonOnAction" prefHeight="40.0" prefWidth="209.0" styleClass="logout-button" text="Logout" />
                      </children>
@@ -60,23 +60,27 @@
             </VBox>
          </left>
          <center>
-            <BorderPane prefHeight="747.0" prefWidth="1162.0" BorderPane.alignment="CENTER">
+            <BorderPane prefHeight="720.0" prefWidth="1162.0" BorderPane.alignment="CENTER">
                <top>
                   <HBox prefHeight="100.0" prefWidth="200.0" styleClass="dashboard-header" BorderPane.alignment="CENTER">
                      <children>
-                        <VBox prefHeight="69.0" prefWidth="930.0" styleClass="header-title-group">
+                        <VBox prefHeight="69.0" prefWidth="760.0" styleClass="header-title-group">
                            <children>
                               <Label styleClass="page-title" text="Dashboard" />
                               <Label styleClass="welcome-label" text="Welcome back! Here's your overview." />
                            </children>
                         </VBox>
-                        <HBox prefHeight="69.0" prefWidth="315.0" styleClass="header-user-group">
+                        <HBox prefHeight="69.0" prefWidth="368.0" styleClass="header-user-group">
                            <children>
-                              <Avatar styleClass="user-avatar">
-                                 <image>
-                                    <Image url="@../image/user.png" />
-                                 </image>
-                              </Avatar>
+                              <StackPane prefHeight="59.0" prefWidth="102.0" styleClass="user-avatar-container">
+                                 <children>
+                                    <ImageView fitHeight="35.0" fitWidth="40.0" pickOnBounds="true" preserveRatio="true" styleClass="user-avatar-image">
+                                       <image>
+                                          <Image url="@../image/user.png" />
+                                       </image>
+                                    </ImageView>
+                                 </children>
+                              </StackPane>
                               <VBox prefHeight="59.0" prefWidth="200.0" styleClass="user-info-group">
                                  <children>
                                     <Label fx:id="lblUserName" prefHeight="16.0" prefWidth="170.0" styleClass="user-name" text="Admin" />
@@ -87,104 +91,99 @@
                      </children>
                   </HBox>
                </top>
-               <center>
-                  <ScrollPane fitToWidth="true" prefHeight="200.0" prefWidth="200.0" styleClass="dashboard-scroll" BorderPane.alignment="CENTER">
-                    <content>
-                      <AnchorPane minHeight="0.0" minWidth="0.0" prefHeight="647.0" prefWidth="1157.0">
+               <left>
+                  <VBox prefHeight="623.0" prefWidth="1174.0" spacing="15.0" styleClass="dashboard-content" BorderPane.alignment="CENTER">
+                     <children>
+                        <VBox prefHeight="54.0" prefWidth="1101.0" styleClass="overview-section">
                            <children>
-                              <VBox layoutX="-1.0" prefHeight="646.0" prefWidth="1174.0" spacing="25.0" styleClass="dashboard-content">
+                              <Label styleClass="overview-title" text="Overview" />
+                              <Label styleClass="overview-subtitle" text="Here's what's happening in your shop today." />
+                           </children>
+                        </VBox>
+                        <HBox prefHeight="150.0" prefWidth="1100.0" styleClass="summary-cards">
+                           <children>
+                              <VBox maxHeight="-Infinity" minHeight="150.0" prefHeight="150.0" prefWidth="179.0" styleClass="summary-card">
                                  <children>
-                                    <VBox prefHeight="54.0" prefWidth="934.0" styleClass="overview-section">
-                                       <children>
-                                          <Label styleClass="overview-title" text="Overview" />
-                                          <Label styleClass="overview-subtitle" text="Here's what's happening in your shop today." />
-                                          <VBox prefHeight="200.0" prefWidth="100.0" styleClass="summary-cards" />
-                                       </children>
-                                    </VBox>
-                                    <HBox prefHeight="150.0" prefWidth="1103.0" styleClass="summary-cards">
-                                       <children>
-                                          <VBox maxHeight="-Infinity" minHeight="150.0" prefHeight="150.0" prefWidth="395.0" styleClass="summary-card">
-                                             <children>
-                                                <Label styleClass="card-title" text="Total Customer" />
-                                                <Label fx:id="lblTotalCustomers" styleClass="card-value" text="125" />
-                                                <Label styleClass="card-description" text="Registered customers" />
-                                             </children>
-                                          </VBox>
-                                          <VBox prefHeight="200.0" prefWidth="100.0" styleClass="summary-card">
-                                             <children>
-                                                <Label styleClass="card-title" text="Active Repairs" />
-                                                <Label fx:id="lblActiveRepairs" styleClass="card-value" text="18" />
-                                                <Label styleClass="card-description" text="Currently in progress" />
-                                             </children>
-                                          </VBox>
-                                          <VBox prefHeight="200.0" prefWidth="100.0" styleClass="summary-card">
-                                             <children>
-                                                <Label styleClass="card-title" text="Ready for Collection" />
-                                                <Label fx:id="lblReadyCollection" styleClass="card-value" text="7" />
-                                                <Label styleClass="card-description" text="Awaiting customer pickup" />
-                                             </children>
-                                          </VBox>
-                                          <VBox prefHeight="200.0" prefWidth="100.0" styleClass="summary-card">
-                                             <children>
-                                                <Label styleClass="card-title" text="Low Stock Items" />
-                                                <Label fx:id="lblLowStockItems" styleClass="card-value" text="5" />
-                                                <Label styleClass="card-description" text="Items need restocking" />
-                                             </children>
-                                          </VBox>
-                                          <VBox layoutX="670.0" layoutY="10.0" prefHeight="200.0" prefWidth="248.0" styleClass="summary-card">
-                                             <children>
-                                                <Label styleClass="card-title" text="Today's Revenue" />
-                                                <Label fx:id="lblTodayRevenue" prefHeight="31.0" prefWidth="178.0" styleClass="card-value" text="Rs. 45,000.00" />
-                                                <Label styleClass="card-description" text="Items need restocking" />
-                                             </children>
-                                          </VBox>
-                                       </children>
-                                    </HBox>
-                                    <HBox prefHeight="201.0" prefWidth="1125.0" spacing="10.0" styleClass="dashboard-details">
-                                       <children>
-                                          <VBox prefHeight="202.0" prefWidth="618.0" styleClass="recent-repairs-section">
-                                             <children>
-                                                <Label styleClass="section-title" text="Recent Repair Requests" />
-                                                <TableView fx:id="tblRecentRepairRequests" prefHeight="200.0" prefWidth="200.0">
-                                                  <columns>
-                                                    <TableColumn fx:id="clmJobId" prefWidth="87.20001292228699" text="Job ID" />
-                                                    <TableColumn fx:id="clmCustomer" prefWidth="117.5999755859375" text="Customer" />
-                                                      <TableColumn fx:id="clmDevice" prefWidth="120.80010986328125" text="Device" />
-                                                      <TableColumn fx:id="clmStatus" prefWidth="115.199951171875" text="Status" />
-                                                      <TableColumn fx:id="clmDate" minWidth="3.20001220703125" prefWidth="131.99992065429683" text="Date" />
-                                                  </columns>
-                                                </TableView>
-                                             </children>
-                                          </VBox>
-                                          <VBox prefHeight="202.0" prefWidth="506.0" styleClass="repair-summary-section">
-                                             <children>
-                                                <Label styleClass="section-title" text="Repair Status Summary" />
-                                                <PieChart fx:id="repairStatusChart" />
-                                             </children>
-                                          </VBox>
-                                       </children>
-                                    </HBox>
-                                    <VBox prefHeight="94.0" prefWidth="1125.0" styleClass="quick-actions-section">
-                                       <children>
-                                          <Label styleClass="section-title" text="Quick Actions" />
-                                          <HBox prefHeight="100.0" prefWidth="200.0" spacing="15.0">
-                                             <children>
-                                                <Button fx:id="newCustomerButton" mnemonicParsing="false" onAction="#newCustomerButtonOnAction" styleClass="quick-action-button" text="New Customer" />
-                                                <Button fx:id="newRepairButton" layoutX="10.0" layoutY="10.0" mnemonicParsing="false" onAction="#newRepairButtonOnAction" styleClass="quick-action-button" text="New Repair" />
-                                                <Button fx:id="newInvoiceButton" layoutX="64.0" layoutY="10.0" mnemonicParsing="false" onAction="#newInvoiceButtonOnAction" styleClass="quick-action-button" text="New Invoice" />
-                                             </children>
-                                          </HBox>
-                                       </children>
-                                    </VBox>
+                                    <Label styleClass="card-title" text="Total Customer" />
+                                    <Label fx:id="lblTotalCustomers" styleClass="card-value" text="125" />
+                                    <Label styleClass="card-description" text="Registered customers" />
+                                 </children>
+                              </VBox>
+                              <VBox minHeight="92.0" prefHeight="92.0" prefWidth="100.0" styleClass="summary-card">
+                                 <children>
+                                    <Label styleClass="card-title" text="Active Repairs" />
+                                    <Label fx:id="lblActiveRepairs" styleClass="card-value" text="18" />
+                                    <Label styleClass="card-description" text="Currently in progress" />
+                                 </children>
+                              </VBox>
+                              <VBox prefHeight="200.0" prefWidth="100.0" styleClass="summary-card">
+                                 <children>
+                                    <Label styleClass="card-title" text="Ready for Collection" />
+                                    <Label fx:id="lblReadyCollection" styleClass="card-value" text="7" />
+                                    <Label styleClass="card-description" text="Awaiting customer pickup" />
+                                 </children>
+                              </VBox>
+                              <VBox prefHeight="200.0" prefWidth="100.0" styleClass="summary-card">
+                                 <children>
+                                    <Label styleClass="card-title" text="Low Stock Items" />
+                                    <Label fx:id="lblLowStockItems" styleClass="card-value" text="5" />
+                                    <Label styleClass="card-description" text="Items need restocking" />
+                                 </children>
+                              </VBox>
+                              <VBox layoutX="670.0" layoutY="10.0" prefHeight="200.0" prefWidth="236.0" styleClass="summary-card">
+                                 <children>
+                                    <Label styleClass="card-title" text="Today's Revenue" />
+                                    <Label fx:id="lblTodayRevenue" prefHeight="31.0" prefWidth="178.0" styleClass="card-value" text="Rs. 45,000.00" />
+                                    <Label styleClass="card-description" text="Items need restocking" />
                                  </children>
                               </VBox>
                            </children>
-                        </AnchorPane>
-                    </content>
-                  </ScrollPane>
-               </center>
+                        </HBox>
+                        <HBox prefHeight="194.0" prefWidth="1125.0" spacing="15.0" styleClass="dashboard-details">
+                           <children>
+                              <VBox prefHeight="197.0" prefWidth="618.0" styleClass="recent-repairs-section">
+                                 <children>
+                                    <Label styleClass="section-title" text="Recent Repair Requests" />
+                                    <TableView fx:id="tblRecentRepairRequests" prefHeight="171.0" prefWidth="573.0">
+                                      <columns>
+                                        <TableColumn fx:id="clmJobId" prefWidth="87.20001292228699" text="Job ID" />
+                                        <TableColumn fx:id="clmCustomer" prefWidth="117.5999755859375" text="Customer" />
+                                          <TableColumn fx:id="clmDevice" prefWidth="120.80010986328125" text="Device" />
+                                          <TableColumn fx:id="clmStatus" prefWidth="115.199951171875" text="Status" />
+                                          <TableColumn fx:id="clmDate" minWidth="3.20001220703125" prefWidth="131.99992065429683" text="Date" />
+                                      </columns>
+                                    </TableView>
+                                 </children>
+                              </VBox>
+                              <VBox prefHeight="227.0" prefWidth="463.0" styleClass="repair-summary-section">
+                                 <children>
+                                    <Label styleClass="section-title" text="Repair Status Summary" />
+                                    <PieChart fx:id="repairStatusChart" prefHeight="119.0" prefWidth="425.0" />
+                                 </children>
+                              </VBox>
+                           </children>
+                        </HBox>
+                        <VBox prefHeight="84.0" prefWidth="1125.0" styleClass="quick-actions-section">
+                           <children>
+                              <Label styleClass="section-title" text="Quick Actions" />
+                              <HBox prefHeight="100.0" prefWidth="200.0" spacing="15.0">
+                                 <children>
+                                    <Button fx:id="newCustomerButton" mnemonicParsing="false" onAction="#newCustomerButtonOnAction" styleClass="quick-action-button" text="New Customer" />
+                                    <Button fx:id="newRepairButton" layoutX="10.0" layoutY="10.0" mnemonicParsing="false" onAction="#newRepairButtonOnAction" styleClass="quick-action-button" text="New Repair" />
+                                    <Button fx:id="newInvoiceButton" layoutX="64.0" layoutY="10.0" mnemonicParsing="false" onAction="#newInvoiceButtonOnAction" styleClass="quick-action-button" text="New Invoice" />
+                                 </children>
+                              </HBox>
+                           </children>
+                        </VBox>
+                     </children>
+                  </VBox>
+               </left>
             </BorderPane>
          </center>
       </BorderPane>
    </children>
+   <stylesheets>
+      <URL value="@../css/common.css" />
+      <URL value="@../css/dashboard.css" />
+   </stylesheets>
 </AnchorPane>

@@ -8,6 +8,7 @@ import javafx.scene.control.Label;
 import javafx.scene.control.TableColumn;
 import javafx.scene.control.TableView;
 import javafx.scene.control.TextField;
+import scene.SceneManager;
 
 public class Device_management_page_controller {
 
@@ -101,6 +102,8 @@ public class Device_management_page_controller {
 
     @FXML
     void dashboardNavButtonOnAction(ActionEvent event) {
+
+        SceneManager.switchPage("/view/main_dashboard_page.fxml");
 
     }
 

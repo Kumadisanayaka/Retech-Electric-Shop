@@ -26,7 +26,7 @@
          <left>
             <VBox prefHeight="728.0" prefWidth="199.0" styleClass="sidebar" BorderPane.alignment="CENTER">
                <children>
-                  <VBox prefHeight="125.0" prefWidth="210.0" styleClass="sidebar-brand">
+                  <VBox prefHeight="113.0" prefWidth="178.0" styleClass="sidebar-brand">
                      <children>
                         <ImageView fitHeight="150.0" fitWidth="200.0" pickOnBounds="true" preserveRatio="true" styleClass="sidebar-logo">
                            <image>
@@ -99,12 +99,12 @@
                   </HBox>
                </top>
                <center>
-                  <VBox prefHeight="639.0" prefWidth="838.0" styleClass="customer-content" BorderPane.alignment="CENTER">
+                  <VBox prefHeight="486.0" prefWidth="738.0" styleClass="customer-content" BorderPane.alignment="CENTER">
                      <children>
                         <HBox prefHeight="100.0" prefWidth="200.0" styleClass="customer-action-bar">
                            <children>
                               <TextField fx:id="customerSearchField" prefHeight="40.0" prefWidth="572.0" promptText="Search customers By ID, Name or Phone" styleClass="customer-search-field" />
-                              <Button fx:id="addCustomerButton" mnemonicParsing="false" onAction="#addCustomerButtonOnAction" styleClass="add-customer-button" text="+ Add Customer" />
+                              <Button fx:id="addCustomerButton" mnemonicParsing="false" onAction="#addCustomerButtonOnAction" prefHeight="40.0" prefWidth="222.0" styleClass="add-customer-button" text="+ Add Customer" />
                            </children>
                         </HBox>
                         <VBox prefHeight="430.0" prefWidth="829.0" styleClass="customer-table-section">
