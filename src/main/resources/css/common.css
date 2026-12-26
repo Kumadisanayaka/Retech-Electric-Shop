@@ -8,13 +8,13 @@
     -fx-background-color: #17233D;
     -fx-pref-width: 240px;
     -fx-padding: 20px 15px;
-    -fx-spacing: 15px;
+    -fx-spacing: 6px;
 }
 
 .sidebar-brand {
     -fx-alignment: CENTER;
-    -fx-spacing: 10px;
-    -fx-padding: 10px 0px 25px 0px;
+    -fx-spacing: 8px;
+    -fx-padding: 10px 0px 10px 0px;
 }
 
 .sidebar-logo {
@@ -35,7 +35,7 @@
 }
 
 .navigation-menu {
-    -fx-spacing: 4px;
+    -fx-spacing: 3px;
 }
 
 .nav-button {

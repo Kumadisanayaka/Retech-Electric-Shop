@@ -2,5 +2,5 @@ package service;
 
 public interface LoginService {
 
-    boolean checkUserNameAddPassword(String userName, String password);
+    boolean login(String userName, String password);
 }

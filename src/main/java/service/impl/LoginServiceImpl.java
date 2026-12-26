@@ -1,22 +1,36 @@
 package service.impl;
 
+import dao.UserDAO;
+import model.UserDTO;
 import service.LoginService;
-import util.DBConnection;
 import util.FormValidator;
 
-import java.sql.Connection;
 
 public class LoginServiceImpl implements LoginService {
 
-    Connection connection = DBConnection.getInstance().getConnection();
+    private final UserDAO dao = new UserDAO();
 
     @Override
-    public boolean checkUserNameAddPassword(String userName, String password) {
-        if (FormValidator.isValidUsername(userName) && FormValidator.isValidPassword(password)) {
+    public boolean login(String userName, String password) {
 
-
-
+        if (!FormValidator.isValidUsername(userName) || !FormValidator.isValidPassword(password)) {
+            return false;
         }
-        return true;
+
+        UserDTO dto = dao.findByUsername(userName);
+
+        if (dto == null) {
+            return false;
+        }
+
+        if (!dto.getStatus().equals("ACTIVE")) {
+            return false;
+        }
+
+        if (dto.getPassword().equals(password)) {
+            return true;
+        }
+
+        return false;
     }
 }

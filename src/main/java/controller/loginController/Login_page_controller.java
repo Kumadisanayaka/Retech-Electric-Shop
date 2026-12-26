@@ -36,8 +36,10 @@ public class Login_page_controller {
     @FXML
     void btnLoginOnAction(ActionEvent event) {
 
-        if (service.checkUserNameAddPassword(txtUsername.getText(),txtPassword.getText())) {
-            SceneManager.switchPage("view/main_dashboard_page.fxml");
+        if (service.login(txtUsername.getText(),txtPassword.getText())) {
+
+            SceneManager.switchPage("/view/main_dashboard_page.fxml");
+
         }else{
             lblError.setText("Invalid username or password.");
         }
