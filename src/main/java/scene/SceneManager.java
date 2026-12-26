@@ -26,7 +26,8 @@ public class SceneManager {
 
             stage.setScene(scene);
             stage.show();
-            stage.centerOnScreen();
+            //stage.centerOnScreen();
+            stage.setFullScreen(true);
         } catch (IOException e) {
             throw new RuntimeException(e);
         }
