@@ -185,4 +185,66 @@ public class DeviceDAO {
             throw new RuntimeException(e);
         }
     }
+
+    public String genarateDeviceCode() {
+
+        String sql = "SELECT device_code FROM devices ORDER BY device_code DESC LIMIT 1 ";
+
+        try {
+            PreparedStatement ps = connection.prepareStatement(sql);
+            ResultSet rs = ps.executeQuery();
+
+            if (rs.next()) {
+
+                String lastDeviceCode = rs.getString("device_code");
+
+                if (lastDeviceCode != null) {
+
+                    try {
+                        String lastDeviceCodeStr = lastDeviceCode.substring(3);
+                        int nextNumber = Integer.parseInt(lastDeviceCodeStr)+1;
+
+                        return "DEV" +String.format("%03d",nextNumber);
+                    } catch (NumberFormatException e) {
+                        throw new RuntimeException(e);
+                    }
+
+                }
+            }
+
+            return "DEV001";
+
+        } catch (SQLException e) {
+            throw new RuntimeException(e);
+        }
+
+    }
+
+    public Boolean saveDevice(DeviceDTO dto) {
+
+        String sql = """
+                INSERT INTO devices (
+                customer_id,
+                device_code,
+                device_name,
+                brand,
+                model,
+                serial_number)
+                VALUES(?,?,?,?,?,?)
+                """;
+
+        try {
+            PreparedStatement ps = connection.prepareStatement(sql);
+            ps.setInt(1,dto.getCustomerId());
+            ps.setString(2,dto.getDeviceCode());
+            ps.setString(3, dto.getDeviceName());
+            ps.setString(4, dto.getBrand());
+            ps.setString(5, dto.getModel());
+            ps.setString(6,dto.getSerialNumber());
+
+            return ps.executeUpdate() > 0;
+        } catch (SQLException e) {
+            throw new RuntimeException(e);
+        }
+    }
 }

@@ -28,4 +28,14 @@ public class DeviceServiceImpl  implements DeviceService {
     public Boolean updateDevice(DeviceDTO dto) {
         return dao.updateDeviceData(dto);
     }
+
+    @Override
+    public String genarateDeviceCode() {
+        return dao.genarateDeviceCode();
+    }
+
+    @Override
+    public Boolean saveNewDevice(DeviceDTO dto) {
+        return dao.saveDevice(dto);
+    }
 }

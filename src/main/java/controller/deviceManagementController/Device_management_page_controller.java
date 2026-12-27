@@ -106,6 +106,10 @@ public class Device_management_page_controller implements Initializable {
     @FXML
     void addDeviceButtonOnAction(ActionEvent event) {
 
+        Stage stage = (Stage) addDeviceButton.getScene().getWindow();
+        stage.close();
+
+        SceneManager.switchPage("/view/add_device_page.fxml");
     }
 
     @FXML

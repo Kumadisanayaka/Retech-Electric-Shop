@@ -12,4 +12,8 @@ public interface DeviceService {
     Integer getCustomerId(String customerCode);
 
     Boolean updateDevice(DeviceDTO dto);
+
+    String genarateDeviceCode();
+
+    Boolean saveNewDevice(DeviceDTO dto);
 }
