@@ -195,7 +195,7 @@ public class Customer_management_page_controller implements Initializable {
                     try {
                         openUpdateCustomerPage(customer);
                     } catch (IOException e) {
-                        throw new RuntimeException(e);
+                        e.printStackTrace();
                     }
                 });
 
@@ -205,7 +205,7 @@ public class Customer_management_page_controller implements Initializable {
                     try {
                         viewCustomerDetails(customer);
                     } catch (IOException e) {
-                        throw new RuntimeException(e);
+                        e.printStackTrace();
                     }
                 });
 
