@@ -1,4 +1,31 @@
 package service.impl;
 
-public class DeviceServiceImpl {
+import dao.DeviceDAO;
+import model.DeviceDTO;
+import service.DeviceService;
+
+import java.util.List;
+
+public class DeviceServiceImpl  implements DeviceService {
+
+    private final DeviceDAO dao = new DeviceDAO();
+    @Override
+    public List<String> getCustomerCode() {
+        return dao.getCustomerCodeList();
+    }
+
+    @Override
+    public List<DeviceDTO> getDeviceTableDataList(String searchTxt, String customerCode) {
+        return dao.collectDeviceTableDataList(searchTxt,customerCode);
+    }
+
+    @Override
+    public Integer getCustomerId(String customerCode) {
+        return dao.findCustomerId(customerCode);
+    }
+
+    @Override
+    public Boolean updateDevice(DeviceDTO dto) {
+        return dao.updateDeviceData(dto);
+    }
 }

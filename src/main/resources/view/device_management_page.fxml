@@ -133,7 +133,6 @@
                                           <TableColumn fx:id="clmBrand" prefWidth="110.0" text="Brand" />
                                           <TableColumn fx:id="clmModel" prefWidth="104.0" text="Model" />
                                           <TableColumn fx:id="clmSerialNumber" prefWidth="109.60003662109375" text="Serial Number" />
-                                          <TableColumn fx:id="clmRegisteredDate" prefWidth="135.20001220703125" text="Registered Date" />
                                           <TableColumn fx:id="clmAction" prefWidth="279.9998779296875" text="Action" />
                                       </columns>
                                        <columnResizePolicy>

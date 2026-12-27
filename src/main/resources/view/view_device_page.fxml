@@ -31,12 +31,12 @@
                   </VBox>
                </children>
             </HBox>
-            <VBox prefHeight="200.0" prefWidth="100.0" spacing="18.0" styleClass="form-container">
+            <VBox prefHeight="244.0" prefWidth="813.0" spacing="18.0" styleClass="form-container">
                <padding>
                   <Insets bottom="20.0" left="20.0" right="20.0" top="20.0" />
                </padding>
                <children>
-                  <HBox prefHeight="65.0" prefWidth="836.0" spacing="20.0" styleClass="form-row">
+                  <HBox prefHeight="55.0" prefWidth="791.0" spacing="20.0" styleClass="form-row">
                      <children>
                         <VBox prefHeight="66.0" prefWidth="326.0" spacing="15.0" styleClass="form-field-group">
                            <children>
@@ -84,22 +84,11 @@
                         </VBox>
                      </children>
                   </HBox>
-                  <HBox layoutX="31.0" layoutY="104.0" prefHeight="65.0" prefWidth="836.0" spacing="20.0" styleClass="form-row">
-                     <children>
-                        <VBox prefHeight="66.0" prefWidth="326.0" spacing="15.0" styleClass="form-field-group">
-                           <children>
-                              <Label styleClass="detail-label" text="Registered Date" />
-                              <Label fx:id="lblRegisteredDate" prefHeight="15.0" prefWidth="324.0" styleClass="detail-value" text="-" />
-                           </children>
-                        </VBox>
-                     </children>
-                  </HBox>
                </children>
             </VBox>
             <HBox alignment="CENTER_RIGHT" prefHeight="70.0" prefWidth="878.0" spacing="10.0" styleClass="form-action-bar">
                <children>
                   <Button fx:id="backButton" mnemonicParsing="false" onAction="#backButtonOnAction" prefHeight="38.0" prefWidth="111.0" styleClass="secondary-button" text="Back" />
-                  <Button fx:id="editDeviceButton" mnemonicParsing="false" onAction="#editDeviceButtonOnAction" prefHeight="37.0" prefWidth="154.0" styleClass="primary-button" text="Edit Device" />
                </children>
             </HBox>
          </children>

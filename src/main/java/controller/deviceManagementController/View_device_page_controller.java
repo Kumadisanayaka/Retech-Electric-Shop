@@ -4,6 +4,9 @@ import javafx.event.ActionEvent;
 import javafx.fxml.FXML;
 import javafx.scene.control.Button;
 import javafx.scene.control.Label;
+import javafx.stage.Stage;
+import model.DeviceDTO;
+import scene.SceneManager;
 
 public class View_device_page_controller {
 
@@ -37,11 +40,20 @@ public class View_device_page_controller {
     @FXML
     void backButtonOnAction(ActionEvent event) {
 
+        Stage stage = (Stage) backButton.getScene().getWindow();
+        stage.close();
+
+        SceneManager.switchPage("/view/device_management_page.fxml");
+
     }
 
-    @FXML
-    void editDeviceButtonOnAction(ActionEvent event) {
+    public void setDevice(DeviceDTO dto) {
 
+        lblDeviceCode.setText(dto.getDeviceCode());
+        lblDeviceName.setText(dto.getDeviceName());
+        lblCustomerName.setText(dto.getCustomerName());
+        lblBrand.setText(dto.getBrand());
+        lblModel.setText(dto.getModel());
+        lblSerialNumber.setText(dto.getSerialNumber());
     }
-
 }
