@@ -276,3 +276,29 @@
     -fx-border-color: #E2E8F0;
     -fx-border-width: 1px 0 0 0;
 }
+
+.customer-edit-button {
+    -fx-background-color: #2563EB;
+    -fx-text-fill: white;
+    -fx-font-size: 12px;
+    -fx-font-weight: bold;
+    -fx-padding: 6px 14px;
+    -fx-cursor: hand;
+}
+
+.customer-edit-button:hover {
+    -fx-background-color: #1D4ED8;
+}
+
+.customer-view-button {
+    -fx-background-color: #17233D;
+    -fx-text-fill: white;
+    -fx-font-size: 12px;
+    -fx-font-weight: bold;
+    -fx-padding: 6px 14px;
+    -fx-cursor: hand;
+}
+
+.customer-view-button:hover {
+    -fx-background-color: #263957;
+}

@@ -15,9 +15,9 @@
 <?import javafx.scene.layout.StackPane?>
 <?import javafx.scene.layout.VBox?>
 
-<AnchorPane prefHeight="750.0" prefWidth="1118.0" xmlns="http://javafx.com/javafx/26" xmlns:fx="http://javafx.com/fxml/1" fx:controller="controller.customerManagementController.Customer_management_page_controller">
+<AnchorPane prefHeight="768.0" prefWidth="1222.0" xmlns="http://javafx.com/javafx/26" xmlns:fx="http://javafx.com/fxml/1" fx:controller="controller.customerManagementController.Customer_management_page_controller">
    <children>
-      <BorderPane prefHeight="702.0" prefWidth="1118.0" styleClass="dashboard-root">
+      <BorderPane prefHeight="768.0" prefWidth="1222.0" styleClass="dashboard-root">
          <stylesheets>
             <URL value="@../css/common.css" />
             <URL value="@../css/dashboard.css" />
@@ -99,25 +99,25 @@
                   </HBox>
                </top>
                <center>
-                  <VBox prefHeight="486.0" prefWidth="738.0" styleClass="customer-content" BorderPane.alignment="CENTER">
+                  <VBox prefHeight="668.0" prefWidth="957.0" styleClass="customer-content" BorderPane.alignment="CENTER">
                      <children>
                         <HBox prefHeight="100.0" prefWidth="200.0" styleClass="customer-action-bar">
                            <children>
                               <TextField fx:id="customerSearchField" prefHeight="40.0" prefWidth="572.0" promptText="Search customers By ID, Name or Phone" styleClass="customer-search-field" />
-                              <Button fx:id="addCustomerButton" mnemonicParsing="false" onAction="#addCustomerButtonOnAction" prefHeight="40.0" prefWidth="222.0" styleClass="add-customer-button" text="+ Add Customer" />
+                              <Button fx:id="addCustomerButton" mnemonicParsing="false" onAction="#addCustomerButtonOnAction" prefHeight="40.0" prefWidth="315.0" styleClass="add-customer-button" text="+ Add Customer" />
                            </children>
                         </HBox>
-                        <VBox prefHeight="430.0" prefWidth="829.0" styleClass="customer-table-section">
+                        <VBox prefHeight="520.0" prefWidth="933.0" styleClass="customer-table-section">
                            <children>
                               <Label styleClass="section-heading" text="Customer List" />
-                              <TableView fx:id="tblCustomer" prefHeight="346.0" prefWidth="787.0" styleClass="customer-table">
+                              <TableView fx:id="tblCustomer" prefHeight="459.0" prefWidth="891.0" styleClass="customer-table">
                                 <columns>
                                   <TableColumn fx:id="clmCustomerCode" prefWidth="105.59993815422058" text="Customer Code" />
                                   <TableColumn fx:id="clmFullName" prefWidth="145.59999084472656" text="Full Name" />
                                     <TableColumn fx:id="clmPhoneNumber" prefWidth="133.59999084472656" text="Phone Number" />
-                                    <TableColumn fx:id="clmEmail" prefWidth="130.4000244140625" text="Email" />
-                                    <TableColumn fx:id="clmAddress" prefWidth="110.39996337890625" text="Address" />
-                                    <TableColumn fx:id="clmAction" prefWidth="161.60003662109375" text="Actions" />
+                                    <TableColumn fx:id="clmEmail" prefWidth="159.20001220703125" text="Email" />
+                                    <TableColumn fx:id="clmAddress" prefWidth="151.20001220703125" text="Address" />
+                                    <TableColumn fx:id="clmAction" prefWidth="194.4000244140625" text="Actions" />
                                 </columns>
                               </TableView>
                            </children>
