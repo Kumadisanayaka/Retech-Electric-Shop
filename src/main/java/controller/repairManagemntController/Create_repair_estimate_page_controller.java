@@ -41,6 +41,9 @@ public class Create_repair_estimate_page_controller {
     private ComboBox<?> cmbCustomerDevice;
 
     @FXML
+    private ComboBox<?> cmbCustomers;
+
+    @FXML
     private ComboBox<?> cmbEmployees;
 
     @FXML
@@ -57,9 +60,6 @@ public class Create_repair_estimate_page_controller {
 
     @FXML
     private TextArea textAreaAdditionalNotes;
-
-    @FXML
-    private TextField txtCustomerCode;
 
     @FXML
     private TextField txtEstimateCode;

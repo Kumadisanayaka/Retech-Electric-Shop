@@ -65,7 +65,7 @@
                                           <VBox layoutX="10.0" layoutY="10.0" prefHeight="77.0" prefWidth="329.0" styleClass="customer-form-group">
                                              <children>
                                                 <Label styleClass="form-label" text="Customer Code" />
-                                                <TextField fx:id="txtCustomerCode" editable="false" promptText="Customer Code" styleClass="text-field" />
+                                                <ComboBox fx:id="cmbCustomers" prefHeight="18.0" prefWidth="318.0" promptText="Select Customer" styleClass="text-field" />
                                              </children>
                                           </VBox>
                                        </children>

@@ -149,7 +149,7 @@
                                                 <HBox prefHeight="59.0" prefWidth="1050.0" styleClass="estimateActionBar">
                                                    <children>
                                                       <TextField fx:id="estimateSearchField" prefWidth="754.0" promptText="Search estimates By estimate Code..." styleClass="customer-search-field" />
-                                                      <ComboBox fx:id="cmbFilterStatus" prefHeight="46.0" prefWidth="203.0" promptText="Filter by Status">
+                                                      <ComboBox fx:id="cmbFilterStatusEstimate" prefHeight="46.0" prefWidth="203.0" promptText="Filter by Status">
                                                          <styleClass>
                                                             <String fx:value="status-filter" />
                                                             <String fx:value="list-cell" />
@@ -194,7 +194,7 @@
                                                       <HBox prefHeight="100.0" prefWidth="200.0" styleClass="jobActionBar">
                                                          <children>
                                                             <TextField fx:id="JobSearchField" promptText="Search repair jobs By Job ID,  customer or device " styleClass="customer-search-field" />
-                                                            <ComboBox fx:id="cmbFilterStatus" prefHeight="45.0" prefWidth="272.0" promptText="Filter by Status" styleClass="status-filter" />
+                                                            <ComboBox fx:id="cmbFilterStatusJobs" prefHeight="45.0" prefWidth="272.0" promptText="Filter by Status" styleClass="status-filter" />
                                                          </children>
                                                       </HBox>
                                                    </children>
@@ -204,16 +204,16 @@
                                                       <Label styleClass="section-heading" text="Repair Job List" />
                                                       <TableView prefHeight="200.0" prefWidth="200.0">
                                                         <columns>
-                                                          <TableColumn fx:id="clmJobCode" prefWidth="75.0" text="Job Code" />
-                                                          <TableColumn fx:id="clmEstimateCode" prefWidth="119.19998931884766" text="Estimate Code" />
-                                                            <TableColumn fx:id="clmCustomer" prefWidth="77.60005187988281" text="Customer" />
-                                                            <TableColumn fx:id="clmDevice" minWidth="3.20001220703125" prefWidth="93.60003662109375" text="Device" />
-                                                            <TableColumn fx:id="clmTechnician" prefWidth="75.199951171875" text="Technician" />
-                                                            <TableColumn fx:id="clmStartDate" prefWidth="117.59994506835938" text="Start Date" />
-                                                            <TableColumn fx:id="clmExpectedCompletion" prefWidth="136.800048828125" text="Expected Completion" />
-                                                            <TableColumn fx:id="clmActualCompletion" prefWidth="116.800048828125" text="Actual Completion" />
-                                                            <TableColumn fx:id="clmStatus" prefWidth="84.0" text="Status" />
-                                                            <TableColumn fx:id="clmActions" prefWidth="238.39984130859375" text="Actions" />
+                                                          <TableColumn fx:id="clmJobCode" prefWidth="89.60000109672546" text="Job Code" />
+                                                          <TableColumn fx:id="clmEstimateCode" prefWidth="104.79999542236328" text="Estimate Code" />
+                                                            <TableColumn fx:id="clmCustomer" prefWidth="100.00007629394531" text="Customer" />
+                                                            <TableColumn fx:id="clmDevice" minWidth="3.20001220703125" prefWidth="86.39996337890625" text="Device" />
+                                                            <TableColumn fx:id="clmTechnician" prefWidth="95.20001220703125" text="Technician" />
+                                                            <TableColumn fx:id="clmStartDate" prefWidth="107.99996948242188" text="Start Date" />
+                                                            <TableColumn fx:id="clmExpectedCompletion" prefWidth="144.79998779296875" text="Expected Completion" />
+                                                            <TableColumn fx:id="clmActualCompletion" prefWidth="116.0" text="Actual Completion" />
+                                                            <TableColumn fx:id="clmStatus" prefWidth="96.0" text="Status" />
+                                                            <TableColumn fx:id="clmActions" prefWidth="199.19989013671875" text="Actions" />
                                                         </columns>
                                                       </TableView>
                                                    </children>
