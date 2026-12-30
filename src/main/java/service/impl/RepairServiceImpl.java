@@ -2,6 +2,8 @@ package service.impl;
 
 import dao.RepairDAO;
 import model.RepairEstimateDTO;
+import model.RepairEstimateItemDTO;
+import model.TechnicianDTO;
 import service.RepairService;
 
 import java.util.List;
@@ -33,5 +35,15 @@ public class RepairServiceImpl implements RepairService {
     @Override
     public List<RepairEstimateDTO> getRepairEstimateTableData(String searchText, String status) {
         return dao.getRepairEstimateTableData(searchText,status);
+    }
+
+    @Override
+    public List<RepairEstimateItemDTO> loadEstimateItemTable(int id) {
+        return dao.getEstimateItemList(id);
+    }
+
+    @Override
+    public List<TechnicianDTO> getTechnicians() {
+        return dao.getTechnicians();
     }
 }

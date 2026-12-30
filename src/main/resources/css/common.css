@@ -302,3 +302,48 @@
 .customer-view-button:hover {
     -fx-background-color: #263957;
 }
+
+.create-job-button {
+    -fx-background-color: #17233D;
+    -fx-text-fill: #FFFFFF;
+    -fx-font-size: 12px;
+    -fx-font-weight: bold;
+    -fx-padding: 7px 14px;
+    -fx-cursor: hand;
+}
+
+.create-job-button:hover {
+    -fx-background-color: #2563EB;
+}
+
+.create-job-button:pressed {
+    -fx-background-color: #1D4ED8;
+}
+
+/* Add Item Button */
+.estimate-add-button {
+    -fx-background-color: #2563EB;
+    -fx-text-fill: #FFFFFF;
+    -fx-font-size: 12px;
+    -fx-font-weight: bold;
+    -fx-padding: 8px 16px;
+    -fx-cursor: hand;
+}
+
+.estimate-add-button:hover {
+    -fx-background-color: #1D4ED8;
+}
+
+/* Remove Item Button */
+.estimate-remove-button {
+    -fx-background-color: #DC2626;
+    -fx-text-fill: #FFFFFF;
+    -fx-font-size: 12px;
+    -fx-font-weight: bold;
+    -fx-padding: 8px 16px;
+    -fx-cursor: hand;
+}
+
+.estimate-remove-button:hover {
+    -fx-background-color: #B91C1C;
+}

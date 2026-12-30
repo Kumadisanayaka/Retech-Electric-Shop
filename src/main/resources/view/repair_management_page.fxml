@@ -165,14 +165,14 @@
                                                       <Label styleClass="section-heading" text="Repair Estimate List" />
                                                       <TableView fx:id="estimateTable" prefHeight="200.0" prefWidth="200.0">
                                                         <columns>
-                                                          <TableColumn fx:id="clmEstimateCode" prefWidth="106.39996600151062" text="Estimate Code" />
-                                                          <TableColumn fx:id="clmCustomer" prefWidth="129.60003662109375" text="Customer" />
-                                                            <TableColumn fx:id="clmDevice" prefWidth="121.59999084472656" text="Device" />
-                                                            <TableColumn fx:id="clmEstimateDate" prefWidth="129.5999755859375" text="Estimate Date" />
-                                                            <TableColumn fx:id="clmEstimatedAmount" prefWidth="136.800048828125" text="Estimated Amount" />
-                                                            <TableColumn fx:id="clmExpectedCompletion" prefWidth="144.79986572265625" text="Expected Completion" />
-                                                            <TableColumn fx:id="clmStatus" prefWidth="88.0" text="Status" />
-                                                            <TableColumn fx:id="clmActions" prefWidth="268.80001220703116" text="Actions" />
+                                                          <TableColumn fx:id="clmEstimateCodeRE" prefWidth="106.39996600151062" text="Estimate Code" />
+                                                          <TableColumn fx:id="clmCustomerRE" prefWidth="108.00006103515625" text="Customer Code" />
+                                                            <TableColumn fx:id="clmDeviceRE" prefWidth="155.9999542236328" text="Device" />
+                                                            <TableColumn fx:id="clmEstimateDateRE" prefWidth="138.39999389648438" text="Estimate Date" />
+                                                            <TableColumn fx:id="clmEstimatedAmountRE" prefWidth="132.79998779296875" text="Estimated Amount" />
+                                                            <TableColumn fx:id="clmExpectedCompletionRE" prefWidth="144.79998779296875" text="Expected Completion" />
+                                                            <TableColumn fx:id="clmStatusRE" prefWidth="116.0" text="Status" />
+                                                            <TableColumn fx:id="clmActionsRE" prefWidth="226.39984130859375" text="Actions" />
                                                         </columns>
                                                       </TableView>
                                                    </children>
@@ -202,18 +202,18 @@
                                                 <VBox prefHeight="285.0" prefWidth="1171.0" styleClass="customer-table-section">
                                                    <children>
                                                       <Label styleClass="section-heading" text="Repair Job List" />
-                                                      <TableView prefHeight="200.0" prefWidth="200.0">
+                                                      <TableView fx:id="tblRepairJobs" prefHeight="200.0" prefWidth="200.0">
                                                         <columns>
                                                           <TableColumn fx:id="clmJobCode" prefWidth="89.60000109672546" text="Job Code" />
-                                                          <TableColumn fx:id="clmEstimateCode" prefWidth="104.79999542236328" text="Estimate Code" />
-                                                            <TableColumn fx:id="clmCustomer" prefWidth="100.00007629394531" text="Customer" />
-                                                            <TableColumn fx:id="clmDevice" minWidth="3.20001220703125" prefWidth="86.39996337890625" text="Device" />
-                                                            <TableColumn fx:id="clmTechnician" prefWidth="95.20001220703125" text="Technician" />
-                                                            <TableColumn fx:id="clmStartDate" prefWidth="107.99996948242188" text="Start Date" />
-                                                            <TableColumn fx:id="clmExpectedCompletion" prefWidth="144.79998779296875" text="Expected Completion" />
-                                                            <TableColumn fx:id="clmActualCompletion" prefWidth="116.0" text="Actual Completion" />
-                                                            <TableColumn fx:id="clmStatus" prefWidth="96.0" text="Status" />
-                                                            <TableColumn fx:id="clmActions" prefWidth="199.19989013671875" text="Actions" />
+                                                          <TableColumn fx:id="clmEstimateCodeRJ" prefWidth="104.79999542236328" text="Estimate Code" />
+                                                            <TableColumn fx:id="clmCustomerRJ" prefWidth="100.00007629394531" text="Customer" />
+                                                            <TableColumn fx:id="clmDeviceRJ" minWidth="3.20001220703125" prefWidth="86.39996337890625" text="Device" />
+                                                            <TableColumn fx:id="clmTechnicianRJ" prefWidth="95.20001220703125" text="Technician" />
+                                                            <TableColumn fx:id="clmStartDateRJ" prefWidth="107.99996948242188" text="Start Date" />
+                                                            <TableColumn fx:id="clmExpectedCompletionRJ" prefWidth="144.79998779296875" text="Expected Completion" />
+                                                            <TableColumn fx:id="clmActualCompletionRJ" prefWidth="116.0" text="Actual Completion" />
+                                                            <TableColumn fx:id="clmStatusRJ" prefWidth="96.0" text="Status" />
+                                                            <TableColumn fx:id="clmActionsRJ" prefWidth="199.19989013671875" text="Actions" />
                                                         </columns>
                                                       </TableView>
                                                    </children>
