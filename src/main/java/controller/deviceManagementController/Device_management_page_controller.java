@@ -275,7 +275,6 @@ public class Device_management_page_controller implements Initializable {
         Update_device_page_controller controller = loader.getController();
 
         controller.setDevice(dto);
-        System.out.println("Before Update Page: " + dto.getCustomerCode());
 
         Stage stage = (Stage) tblDeviceList.getScene().getWindow();
 
