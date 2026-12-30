@@ -4,21 +4,24 @@ import javafx.collections.FXCollections;
 import javafx.collections.ObservableList;
 import javafx.event.ActionEvent;
 import javafx.fxml.FXML;
+import javafx.fxml.FXMLLoader;
 import javafx.fxml.Initializable;
-import javafx.scene.control.Button;
-import javafx.scene.control.ComboBox;
-import javafx.scene.control.Label;
-import javafx.scene.control.Tab;
-import javafx.scene.control.TabPane;
-import javafx.scene.control.TableColumn;
-import javafx.scene.control.TableView;
-import javafx.scene.control.TextField;
+import javafx.geometry.Pos;
+import javafx.scene.Parent;
+import javafx.scene.Scene;
+import javafx.scene.control.*;
+import javafx.scene.control.cell.PropertyValueFactory;
+import javafx.scene.layout.HBox;
+import javafx.stage.Stage;
 import model.RepairEstimateDTO;
+import model.RepairEstimateItemDTO;
 import scene.SceneManager;
 import service.RepairService;
 import service.impl.RepairServiceImpl;
 
+import java.io.IOException;
 import java.net.URL;
+import java.util.List;
 import java.util.ResourceBundle;
 
 public class Repair_management_page_controller implements Initializable {
@@ -41,40 +44,58 @@ public class Repair_management_page_controller implements Initializable {
     private TextField JobSearchField;
 
     @FXML
-    private TableColumn<?, ?> clmActions;
+    private TableColumn<RepairEstimateDTO, Void> clmActionsRE;
 
     @FXML
-    private TableColumn<?, ?> clmActualCompletion;
+    private TableColumn<?, ?> clmActionsRJ;
 
     @FXML
-    private TableColumn<?, ?> clmCustomer;
+    private TableColumn<?, ?> clmActualCompletionRJ;
 
     @FXML
-    private TableColumn<?, ?> clmDevice;
+    private TableColumn<RepairEstimateDTO, String> clmCustomerRE;
 
     @FXML
-    private TableColumn<?, ?> clmEstimateCode;
+    private TableColumn<?, ?> clmCustomerRJ;
 
     @FXML
-    private TableColumn<?, ?> clmEstimateDate;
+    private TableColumn<RepairEstimateDTO, String> clmDeviceRE;
 
     @FXML
-    private TableColumn<?, ?> clmEstimatedAmount;
+    private TableColumn<?, ?> clmDeviceRJ;
 
     @FXML
-    private TableColumn<?, ?> clmExpectedCompletion;
+    private TableColumn<RepairEstimateDTO, String> clmEstimateCodeRE;
+
+    @FXML
+    private TableColumn<?, ?> clmEstimateCodeRJ;
+
+    @FXML
+    private TableColumn<RepairEstimateDTO, String> clmEstimateDateRE;
+
+    @FXML
+    private TableColumn<RepairEstimateDTO, String> clmEstimatedAmountRE;
+
+    @FXML
+    private TableColumn<RepairEstimateDTO, String> clmExpectedCompletionRE;
+
+    @FXML
+    private TableColumn<?, ?> clmExpectedCompletionRJ;
 
     @FXML
     private TableColumn<?, ?> clmJobCode;
 
     @FXML
-    private TableColumn<?, ?> clmStartDate;
+    private TableColumn<?, ?> clmStartDateRJ;
 
     @FXML
-    private TableColumn<?, ?> clmStatus;
+    private TableColumn<RepairEstimateDTO, String> clmStatusRE;
 
     @FXML
-    private TableColumn<?, ?> clmTechnician;
+    private TableColumn<?, ?> clmStatusRJ;
+
+    @FXML
+    private TableColumn<?, ?> clmTechnicianRJ;
 
     @FXML
     private ComboBox<String> cmbFilterStatusEstimate;
@@ -99,6 +120,9 @@ public class Repair_management_page_controller implements Initializable {
 
     @FXML
     private TableView<RepairEstimateDTO> estimateTable;
+
+    @FXML
+    private TableView<?> tblRepairJobs;
 
     @FXML
     private Button invoicesNavButton;
@@ -252,6 +276,81 @@ public class Repair_management_page_controller implements Initializable {
         estimateTable.setItems(repairEstimateDTOS);
     }
 
+    private void openUpdateEstimatePage(RepairEstimateDTO estimateDTO, List<RepairEstimateItemDTO> itemDTOS) throws IOException {
+
+        FXMLLoader loader =
+                new FXMLLoader(getClass().getResource("/view/update_repair_estimate_page.fxml"));
+
+        Parent root = loader.load();
+
+        Update_repair_estimate_page_controller controller = loader.getController();
+
+        controller.setEstimateData(estimateDTO,itemDTOS);
+
+        Stage stage = (Stage) estimateTable.getScene().getWindow();
+        stage.setScene(new Scene(root));
+        stage.show();
+
+    }
+
+    private void setActionReColumn(){
+        clmActionsRE.setCellFactory(param->new TableCell<RepairEstimateDTO,Void>(){
+            private final Button btnEdit = new Button("Edit");
+            private final Button btnView = new Button("View");
+            private final Button btnCreateJob = new Button("Create Job");
+
+            {
+                btnEdit.getStyleClass().add("customer-edit-button");
+                btnView.getStyleClass().add("customer-view-button");
+                btnCreateJob.getStyleClass().add("create-job-button");
+
+                btnEdit.setOnAction(event -> {
+                    RepairEstimateDTO estimateDTO = getTableView().getItems().get(getIndex());
+
+                    ObservableList<RepairEstimateItemDTO> estimateItemDTOS =
+                            FXCollections.observableArrayList(service.loadEstimateItemTable(estimateDTO.getId()));
+                    try {
+                        openUpdateEstimatePage(estimateDTO,estimateItemDTOS);
+                    } catch (IOException e) {
+                        e.printStackTrace();
+                    }
+                });
+
+                btnView.setOnAction(event -> {
+                    RepairEstimateDTO estimateDTO = getTableView().getItems().get(getIndex());
+                });
+
+                btnCreateJob.setOnAction(event -> {
+                    RepairEstimateDTO estimateDTO = getTableView().getItems().get(getIndex());
+                });
+            }
+            @Override
+            protected void updateItem(Void item, boolean empty){
+                super.updateItem(item,empty);
+
+                if (empty) {
+                    setGraphic(null);
+                }else{
+                    HBox buttonContain = new HBox(8);
+                    buttonContain.setAlignment(Pos.CENTER);
+
+                    RepairEstimateDTO estimateDTO = getTableView().getItems().get(getIndex());
+
+                    if (estimateDTO.getStatus().equals("PENDING")) {
+                        buttonContain.getChildren().addAll(btnEdit,btnView);
+                    } else if (estimateDTO.getStatus().equals("ACCEPTED")) {
+                        buttonContain.getChildren().addAll(btnView,btnCreateJob);
+                    } else if (estimateDTO.getStatus().equals("REJECTED")) {
+                        buttonContain.getChildren().add(btnView);
+                    }
+
+                    setGraphic(buttonContain);
+                }
+            }
+
+        });
+    }
+
     @Override
     public void initialize(URL url, ResourceBundle resourceBundle) {
         loadTotalEstimateCardData();
@@ -259,5 +358,30 @@ public class Repair_management_page_controller implements Initializable {
         loadTotalInProgressJobsCardValue();
         loadTotalCompletedJobsCardValue();
         loadRepairEstimateStatusFilterData();
+
+        setActionReColumn();
+
+        estimateSearchField.textProperty().addListener(
+            (observableValue, oldValue, newValue) ->{
+                loadRepairEstimateTableData();
+            }
+        );
+
+        cmbFilterStatusEstimate.valueProperty().addListener(
+            (observableValue, oldValue, newValue) ->{
+                loadRepairEstimateTableData();
+            });
+
+        loadRepairEstimateTableData();
+
+        clmEstimateCodeRE.setCellValueFactory((new PropertyValueFactory<>("estimateCode")));
+        clmCustomerRE.setCellValueFactory(new PropertyValueFactory<>("customerCode"));
+        clmDeviceRE.setCellValueFactory(new PropertyValueFactory<>("deviceName"));
+        clmEstimateDateRE.setCellValueFactory(new PropertyValueFactory<>("estimateDate"));
+        clmEstimatedAmountRE.setCellValueFactory(new PropertyValueFactory<>("estimatedAmount"));
+        clmExpectedCompletionRE.setCellValueFactory(new PropertyValueFactory<>("expectedCompletionDate"));
+        clmStatusRE.setCellValueFactory(new PropertyValueFactory<>("status"));
+
+
     }
 }

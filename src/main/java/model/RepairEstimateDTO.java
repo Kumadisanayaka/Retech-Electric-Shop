@@ -19,6 +19,7 @@ public class RepairEstimateDTO {
     private String employeeCode;
     private String estimateCode;
     private String customerCode;
+    private String deviceCode;
     private String customerName;
     private String deviceName;
     private LocalDate estimateDate;

@@ -1,7 +1,9 @@
 package dao;
 
 import model.RepairEstimateDTO;
+import model.RepairEstimateItemDTO;
 import model.RepairRequestDTO;
+import model.TechnicianDTO;
 import util.DBConnection;
 
 import java.sql.Connection;
@@ -105,6 +107,7 @@ public class RepairDAO {
                     re.estimated_days,
                     CONCAT(c.first_name, ' ', c.last_name) AS customer_name,
                     d.device_name,
+                    d.device_code,
                     DATE(re.created_at) AS estimate_date,
                     re.estimated_amount,
                     re.expected_completion_date,
@@ -176,6 +179,7 @@ public class RepairDAO {
                 dto.setEmployeeCode(rs.getString("employee_code"));
                 dto.setEstimateCode(rs.getString("estimate_code"));
                 dto.setCustomerCode(rs.getString("customer_code"));
+                dto.setDeviceCode(rs.getString("device_code"));
                 dto.setCustomerName(rs.getString("customer_name"));
                 dto.setDeviceName(rs.getString("device_name"));
                 dto.setEstimateDate(rs.getDate("estimate_date").toLocalDate());
@@ -193,5 +197,65 @@ public class RepairDAO {
         }
 
 
+    }
+
+    public List<RepairEstimateItemDTO> getEstimateItemList(int id) {
+
+        List<RepairEstimateItemDTO> itemDTOS = new ArrayList<>();
+
+        String sql = "SELECT * FROM repair_estimate_items WHERE estimate_id = ? ";
+
+        try {
+            PreparedStatement ps = connection.prepareStatement(sql);
+            ps.setInt(1,id);
+
+            ResultSet rs = ps.executeQuery();
+
+            while (rs.next()){
+
+                RepairEstimateItemDTO itemDTO = new RepairEstimateItemDTO();
+                itemDTO.setId(rs.getInt("id"));
+                itemDTO.setEstimateId(rs.getInt("estimate_id"));
+                itemDTO.setSparePartId(rs.getInt("spare_part_id"));
+                itemDTO.setDescription(rs.getString("description"));
+                itemDTO.setQuantity(rs.getInt("quantity"));
+                itemDTO.setUnitPrice(rs.getBigDecimal("unit_price"));
+                itemDTO.setSubtotal(rs.getBigDecimal("subtotal"));
+                itemDTOS.add(itemDTO);
+            }
+
+            return itemDTOS;
+
+        } catch (SQLException e) {
+            throw new RuntimeException(e);
+        }
+    }
+
+    public List<TechnicianDTO> getTechnicians() {
+
+        List<TechnicianDTO> list = new ArrayList<>();
+
+        String sql = "SELECT " +
+                "e.id, " +
+                "e.employee_code " +
+                "FROM employees e " +
+                "JOIN job_roles jr ON e.job_role_id = jr.id " +
+                "WHERE jr.role_name = 'TECHNICIAN' " +
+                "AND e.status = 'ACTIVE' ";
+
+        try {
+            PreparedStatement ps = connection.prepareStatement(sql);
+            ResultSet rs = ps.executeQuery();
+
+            while (rs.next()){
+                TechnicianDTO technicianDTO = new TechnicianDTO();
+                technicianDTO.setId(rs.getInt("id"));
+                technicianDTO.setEmployeeCode(rs.getString("employee_code"));
+                list.add(technicianDTO);
+            }
+            return list;
+        } catch (SQLException e) {
+            throw new RuntimeException(e);
+        }
     }
 }

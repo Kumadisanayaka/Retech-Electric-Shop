@@ -1,17 +1,26 @@
 package controller.repairManagemntController;
 
+import javafx.collections.FXCollections;
+import javafx.collections.ObservableList;
 import javafx.event.ActionEvent;
 import javafx.fxml.FXML;
-import javafx.scene.control.Button;
-import javafx.scene.control.ComboBox;
-import javafx.scene.control.DatePicker;
-import javafx.scene.control.Label;
-import javafx.scene.control.TableColumn;
-import javafx.scene.control.TableView;
-import javafx.scene.control.TextArea;
-import javafx.scene.control.TextField;
+import javafx.fxml.Initializable;
+import javafx.scene.control.*;
+import javafx.scene.control.cell.PropertyValueFactory;
+import javafx.util.StringConverter;
+import model.RepairEstimateDTO;
+import model.RepairEstimateItemDTO;
+import model.TechnicianDTO;
+import service.RepairService;
+import service.impl.RepairServiceImpl;
 
-public class Update_repair_estimate_page_controller {
+import java.net.URL;
+import java.util.List;
+import java.util.ResourceBundle;
+
+public class Update_repair_estimate_page_controller implements Initializable {
+
+    private final RepairService service = new RepairServiceImpl();
 
     @FXML
     private Button AddSparePartButton;
@@ -23,7 +32,7 @@ public class Update_repair_estimate_page_controller {
     private Button cancelButton;
 
     @FXML
-    private TableColumn<?, ?> clmActions;
+    private TableColumn<RepairEstimateItemDTO, Void> clmActions;
 
     @FXML
     private TableColumn<?, ?> clmDescription;
@@ -38,10 +47,16 @@ public class Update_repair_estimate_page_controller {
     private TableColumn<?, ?> clmUnitPrice;
 
     @FXML
-    private ComboBox<?> cmbDeviceCode;
+    private TextField txtCustomerCode;
 
     @FXML
-    private ComboBox<?> cmbEmployees;
+    private TextField txtDeviceCode;
+
+    @FXML
+    private ComboBox<TechnicianDTO> cmbEmployees;
+
+    @FXML
+    private ComboBox<String> cmbStatus;
 
     @FXML
     private DatePicker datePickerExpectedCompDate;
@@ -50,13 +65,10 @@ public class Update_repair_estimate_page_controller {
     private Label lblTotalEstimatedAmount;
 
     @FXML
-    private TableView<?> tblEstimateItems;
+    private TableView<RepairEstimateItemDTO> tblEstimateItems;
 
     @FXML
     private TextArea textAreaAdditionalNotes;
-
-    @FXML
-    private TextField txtCustomerCode;
 
     @FXML
     private TextField txtEstimateCode;
@@ -87,4 +99,77 @@ public class Update_repair_estimate_page_controller {
 
     }
 
+    private void loadTechnicians(){
+
+        ObservableList<TechnicianDTO> technicianDTOS =
+                FXCollections.observableArrayList(service.getTechnicians());
+        cmbEmployees.setItems(technicianDTOS);
+    }
+
+    public void setEstimateData(
+            RepairEstimateDTO estimateDTO, List<RepairEstimateItemDTO> itemDTOS){
+
+            txtEstimateCode.setText(estimateDTO.getEstimateCode());
+            txtDeviceCode.setText(estimateDTO.getDeviceCode());
+            cmbEmployees.setValue(
+                    cmbEmployees.getItems().stream()
+                            .filter(technicianDTO ->
+                                    technicianDTO.getEmployeeCode().
+                                            equals(estimateDTO.getEstimateCode()))
+                            .findFirst()
+                            .orElse(null)
+
+
+            );
+            cmbStatus.getItems().addAll(
+                    "PENDING",
+                    "ACCEPTED",
+                    "REJECTED"
+            );
+            cmbStatus.setValue(estimateDTO.getStatus());
+            txtEstimatedDays.setText(String.valueOf(estimateDTO.getEstimatedDays()));
+            datePickerExpectedCompDate.setValue(estimateDTO.getExpectedCompletionDate());
+            tblEstimateItems.setItems((ObservableList<RepairEstimateItemDTO>) itemDTOS);
+
+    }
+
+    private void setActionColumn(){
+        clmActions.setCellFactory(param->new TableCell<RepairEstimateItemDTO,Void>(){
+            private final Button btnRemove = new Button("Remove");
+
+            @Override
+            protected void updateItem(Void item, boolean empty){
+                super.updateItem(item,empty);
+
+                if (empty) {
+                    setGraphic(null);
+                }else {
+                    setGraphic(btnRemove);
+                }
+            }
+        });
+    }
+
+    @Override
+    public void initialize(URL url, ResourceBundle resourceBundle) {
+
+        cmbEmployees.setConverter(new StringConverter<TechnicianDTO>() {
+            @Override
+            public String toString(TechnicianDTO technicianDTO) {
+                return technicianDTO == null ? "" : technicianDTO.getEmployeeCode();
+            }
+
+            @Override
+            public TechnicianDTO fromString(String s) {
+                return null;
+            }
+        });
+        setActionColumn();
+        loadTechnicians();
+
+        clmDescription.setCellValueFactory(new PropertyValueFactory<>("description"));
+        clmQuantity.setCellValueFactory(new PropertyValueFactory<>("quantity"));
+        clmUnitPrice.setCellValueFactory(new PropertyValueFactory<>("unitPrice"));
+        clmSubtotal.setCellValueFactory(new PropertyValueFactory<>("subtotal"));
+    }
 }

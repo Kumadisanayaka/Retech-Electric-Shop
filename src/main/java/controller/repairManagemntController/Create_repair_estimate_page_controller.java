@@ -47,6 +47,9 @@ public class Create_repair_estimate_page_controller {
     private ComboBox<?> cmbEmployees;
 
     @FXML
+    private ComboBox<?> cmbStatus;
+
+    @FXML
     private DatePicker datePickerExpectedCompDate;
 
     @FXML
