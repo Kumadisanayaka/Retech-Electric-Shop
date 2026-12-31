@@ -1,5 +1,6 @@
 package dao;
 
+import javafx.collections.ObservableList;
 import model.RepairEstimateDTO;
 import model.RepairEstimateItemDTO;
 import model.RepairRequestDTO;
@@ -111,7 +112,8 @@ public class RepairDAO {
                     DATE(re.created_at) AS estimate_date,
                     re.estimated_amount,
                     re.expected_completion_date,
-                    re.status
+                    re.status,
+                    re.note
                  FROM repair_estimates re
                  JOIN employees e ON re.employee_id = e.id
                  JOIN devices d ON re.device_id = d.id
@@ -187,6 +189,7 @@ public class RepairDAO {
                 dto.setEstimatedDays(rs.getInt("estimated_days"));
                 dto.setExpectedCompletionDate(rs.getDate("expected_completion_date").toLocalDate());
                 dto.setStatus(rs.getString("status"));
+                dto.setNote(rs.getString("note"));
                 estimateDTOS.add(dto);
 
             }
@@ -257,5 +260,11 @@ public class RepairDAO {
         } catch (SQLException e) {
             throw new RuntimeException(e);
         }
+    }
+
+    public Boolean updateEstimate(RepairEstimateDTO dto, List<Integer> deleteItemIds, ObservableList<RepairEstimateItemDTO> items) {
+
+        return false;
+
     }
 }

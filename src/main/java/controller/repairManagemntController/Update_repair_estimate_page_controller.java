@@ -13,14 +13,19 @@ import model.RepairEstimateItemDTO;
 import model.TechnicianDTO;
 import service.RepairService;
 import service.impl.RepairServiceImpl;
+import util.AlertShow;
+import util.FormValidator;
 
+import java.math.BigDecimal;
 import java.net.URL;
+import java.time.LocalDate;
 import java.util.List;
 import java.util.ResourceBundle;
 
 public class Update_repair_estimate_page_controller implements Initializable {
 
     private final RepairService service = new RepairServiceImpl();
+    private List<Integer> originalItemsId;
 
     @FXML
     private Button AddSparePartButton;
@@ -35,16 +40,16 @@ public class Update_repair_estimate_page_controller implements Initializable {
     private TableColumn<RepairEstimateItemDTO, Void> clmActions;
 
     @FXML
-    private TableColumn<?, ?> clmDescription;
+    private TableColumn<RepairEstimateItemDTO, String> clmDescription;
 
     @FXML
-    private TableColumn<?, ?> clmQuantity;
+    private TableColumn<RepairEstimateItemDTO, String> clmQuantity;
 
     @FXML
-    private TableColumn<?, ?> clmSubtotal;
+    private TableColumn<RepairEstimateItemDTO, String> clmSubtotal;
 
     @FXML
-    private TableColumn<?, ?> clmUnitPrice;
+    private TableColumn<RepairEstimateItemDTO, String> clmUnitPrice;
 
     @FXML
     private TextField txtCustomerCode;
@@ -97,6 +102,63 @@ public class Update_repair_estimate_page_controller implements Initializable {
     @FXML
     void updateEstimateButtonOnAction(ActionEvent event) {
 
+        String estimateCode = txtEstimateCode.getText();
+        String deviceCode = txtDeviceCode.getText();
+        String customerCode = txtCustomerCode.getText();
+        Integer estimateDays = Integer.parseInt(txtEstimatedDays.getText());
+
+        if (estimateDays <= 0) {
+            AlertShow.showError("Please Enter Positive Number...");
+            return;
+        }
+
+        Integer employeeId = Integer.valueOf(cmbEmployees.getId());
+
+        if (employeeId == null) {
+            AlertShow.showError("Please Select a Employee prepared By...");
+            return;
+        }
+
+        String status = cmbStatus.getValue();
+        if (status == null) {
+            AlertShow.showError("Please Select Status...");
+            return;
+        }
+
+        LocalDate expectedCompletionDeta = datePickerExpectedCompDate.getValue();
+
+        if (!FormValidator.isFutureDate(expectedCompletionDeta)) {
+            AlertShow.showError("Please Select a Future Date...");
+            return;
+        }
+
+        String note = textAreaAdditionalNotes.getText();
+
+        BigDecimal estimateAmount = new BigDecimal(lblTotalEstimatedAmount.getText());
+
+        RepairEstimateDTO dto = new RepairEstimateDTO();
+        dto.setEstimateCode(estimateCode);
+        dto.setDeviceCode(deviceCode);
+        dto.setCustomerCode(customerCode);
+        dto.setEstimatedDays(estimateDays);
+        dto.setEmployeeId(employeeId);
+        dto.setStatus(status);
+        dto.setExpectedCompletionDate(expectedCompletionDeta);
+        dto.setNote(note);
+        dto.setEstimatedAmount(estimateAmount);
+
+        List<Integer> currentItemIds = tblEstimateItems.getItems()
+                        .stream().filter(item-> item.getId() !=0)
+                        .map(RepairEstimateItemDTO::getId)
+                        .toList();
+
+        List<Integer> deleteItemIds = originalItemsId.stream()
+                .filter(id->!currentItemIds.contains(id))
+                .toList();
+
+
+        Boolean isUpdated = service.UpdateEstimateDate(dto,deleteItemIds,tblEstimateItems.getItems());
+
     }
 
     private void loadTechnicians(){
@@ -108,6 +170,8 @@ public class Update_repair_estimate_page_controller implements Initializable {
 
     public void setEstimateData(
             RepairEstimateDTO estimateDTO, List<RepairEstimateItemDTO> itemDTOS){
+
+            originalItemsId = itemDTOS.stream().map(RepairEstimateItemDTO::getId).toList();
 
             txtEstimateCode.setText(estimateDTO.getEstimateCode());
             txtDeviceCode.setText(estimateDTO.getDeviceCode());
@@ -136,6 +200,15 @@ public class Update_repair_estimate_page_controller implements Initializable {
     private void setActionColumn(){
         clmActions.setCellFactory(param->new TableCell<RepairEstimateItemDTO,Void>(){
             private final Button btnRemove = new Button("Remove");
+
+            {
+                btnRemove.getStyleClass().add("estimate-remove-button");
+
+                btnRemove.setOnAction(event -> {
+                    RepairEstimateItemDTO itemDTO = getTableView().getItems().get(getIndex());
+                    //remove button action
+                });
+            }
 
             @Override
             protected void updateItem(Void item, boolean empty){

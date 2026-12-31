@@ -1,5 +1,6 @@
 package service;
 
+import javafx.collections.ObservableList;
 import model.RepairEstimateDTO;
 import model.RepairEstimateItemDTO;
 import model.TechnicianDTO;
@@ -20,4 +21,6 @@ public interface RepairService {
     List<RepairEstimateItemDTO> loadEstimateItemTable(int id);
 
     List<TechnicianDTO> getTechnicians();
+
+    Boolean UpdateEstimateDate(RepairEstimateDTO dto, List<Integer> deleteItemIds, ObservableList<RepairEstimateItemDTO> items);
 }

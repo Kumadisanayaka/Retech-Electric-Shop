@@ -26,4 +26,5 @@ public class RepairEstimateDTO {
     private BigDecimal estimatedAmount;
     private LocalDate expectedCompletionDate;
     private String status;
+    private String note;
 }

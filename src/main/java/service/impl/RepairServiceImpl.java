@@ -1,6 +1,7 @@
 package service.impl;
 
 import dao.RepairDAO;
+import javafx.collections.ObservableList;
 import model.RepairEstimateDTO;
 import model.RepairEstimateItemDTO;
 import model.TechnicianDTO;
@@ -45,5 +46,10 @@ public class RepairServiceImpl implements RepairService {
     @Override
     public List<TechnicianDTO> getTechnicians() {
         return dao.getTechnicians();
+    }
+
+    @Override
+    public Boolean UpdateEstimateDate(RepairEstimateDTO dto, List<Integer> deleteItemIds, ObservableList<RepairEstimateItemDTO> items) {
+        return dao.updateEstimate(dto,deleteItemIds,items);
     }
 }
