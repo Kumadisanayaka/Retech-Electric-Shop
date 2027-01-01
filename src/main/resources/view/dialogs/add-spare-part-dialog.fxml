@@ -10,7 +10,6 @@
 <?import javafx.scene.layout.HBox?>
 <?import javafx.scene.layout.VBox?>
 
-
 <AnchorPane prefHeight="586.0" prefWidth="452.0" xmlns="http://javafx.com/javafx/26" xmlns:fx="http://javafx.com/fxml/1" fx:controller="controller.repairManagemntController.Add_spare_parts_dialog_controller">
    <stylesheets>
       <URL value="@../../css/common.css" />
@@ -69,7 +68,7 @@
                   <HBox prefHeight="62.0" prefWidth="348.0" styleClass="dialog-button-group">
                      <children>
                         <Button fx:id="cancelButton" mnemonicParsing="false" onAction="#cancelButtonOnAction" styleClass="secondary-button" text="Cancel" />
-                        <Button fx:id="addLabourButton" mnemonicParsing="false" onAction="#addLabourButtonOnAction" styleClass="primary-button" text="Add Labour" />
+                        <Button fx:id="addSparePartButton" mnemonicParsing="false" onAction="#addSparePartButtonOnAction" styleClass="primary-button" text="Add Spare Part" />
                      </children>
                   </HBox>
                </children>
