@@ -4,9 +4,14 @@ import javafx.collections.FXCollections;
 import javafx.collections.ObservableList;
 import javafx.event.ActionEvent;
 import javafx.fxml.FXML;
+import javafx.fxml.FXMLLoader;
 import javafx.fxml.Initializable;
+import javafx.scene.Parent;
+import javafx.scene.Scene;
 import javafx.scene.control.*;
 import javafx.scene.control.cell.PropertyValueFactory;
+import javafx.stage.Modality;
+import javafx.stage.Stage;
 import javafx.util.StringConverter;
 import model.RepairEstimateDTO;
 import model.RepairEstimateItemDTO;
@@ -16,6 +21,7 @@ import service.impl.RepairServiceImpl;
 import util.AlertShow;
 import util.FormValidator;
 
+import java.io.IOException;
 import java.math.BigDecimal;
 import java.net.URL;
 import java.time.LocalDate;
@@ -87,6 +93,32 @@ public class Update_repair_estimate_page_controller implements Initializable {
     @FXML
     void AddSparePartButtonOnAction(ActionEvent event) {
 
+        FXMLLoader loader =
+                new FXMLLoader(getClass().getResource("/view/dialogs/add-spare-part-dialog.fxml"));
+
+        try {
+            Parent root = loader.load();
+            Stage dialogStage = new Stage();
+            dialogStage.setScene(new Scene(root));
+
+            Stage updateStage = (Stage) AddSparePartButton.getScene().getWindow();
+
+            dialogStage.initOwner(updateStage);
+            dialogStage.initModality(Modality.WINDOW_MODAL);
+
+            dialogStage.showAndWait();
+
+        } catch (IOException e) {
+            e.printStackTrace();
+        }
+        Add_spare_parts_dialog_controller controller = loader.getController();
+
+        RepairEstimateItemDTO itemDTO = controller.getSelectedItems();
+
+        if (itemDTO != null) {
+            tblEstimateItems.getItems().add(itemDTO);
+        }
+
     }
 
     @FXML
@@ -134,7 +166,9 @@ public class Update_repair_estimate_page_controller implements Initializable {
 
         String note = textAreaAdditionalNotes.getText();
 
-        BigDecimal estimateAmount = new BigDecimal(lblTotalEstimatedAmount.getText());
+        String amountText = lblTotalEstimatedAmount.getText();
+        amountText = amountText.replace("Rs.","").replace(",","").trim();
+        BigDecimal estimateAmount = new BigDecimal(amountText);
 
         RepairEstimateDTO dto = new RepairEstimateDTO();
         dto.setEstimateCode(estimateCode);
@@ -206,7 +240,8 @@ public class Update_repair_estimate_page_controller implements Initializable {
 
                 btnRemove.setOnAction(event -> {
                     RepairEstimateItemDTO itemDTO = getTableView().getItems().get(getIndex());
-                    //remove button action
+
+                    getTableView().getItems().remove(itemDTO);
                 });
             }
 
